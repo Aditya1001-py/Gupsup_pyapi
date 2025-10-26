@@ -1,0 +1,166 @@
+{
+  "Taxes":[
+    {
+      "_id": "64cd08aa94093d2caef463b4",
+      "Title": "CGST",
+      "Description": "Central GST at 2.5% applicable on specific goods and services.",
+      "Percentage": 2.5,
+      "CreatedAt": { "$date": "2024-11-15T16:20:00.789Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "64cd08aa94093d2caef463b5",
+      "Title": "SGST",
+      "Description": "State GST at 2.5% applicable on specific goods and services.",
+      "Percentage": 2.5,
+      "CreatedAt": { "$date": "2024-11-15T16:25:00.012Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "64cd08aa94093d2caef463b6",
+      "Title": "IGST",
+      "Description": "Integrated GST at 5% applicable on specific goods and services.",
+      "Percentage": 5,
+      "CreatedAt": { "$date": "2024-11-15T16:30:00.345Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "64cd08aa94093d2caef463b7",
+      "Title": "CGST",
+      "Description": "Central GST at 6% applicable on general goods and services.",
+      "Percentage": 6,
+      "CreatedAt": { "$date": "2024-11-15T16:35:00.678Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "64cd08aa94093d2caef463b8",
+      "Title": "SGST",
+      "Description": "State GST at 6% applicable on general goods and services.",
+      "Percentage": 6,
+      "CreatedAt": { "$date": "2024-11-15T16:40:00.901Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "674c7828f6bc69b867d1ad77",
+      "Title": "IGST",
+      "Description": "Integrated GST at 12% applicable on higher-value goods and services.",
+      "Percentage": 12,
+      "CreatedAt": { "$date": "2024-11-15T16:45:00.234Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "64cd08aa94093d2caef463c1",
+      "Title": "CGST",
+      "Description": "Central GST at 9% applicable on most goods and services.",
+      "Percentage": 9,
+      "CreatedAt": { "$date": "2024-11-15T16:50:00.567Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "64cd08aa94093d2caef463c2",
+      "Title": "SGST",
+      "Description": "State GST at 9% applicable on most goods and services.",
+      "Percentage": 9,
+      "CreatedAt": { "$date": "2024-11-15T16:55:00.890Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "64cd08aa94093d2caef463c3",
+      "Title": "IGST",
+      "Description": "Integrated GST at 18% applicable on standard goods and services.",
+      "Percentage": 18,
+      "CreatedAt": { "$date": "2024-11-15T17:00:00.123Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "64cd08aa94093d2caef463c4",
+      "Title": "CGST",
+      "Description": "Central GST at 14% applicable on luxury and sin goods.",
+      "Percentage": 14,
+      "CreatedAt": { "$date": "2024-11-15T17:05:00.456Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "64cd08aa94093d2caef463c5",
+      "Title": "SGST",
+      "Description": "State GST at 14% applicable on luxury and sin goods.",
+      "Percentage": 14,
+      "CreatedAt": { "$date": "2024-11-15T17:10:00.789Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "64cd08aa94093d2caef463c6",
+      "Title": "IGST",
+      "Description": "Integrated GST at 28% applicable on luxury and sin goods.",
+      "Percentage": 28,
+      "CreatedAt": { "$date": "2024-11-15T17:15:00.012Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    }
+  ],
+  "Groups": [
+    {
+      "_id": "674c7828f6bc69b867d1ad73",
+      "Title": "GST 5% With (CGST & SGST)",
+      "Description": "Central GST at 2.5% and State GST at 2.5% applicable on specific goods and services.",
+      "TaxIds": ["64cd08aa94093d2caef463b4", "64cd08aa94093d2caef463b5"],
+      "CreatedAt": { "$date": "2024-11-15T16:35:00.678Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "674c7828f6bc69b867d1ad74",
+      "Title": "GST 12% With (CGST & SGST)",
+      "Description": "Central GST at 6% and State GST at 6% applicable on general goods and services.",
+      "TaxIds": ["64cd08aa94093d2caef463b7", "64cd08aa94093d2caef463b8"],
+      "CreatedAt": { "$date": "2024-11-15T16:35:00.678Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "674c7828f6bc69b867d1ad75",
+      "Title": "GST 18% With (CGST & SGST)",
+      "Description": "Central GST at 9% and State GST at 9% applicable on most goods and services.",
+      "TaxIds": ["64cd08aa94093d2caef463c1", "64cd08aa94093d2caef463c2"],
+      "CreatedAt": { "$date": "2024-11-15T16:35:00.678Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "674c7828f6bc69b867d1ad76",
+      "Title": "GST 28% With (CGST & SGST)",
+      "Description": "Central GST at 14% and State GST at 14% applicable on luxury and sin goods.",
+      "TaxIds": ["64cd08aa94093d2caef463c4", "64cd08aa94093d2caef463c5"],
+      "CreatedAt": { "$date": "2024-11-15T16:35:00.678Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    }
+  ]      
+}

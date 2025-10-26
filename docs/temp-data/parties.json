@@ -1,0 +1,111 @@
+{
+  "Parties":[
+    {
+      "_id": "64c12fa4e6f5c2b6f432abcd",
+      "Name": "Bharatiya Janata Party",
+      "ShortName": "BJP",
+      "LogoUrl": "https://ptechpub.b-cdn.net/202411/bjp-logo-square.png",
+      "Description": "A major Indian political party with a nationalist ideology.",
+      "ShareAppImage": "https://ptechpub.b-cdn.net/202411/app-share-image.jpeg",
+      "ShareAppText": "Join and support Bharatiya Janata Party!",
+      "TemplateCount": 0,
+      "PosterCount": 0,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted" : false
+    },
+    {
+      "_id": "64c12fa4e6f5c2b6f432abce",
+      "Name": "Indian National Congress",
+      "ShortName": "INC",
+      "LogoUrl": "https://ptechpub.b-cdn.net/202411/inc-logo-square.png",
+      "Description": "One of the oldest political parties in India, known for its centrist ideology.",
+      "ShareAppImage": "https://ptechpub.b-cdn.net/202411/app-share-image.jpeg",
+      "ShareAppText": "Support the Indian National Congress today!",
+      "TemplateCount": 0,
+      "PosterCount": 0,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted" : false
+    },
+    {
+      "_id": "64c12fa4e6f5c2b6f432abcf",
+      "Name": "Aam Aadmi Party",
+      "ShortName": "AAP",
+      "LogoUrl": "https://ptechpub.b-cdn.net/202411/app-logo-square.png",
+      "Description": "A political party focused on anti-corruption and governance reforms.",
+      "ShareAppImage": "https://ptechpub.b-cdn.net/202411/app-share-image.jpeg",
+      "ShareAppText": "Make a difference with the Aam Aadmi Party!",
+      "TemplateCount": 0,
+      "PosterCount": 0,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted" : false
+    }
+  ],
+  "PartyTemplates" :[
+    {
+      "_id": "656359f4d8f5c60275d1c207",
+      "PartyId": "64c12fa4e6f5c2b6f432abcd",
+      "TemplateId": "656359f4d8f5c60275d1c1e6",
+      "SortingOrder": 0,
+      "IsActive": true,
+      "Deleted" : false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c208",
+      "PartyId": "64c12fa4e6f5c2b6f432abcd",
+      "TemplateId": "656359f4d8f5c60275d1c1e7",
+      "SortingOrder": 0,
+      "IsActive": true,
+      "Deleted" : false
+    },
+
+    {
+      "_id": "656359f4d8f5c60275d1c209",
+      "PartyId": "64c12fa4e6f5c2b6f432abce",
+      "TemplateId": "656359f4d8f5c60275d1c1e6",
+      "SortingOrder": 1,
+      "IsActive": true,
+      "Deleted" : false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c20a",
+      "PartyId": "64c12fa4e6f5c2b6f432abce",
+      "TemplateId": "656359f4d8f5c60275d1c1e7",
+      "SortingOrder": 1,
+      "IsActive": true,
+      "Deleted" : false
+    },
+
+    {
+      "_id": "656359f4d8f5c60275d1c20b",
+      "PartyId": "64c12fa4e6f5c2b6f432abcd",
+      "TemplateId": "656359f4d8f5c60275d1c1e6",
+      "TemplateColors": "{\"name\": \"#ffffff\", \"designation\": \"#ffffff\", \"socialLinks\": \"#000000\", \"contacts\": \"#000000\", \"backgrounds\": [\"#FF5733\", \"#33FF57\"], \"others\": [\"#3357FF\", \"#FF5733\"]}",
+      "SortingOrder": 1,
+      "IsActive": true,
+      "Deleted" : false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c20c",
+      "PartyId": "64c12fa4e6f5c2b6f432abcd",
+      "TemplateId": "656359f4d8f5c60275d1c1e7",
+      "TemplateColors": "{\"name\": \"#ffffff\", \"designation\": \"#ffffff\", \"socialLinks\": \"#000000\", \"contacts\": \"#000000\", \"backgrounds\": [\"#FF5733\", \"#33FF57\"], \"others\": [\"#3357FF\", \"#FF5733\"]}",
+      "SortingOrder": 1,
+      "IsActive": true,
+      "Deleted" : false
+    }
+  ],
+  "Colors" : [{
+    "name": "Sample Party",
+    "designation": "Leader",
+    "socialLinks": "https://www.samplelink.com",
+    "contacts": "+1234567890",
+    "backgrounds": ["#FF5733", "#33FF57"],
+    "others": ["#3357FF", "#FF5733"]
+  }]
+}

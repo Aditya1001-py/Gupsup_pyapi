@@ -1,0 +1,36 @@
+import android.util.Base64
+import org.json.JSONObject
+import java.io.File
+import java.io.FileInputStream
+
+fun generateJsonFromImage(imageFile: File): String {
+    try {
+        // Get the MIME type of the image
+        val mimeType = when (imageFile.extension.lowercase()) {
+            "jpg", "jpeg" -> "image/jpeg"
+            "png" -> "image/png"
+            "gif" -> "image/gif"
+            "bmp" -> "image/bmp"
+            "webp" -> "image/webp"
+            else -> throw IllegalArgumentException("Unsupported file type: ${imageFile.extension}")
+        }
+
+        // Read the image file and encode it in Base64
+        val imageBytes = FileInputStream(imageFile).use { it.readBytes() }
+        val base64Data = Base64.encodeToString(imageBytes, Base64.DEFAULT)
+
+        // Construct the JSON object
+        val jsonObject = JSONObject()
+        val imageObject = JSONObject().apply {
+            put("mime", mimeType)
+            put("data", base64Data)
+        }
+        jsonObject.put("image", imageObject)
+
+        // Return the JSON string
+        return jsonObject.toString()
+    } catch (e: Exception) {
+        e.printStackTrace()
+        return "Error generating JSON: ${e.message}"
+    }
+}

@@ -1,0 +1,22 @@
+99 / Years
+499 / Lifetime (5Years)
+
+
+
+ix_deleted
+ix_isactive
+fk_loginid
+fk_userid
+fk_typeid
+fk_entityid
+ix_key
+fk_countryid
+fk_partyid
+fk_stateid
+fk_createdby
+fk_posterid
+fk_templateid
+fk_categoryid
+ix_ispublished
+fk_productid
+fk_planid

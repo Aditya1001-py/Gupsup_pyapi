@@ -1,0 +1,338 @@
+[
+  {
+    "_id": "656359f4d8f5c60275d1c1ec",
+    "TypeId": 104,
+    "EntityId": "656359f4d8f5c60275d1c1e1",
+    "Key": "IsPolitical",
+    "Boolean": true,
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1e2",
+    "TypeId": 104,
+    "EntityId": "656359f4d8f5c60275d1c1e2",
+    "Key": "IsPolitical",
+    "Boolean": true,
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1e3",
+    "TypeId": 104,
+    "EntityId": "656359f4d8f5c60275d1c1e3",
+    "Key": "IsPolitical",
+    "Boolean": true,
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1e4",
+    "TypeId": 101,
+    "EntityId": "656359f4d8f5c60275d1c1e1",
+    "Key": "TemplateCategoryId",
+    "Text": "656359f4d8f5c60275d1c1e5",
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1e5",
+    "TypeId": 101,
+    "EntityId": "656359f4d8f5c60275d1c1e2",
+    "Key": "TemplateCategoryId",
+    "Text": "656359f4d8f5c60275d1c1e5",
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1e6",
+    "TypeId": 101,
+    "EntityId": "656359f4d8f5c60275d1c1e3",
+    "Key": "TemplateCategoryId",
+    "Text": "656359f4d8f5c60275d1c1e5",
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f001",
+    "TypeId": 104,
+    "EntityId": "656359f4d8f5c60275d1c1e4",
+    "Key": "IsPolitical",
+    "Boolean": false,
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f002",
+    "TypeId": 101,
+    "EntityId": "656359f4d8f5c60275d1c1e4",
+    "Key": "TemplateCategoryId",
+    "Text": "656359f4d8f5c60275d1c1eb",
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f003",
+    "TypeId": 104,
+    "EntityId": "656359f4d8f5c60275d1c1e5",
+    "Key": "IsPolitical",
+    "Boolean": false,
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f004",
+    "TypeId": 101,
+    "EntityId": "656359f4d8f5c60275d1c1e5",
+    "Key": "TemplateCategoryId",
+    "Text": "656359f4d8f5c60275d1c1eb",
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f005",
+    "TypeId": 104,
+    "EntityId": "656359f4d8f5c60275d1c1e6",
+    "Key": "IsPolitical",
+    "Boolean": false,
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f006",
+    "TypeId": 101,
+    "EntityId": "656359f4d8f5c60275d1c1e6",
+    "Key": "TemplateCategoryId",
+    "Text": "656359f4d8f5c60275d1c1eb",
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f007",
+    "TypeId": 104,
+    "EntityId": "656359f4d8f5c60275d1c1e7",
+    "Key": "IsPolitical",
+    "Boolean": false,
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f008",
+    "TypeId": 101,
+    "EntityId": "656359f4d8f5c60275d1c1e7",
+    "Key": "TemplateCategoryId",
+    "Text": "656359f4d8f5c60275d1c1eb",
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f009",
+    "TypeId": 104,
+    "EntityId": "656359f4d8f5c60275d1c1e8",
+    "Key": "IsPolitical",
+    "Boolean": false,
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f00a",
+    "TypeId": 101,
+    "EntityId": "656359f4d8f5c60275d1c1e8",
+    "Key": "TemplateCategoryId",
+    "Text": "656359f4d8f5c60275d1c1eb",
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f00b",
+    "TypeId": 104,
+    "EntityId": "656359f4d8f5c60275d1c1e9",
+    "Key": "IsPolitical",
+    "Boolean": false,
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f00c",
+    "TypeId": 101,
+    "EntityId": "656359f4d8f5c60275d1c1e9",
+    "Key": "TemplateCategoryId",
+    "Text": "656359f4d8f5c60275d1c1eb",
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f00d",
+    "TypeId": 104,
+    "EntityId": "656359f4d8f5c60275d1c1ea",
+    "Key": "IsPolitical",
+    "Boolean": false,
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f00e",
+    "TypeId": 101,
+    "EntityId": "656359f4d8f5c60275d1c1ea",
+    "Key": "TemplateCategoryId",
+    "Text": "656359f4d8f5c60275d1c1eb",
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f00f",
+    "TypeId": 104,
+    "EntityId": "656359f4d8f5c60275d1c1eb",
+    "Key": "IsPolitical",
+    "Boolean": false,
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f010",
+    "TypeId": 101,
+    "EntityId": "656359f4d8f5c60275d1c1eb",
+    "Key": "TemplateCategoryId",
+    "Text": "656359f4d8f5c60275d1c1eb",
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f011",
+    "TypeId": 104,
+    "EntityId": "656359f4d8f5c60275d1c1ec",
+    "Key": "IsPolitical",
+    "Boolean": false,
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f012",
+    "TypeId": 101,
+    "EntityId": "656359f4d8f5c60275d1c1ec",
+    "Key": "TemplateCategoryId",
+    "Text": "656359f4d8f5c60275d1c1eb",
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f013",
+    "TypeId": 104,
+    "EntityId": "656359f4d8f5c60275d1c1ed",
+    "Key": "IsPolitical",
+    "Boolean": false,
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f014",
+    "TypeId": 101,
+    "EntityId": "656359f4d8f5c60275d1c1ed",
+    "Key": "TemplateCategoryId",
+    "Text": "656359f4d8f5c60275d1c1eb",
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f015",
+    "TypeId": 104,
+    "EntityId": "656359f4d8f5c60275d1c1ee",
+    "Key": "IsPolitical",
+    "Boolean": false,
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1f016",
+    "TypeId": 101,
+    "EntityId": "656359f4d8f5c60275d1c1ee",
+    "Key": "TemplateCategoryId",
+    "Text": "656359f4d8f5c60275d1c1eb",
+    "CreatedAt": {
+      "$date": "2024-11-26T18:34:32.626Z"
+    },
+    "IsActive": true,
+    "IsReadOnly": false
+  }
+]

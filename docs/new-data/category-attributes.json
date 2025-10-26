@@ -1,0 +1,16 @@
+{
+  "CategoryAttributes": [
+    {
+      "_id": "67dda154ad907ee7a4d825bb",
+      "TypeId": 104,
+      "EntityId": "676954b9ccb8e8e3d5f310de",
+      "Key": "VisibilityRule",
+      "JsonVal": "{\"value\":\"Friday\", \"typeId\":100}",
+      "CreatedAt": {
+        "$date": "2025-03-21T00:00:00.000Z"
+      },
+      "IsActive": true,
+      "IsReadOnly": false
+    }
+  ]
+}

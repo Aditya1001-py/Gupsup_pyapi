@@ -1,0 +1,306 @@
+{
+  "Products":[
+    {
+      "_id": "674c7828f6bc69b867d1ad78",
+      "TypeId": 100,
+      "CountryIds": [
+        "64d6c9118312cbbe140a8daf"
+      ],
+      "Title": "Premium Android App Subscription",
+      "Sku": "SUB-ANDROID-001",
+      "Slug": "premium-subscription-android",
+      "Description": "A premium plan with exclusive features.",
+      "MarkedPrice": 9900,
+      "SalePrice": 4900,
+      "VisibilityId": 1,
+      "IsNew": false,
+      "AllowOffers": true,
+      "AllowReferrals": false,
+      "CreatedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsPublished": true,
+      "PublishedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "PublishedBy": "64cd08aa94093d2caef463b9",
+      "SortingOrder": 1,
+      "SalesCount": 0,
+      "SalesAmount": 0,
+      "TaxTypeId": 100,
+      "PaymentStartedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "SubscriptionManageTypeId": 100,
+      "UnitPriceTypeId": 100,
+      "UnitPriceValue": 1.63,
+      "Deleted": false
+    }        
+  ],
+  "ProductAttributes": [
+    {
+      "_id": "67e6ad15ddd5759cd207c1f0",
+      "TypeId": 101,
+      "EntityId": "674c7828f6bc69b867d1ad78",
+      "Key": "PhotoPosterTitleText",
+      "Text": "VIP Member: स्टाइलिश नाम और फोटो",
+      "CreatedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "IsActive": true,
+      "IsReadOnly": false
+    },
+    {
+      "_id": "67e6ad10acb3d6248614c4b1",
+      "TypeId": 101,
+      "EntityId": "674c7828f6bc69b867d1ad78",
+      "Key": "PhotoPosterFreeTitleText",
+      "Text": "फ्री: बिना फोटो के",
+      "CreatedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "IsActive": true,
+      "IsReadOnly": false
+    },
+    {
+      "_id": "67e6ad0a16d2b4a3e6e405be",
+      "TypeId": 101,
+      "EntityId": "674c7828f6bc69b867d1ad78",
+      "Key": "SubscriptionScreenBgUrl",
+      "Text": "https://drawfixpub.b-cdn.net/temp/681cbfb1752ed935d120512f.png",
+      "CreatedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "IsActive": true,
+      "IsReadOnly": false
+    },
+    {
+      "_id": "67e6ad0572c4f3f975b4c290",
+      "TypeId": 101,
+      "EntityId": "674c7828f6bc69b867d1ad78",
+      "Key": "VideoPosterTitleText",
+      "Text": "प्रीमियम फीचर: स्टाइलिश नाम और फोटो",
+      "CreatedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "IsActive": true,
+      "IsReadOnly": false
+    },
+    {
+      "_id": "67e6ad01388bef1f540bf5b2",
+      "TypeId": 101,
+      "EntityId": "674c7828f6bc69b867d1ad78",
+      "Key": "VideoPosterFreeTitleText",
+      "Text": "फ्री: बिना फोटो के",
+      "CreatedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "IsActive": true,
+      "IsReadOnly": false
+    },
+    {
+      "_id": "680da5e1de7c5401bc977adb",
+      "TypeId": 103,
+      "EntityId": "674c7828f6bc69b867d1ad78",
+      "Key": "RazorpaySubscriptionPlan",
+      "Json": "{\"gatewayIds\":[\"64cd08aa94093d2caef463e3\"],\"planId\":\"plan_QNv9Gwx5oYrqcH\",\"addonItems\":[]}",
+      "ExternalId": "67e6dd47598ed5062ba46f40",
+      "Description": "Razorpay plan details for creating subscription.",
+      "CreatedAt": {
+        "$date": "2025-04-27T00:00:00.000Z"
+      },
+      "IsActive": true,
+      "IsReadOnly": false
+    },
+    {
+      "_id": "680da745eeef72372d68d015",
+      "TypeId": 103,
+      "EntityId": "674c7828f6bc69b867d1ad78",
+      "Key": "RazorpaySubscriptionPlan",
+      "Json": "{\"gatewayIds\":[\"64cd08aa94093d2caef463e3\"],\"planId\":\"plan_QNw8njpGT83caW\",\"addonItems\":[]}",
+      "ExternalId": "67e6e0c97e02bcee4369d72f",
+      "Description": "Razorpay plan details for creating subscription.",
+      "CreatedAt": {
+        "$date": "2025-04-27T00:00:00.000Z"
+      },
+      "IsActive": true,
+      "IsReadOnly": false
+    },
+    {
+      "_id": "6829d72c777e0b5e6cede09d",
+      "TypeId": 103,
+      "EntityId": "674c7828f6bc69b867d1ad78",
+      "Key": "RazorpayAddonItem",
+      "Json": "{\"gatewayIds\":[\"64cd08aa94093d2caef463e3\"],\"itemId\":\"item_QNviqwoIHakeV4\",\"quantity\":1}",
+      "ExternalId": "6829d794530fd756d90befd6",
+      "Description": "Razorpay addon item for trail plan.",
+      "CreatedAt": {
+        "$date": "2025-04-27T00:00:00.000Z"
+      },
+      "IsActive": true,
+      "IsReadOnly": false
+    },
+    
+    {
+      "_id": "",
+      "TypeId": 103,
+      "EntityId": "674c7828f6bc69b867d1ad78",
+      "Key": "custom_key",
+      "Decimal": 99.99,
+      "Text": "Sample text value",
+      "DateTime": "2024-03-26T12:00:00Z",
+      "Json": "{\"gatewayId\":\"64cd08aa94093d2caef463e3\",\"planId\":\"plan_QNv9Gwx5oYrqcH\",\"addonItems\":[{\"itemId\":\"item_QNviqwoIHakeV4\",\"quantity\":1}]}",
+      "Boolean": true,
+      "Integer": 100,
+      "ExternalId": "EXT-2025",
+      "Group": "General",
+      "Description": "This is a sample description",
+      "CreatedAt": "2024-03-25T10:30:00Z",
+      "IsActive": true,
+      "IsReadOnly": false
+    }    
+  ],
+  "ProductTaxes": [
+    {
+      "_id": "674c7828f6bc69b867d1ad7a",
+      "CountryId": "64d6c9118312cbbe140a8daf",
+      "ProductId": "674c7828f6bc69b867d1ad78",
+      "TaxGroupId": "674c7828f6bc69b867d1ad75",
+      "CreatedAt": { "$date": "2025-03-28T12:05:00.456Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    }
+  ],
+  "ProductPlans": [
+    {
+      "_id": "67e6dd47598ed5062ba46f40",
+      "ProductId": "674c7828f6bc69b867d1ad78",
+      "CountryIds": [
+        "64d6c9118312cbbe140a8daf"
+      ],
+      "Title": "Monthly Plan",
+      "Description": "A premium subscription offering exclusive content with a monthly billing cycle.",
+      "IsDefault": true,
+      "MarkedPrice": 9900,
+      "SalePrice": 4900,
+      "BillingInterval": 1,
+      "BillingPeriodId": 103,
+      "BillingCycleCount": 120,
+      "UnitPriceValue": 1.63,
+      "Validity": 30,
+      "BufferValidity": 5,
+      "AllowOffers": true,
+      "AllowReferrals": true,
+      "SortingOrder": 1,
+      "SalesCount": 0,
+      "SalesAmount": 0,
+      "VisibilityId": 1,
+      "IsPublished": true,
+      "PublishedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "PublishedBy": "64cd08aa94093d2caef463b9",
+      "CreatedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "PaymentStartedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "Deleted": false
+    },
+    {
+      "_id": "67e6e0c97e02bcee4369d72f",
+      "ProductId": "674c7828f6bc69b867d1ad78",
+      "CountryIds": [
+        "64d6c9118312cbbe140a8daf"
+      ],
+      "Title": "Yearly Plan",
+      "Description": "A premium subscription for exclusive content with a discounted yearly billing cycle.",
+      "IsDefault": false,
+      "ExternalId": "680da745eeef72372d68d015",
+      "MarkedPrice": 118800,
+      "SalePrice": 59900,
+      "BillingInterval": 1,
+      "BillingPeriodId": 110,
+      "BillingCycleCount": 10,
+      "UnitPriceValue": 1.64,
+      "Validity": 365,
+      "BufferValidity": 15,
+      "AllowOffers": true,
+      "AllowReferrals": true,
+      "SortingOrder": 1,
+      "SalesCount": 0,
+      "SalesAmount": 0,
+      "VisibilityId": 1,
+      "IsPublished": true,
+      "PublishedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "PublishedBy": "64cd08aa94093d2caef463b9",
+      "CreatedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "PaymentStartedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "Deleted": false
+    },
+    {
+      "_id": "6829d794530fd756d90befd6",
+      "ProductId": "674c7828f6bc69b867d1ad78",
+      "CountryIds": [
+        "64d6c9118312cbbe140a8daf"
+      ],
+      "Title": "Free Trial",
+      "Description": "Trail Plan (Full Premium Acccess)",
+      "IsDefault": false,
+      "IsTrial": true,
+      "LinkedPlanId": "67e6dd47598ed5062ba46f40",
+      "MarkedPrice": 300,
+      "Validity": 7,
+      "AllowOffers": false,
+      "AllowReferrals": false,
+      "SortingOrder": 1,
+      "SalesCount": 0,
+      "SalesAmount": 0,
+      "VisibilityId": 1,
+      "IsPublished": true,
+      "PublishedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "PublishedBy": "64cd08aa94093d2caef463b9",
+      "CreatedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "PaymentStartedAt": {
+        "$date": "2025-03-28T12:05:00.456Z"
+      },
+      "Deleted": false
+    }
+  ],
+  "ProductPrices": [
+    {
+      "_id": "67e6e88e4eb527a64e33a257",
+      "ProductId": "674c7828f6bc69b867d1ad78",
+      "CountryIds": ["64d6c9118312cbbe140a8daf"],
+      "PlanId": "67e6e0c97e02bcee4369d72f",
+      "SalePrice": 49900,
+      "StartedAt": { "$date": "2025-03-30T12:05:00.456Z" },
+      "ExpiredAt": { "$date": "2025-05-28T12:05:00.456Z" },
+      "AllowOffers": true,
+      "AllowReferrals": false,
+      "UnitPriceValue": 1.36,
+      "ExternalId": "EXT-98765",
+      "SalesCount": 0,
+      "SalesAmount": 0,
+      "CreatedAt": { "$date": "2025-03-30T12:05:00.456Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true
+    }
+  ]
+}

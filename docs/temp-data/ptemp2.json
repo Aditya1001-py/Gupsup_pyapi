@@ -1,0 +1,492 @@
+{
+  "INC": {
+    "678cfd8fc77c7af647707826":{
+      "name": "#000000",
+      "designation": "#006633", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#004d33", 
+        "#ffffff",
+        "#ff6600",
+        "#ff6600"
+      ],
+      "others": [
+        "#ff6d0d", 
+        "#fef8f5"
+      ]
+    },
+    "678cff67c77c7af647707829":{
+      "name": "#ffffff",
+      "designation": "#000000", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#ff6600", 
+        "#006633",
+        "#ff6600",
+        "#35865d"
+      ],
+      "others": []
+    }
+  },
+  "BJP": {
+    "678cfd8fc77c7af647707826":{
+      "name": "#000000",
+      "designation": "#ffffff", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#006433", 
+        "#ff6600",
+        "#660066",
+        "#ff6600"
+      ],
+      "others": [
+        "#006433", 
+        "#004d33"
+      ]
+    },
+    "678cff67c77c7af647707829":{
+      "name": "#ffffff",
+      "designation": "#0a0400", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#ff6600", 
+        "#006633",
+        "#006633",
+        "#ff6600"
+      ],
+      "others": []
+    }
+  },
+  "BSP": {
+    "678cfd8fc77c7af647707826":{
+      "name": "#000000",
+      "designation": "#000000", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#003399", 
+        "#ffffff",
+        "#000066",
+        "#000066"
+      ],
+      "others": [
+        "#5d9cff", 
+        "#00ccff"
+      ]
+    },
+    "678cff67c77c7af647707829":{
+      "name": "#ffffff",
+      "designation": "#ffffff", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#0114a1", 
+        "#000066",
+        "#000066",
+        "#0114a1"
+      ],
+      "others": []
+    }
+  },
+  "AAP": {
+    "678cfd8fc77c7af647707826":{
+      "name": "#000000",
+      "designation": "#000000", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#336699", 
+        "#ffffff",
+        "#003399",
+        "#08399c"
+      ],
+      "others": [
+        "#649aff", 
+        "#336699"
+      ]
+    },
+    "678cff67c77c7af647707829":{
+      "name": "#ffffff",
+      "designation": "#ffffff", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#003399", 
+        "#336699",
+        "#336699",
+        "#023599"
+      ],
+      "others": []
+    }
+  },
+  "SP": {
+    "678cfd8fc77c7af647707826":{
+      "name": "#000000",
+      "designation": "#000000", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#ff0000", 
+        "#ffffff",
+        "#006633",
+        "#006633"
+      ],
+      "others": [
+        "#ff1818", 
+        "#ffdddd"
+      ]
+    },
+    "678cff67c77c7af647707829":{
+      "name": "#ffffff",
+      "designation": "#ffffff", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#ff0000", 
+        "#006633",
+        "#006633",
+        "#ff0000"
+      ],
+      "others": []
+    }
+  },
+  "RJD": {
+    "678cfd8fc77c7af647707826":{
+      "name": "#000000",
+      "designation": "#ffffff", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#037f05", 
+        "#ffffff",
+        "#037f05",
+        "#000000"
+      ],
+      "others": [
+        "#44a246", 
+        "#44a246"
+      ]
+    },
+    "678cff67c77c7af647707829":{
+      "name": "#000000",
+      "designation": "#ffffff", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#037f05", 
+        "#037f05",
+        "#000000",
+        "#44a246"
+      ],
+      "others": []
+    }
+  },
+  "LJP(RV)": {
+    "678cfd8fc77c7af647707826":{
+      "name": "#000000",
+      "designation": "#006633", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#004d33", 
+        "#ffffff",
+        "#ff6600",
+        "#ff6600"
+      ],
+      "others": [
+        "#ff6d0d", 
+        "#fef8f5"
+      ]
+    },
+    "678cff67c77c7af647707829":{
+      "name": "#ffffff",
+      "designation": "#000000", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#ff6600", 
+        "#006633",
+        "#ff6600",
+        "#35865d"
+      ],
+      "others": []
+    }
+  },
+  "RLD": {
+    "678cfd8fc77c7af647707826":{
+      "name": "#000000",
+      "designation": "#006633", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#015519", 
+        "#ffffff",
+        "#009933",
+        "#000000"
+      ],
+      "others": [
+        "#ffffff", 
+        "#4d875d"
+      ]
+    },
+    "678cff67c77c7af647707829":{
+      "name": "#ffffff",
+      "designation": "#000000", 
+      "socialLinks": "#000000", 
+      "contacts": "#000000",
+      "email": "#000000",
+      "phone":"#000000",
+      "backgrounds": [
+        "#015519", 
+        "#ffffff",
+        "#000000",
+        "#015519"
+      ],
+      "others": []
+    }
+  },
+  "JS": {
+    "678cfd8fc77c7af647707826":{
+      "name": "#000000",
+      "designation": "#000000", 
+      "socialLinks": "#000000", 
+      "contacts": "#000000",
+      "email": "#000000",
+      "phone":"#000000",
+      "backgrounds": [
+        "#ffff00", 
+        "#ffffff",
+        "#ffcc00",
+        "#000000"
+      ],
+      "others": [
+        "#fefefe", 
+        "#ffda4a"
+      ]
+    },
+    "678cff67c77c7af647707829":{
+      "name": "#302c2d",
+      "designation": "#302c2d", 
+      "socialLinks": "#000000", 
+      "contacts": "#000000",
+      "email": "#000000",
+      "phone":"#000000",
+      "backgrounds": [
+        "#ffff00", 
+        "#ffcc00",
+        "#ffcc00",
+        "#ffff17"
+      ],
+      "others": []
+    }
+  },
+  "JDU": {
+    "678cfd8fc77c7af647707826":{
+      "name": "#000000",
+      "designation": "#000000", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#ff0000", 
+        "#ffffff",
+        "#006633",
+        "#006633"
+      ],
+      "others": [
+        "#ff1818", 
+        "#ffdddd"
+      ]
+    },
+    "678cff67c77c7af647707829":{
+      "name": "#ffffff",
+      "designation": "#ffffff", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#ff0000", 
+        "#006633",
+        "#006633",
+        "#ff0000"
+      ],
+      "others": []
+    }
+  },
+  "SBSP": {
+    "678cfd8fc77c7af647707826":{
+      "name": "#000000",
+      "designation": "#000000", 
+      "socialLinks": "#000000", 
+      "contacts": "#000000",
+      "email": "#000000",
+      "phone":"#000000",
+      "backgrounds": [
+        "#ffff00", 
+        "#ffffff",
+        "#ffcc00",
+        "#000000"
+      ],
+      "others": [
+        "#fefefe", 
+        "#ffda4a"
+      ]
+    },
+    "678cff67c77c7af647707829":{
+      "name": "#302c2d",
+      "designation": "#302c2d", 
+      "socialLinks": "#000000", 
+      "contacts": "#000000",
+      "email": "#000000",
+      "phone":"#000000",
+      "backgrounds": [
+        "#ffff00", 
+        "#ffcc00",
+        "#ffcc00",
+        "#ffff17"
+      ],
+      "others": []
+    }
+  },
+  "ASP": {
+    "678cfd8fc77c7af647707826":{
+      "name": "#000000",
+      "designation": "#000000", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#003399", 
+        "#ffffff",
+        "#000066",
+        "#000066"
+      ],
+      "others": [
+        "#5d9cff", 
+        "#00ccff"
+      ]
+    },
+    "678cff67c77c7af647707829":{
+      "name": "#ffffff",
+      "designation": "#ffffff", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#0114a1", 
+        "#000066",
+        "#000066",
+        "#0114a1"
+      ],
+      "others": []
+    }
+  },
+  "SS(UBT)": {
+    "678cfd8fc77c7af647707826":{
+      "name": "#000000",
+      "designation": "#000000", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#f37021", 
+        "#ffffff",
+        "#000000",
+        "#000000"
+      ],
+      "others": [
+        "#ff7345", 
+        "#ffefea"
+      ]
+    },
+    "678cff67c77c7af647707829":{
+      "name": "#ffffff",
+      "designation": "#ffffff", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#f37021", 
+        "#000000",
+        "#000000",
+        "#f37021"
+      ],
+      "others": []
+    }
+  },
+  "AD(S)": {
+    "678cfd8fc77c7af647707826":{
+      "name": "#000000",
+      "designation": "#ff7701", 
+      "socialLinks": "#ffffff", 
+      "contacts": "#ffffff",
+      "email": "#ffffff",
+      "phone":"#ffffff",
+      "backgrounds": [
+        "#ff7701", 
+        "#ffffff",
+        "#27176f",
+        "#27176f"
+      ],
+      "others": [
+        "#fefefe", 
+        "#ff8635"
+      ]
+    },
+    "678cff67c77c7af647707829":{
+      "name": "#ffffff",
+      "designation": "#000000", 
+      "socialLinks": "#000000", 
+      "contacts": "#000000",
+      "email": "#000000",
+      "phone":"#000000",
+      "backgrounds": [
+        "#27176f", 
+        "#ff7701",
+        "#ff7701",
+        "#27176f"
+      ],
+      "others": []
+    }
+  }
+}

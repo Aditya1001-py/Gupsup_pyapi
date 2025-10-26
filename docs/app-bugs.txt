@@ -1,0 +1,205 @@
+Splash Screen:
+✅   use logo in place of Text
+
+Logo Change karna hain latest wala , logo cut raha hain after install
+
+Bottom navaigation ka UI change karna hain botom border ke sath font size chot karna hain top
+main shadow dalna hain 
+
+Plus wala floating btn ko thora niche karna hain
+
+Greeting Tabs:
+  ✅ Share Button not working 
+    text replace: With your friends & family
+    share photo used karna hai app configuration response wala
+    and text v use karna hain
+
+  Filters ka background change karna hain and text color , thoda sa size v chota karna hain
+  view more ka options nh laga hua hain usko fix karna hain 
+
+  Posters ke bich main gap dena hain with white(#ffffff) background and screen ka 
+  background white smoke rakhna hain
+
+✅ Share with your photo wala button ka height thoda increase akrna hain as compare 
+  to edit and donwload 
+
+  Last poster ke baad thoda margin bottom se dena hai 
+
+  Greeting wala template ready karna hain
+
+  Jab categories upr fixed ho jata hain to uska padding thora kam 
+  karna hain size according set karna hain
+
+  Political Tab:
+    Share app button same as Greeting
+
+
+
+Profile:
+  Image main edit wala button missing hain (Background Remove wala functionaltiy reh gaya hain)
+
+  Save Chanegs wala button nh hain ( Jab v koi changes ho bottom fixed main button
+  show karna hain save changes)
+
+  Placeholder ka fontsize increase karna hain - jab floating rahe to uska thk hain
+
+  State or Dictrcit ko personal details main rakhna hain (Collapsible panel)
+
+  Your Photos & Your Posters wala tab banana hain
+
+  Settings wale ka font fixed karna hain KTC wale ke jaise view hona chahiye 
+
+  Setting ka buttons working nahi hain... web page open karna hai
+
+  Notification wala screen nh bana hain 
+
+  Top bar main bottom main shadow dalna hain 
+
+  
+
+=========== product related =======
+
+subscriptions wale screen amin same as crafto wala subscriptions screen lagana hain
+
+
+============ By Ashwani ===========
+
+* Google Signin button loader
+* change account on Create account screen
+* skip button reppel efect and button style outline
+* [API] Other states ke ander main states v dikhane hain 
+* Change Template not working check in swagger first
+
+
+* Share button ko upr karna hain and half size main karna hain and share with facebook 
+ka button lagana hain jismai sare share ke options ane hain, whatsaap wale main dono options
+dikhna hain bottom sheet main - Business & Normal whatsaap
+
+* Poster pe border lagana hain 4ro side se including template
+* Leader ka photo same size rakhna hain agr 5 se jyda rahe to ek first bada karna hain
+* Photo hatane ka option dena hain cross ka sign lagana hain top middle main after photo
+
+Poster Content - 
+  Header ko bold karna hain
+  box shadow lagagna hain
+  profile photos wala horizontal 
+
+Party ka choose option only visible when no party selected , if seleted than show name and 
+logo of party same as party list item with right arrow
+
+
+
+
+
+
+===== After Fixing ===== 
+* Category All missing
+  ✅ (Padding hatana reh gaya hain fixed view main and normal view main font chota karna hain 1-2dp )
+  ✅ (Top main view change hone pe ek white square show ho raha hain usko chek karna hain)
+  ✅ (Political main kuch transparent rectange show ho raha hain)
+  ✅ (shadow nh laga hain jab fixed ho jaa raha hain bottom shadow add karna hain)
+
+  
+* ✅ Share button do same thing like whatsaap 
+  ✅ (Make it for share bottom sheet with multiple options and use facebook logo)
+
+* ✅ Logout Button missing on create account screen
+
+* Profile section main image upload karne ke baad profile photos refresh nh ho rahe hai
+  (jab bahi hum photo upload kar rahe hain to uske baad update ka option aa jata hain)
+  (Save Changes wala button change karna hain same as other button)
+  (party ka logo and name dikhana tha if selected any party otherwise choose party ka option)
+  (Photo upload hone ke baad background removed photo update nh ho raha hain)
+  (Placeholder ka fontsize nh badha hain)
+  ✅ (Bottom shadow lagagna hain to header ke baad)
+  (Tabs[profile photos/your posters] change pe shake kar raha hain usko check karna hain)
+
+* Skip Button ko outline button karna hain select district screen main 
+
+* Change Leaders wale bottom sheet main incase koi v photos nh select karte hain fir
+  ek blank box aa jata hain, (Leader wala API & Remove Leader wala API v lagana hain)
+  (Poster main avi v first leader ka size bada aa raha hain usko same size main karna hain)
+
+* ✅  Image reszie karne pe sare jgh pe apply nh ho raha hain... Image/Fontsize/Fontstyle 
+  ✅  (ye sare ka value locally save kar lo wahi se apply kar do taki har baar wo use kar sake)
+
+*  Template main agr social media selected hain but user ka data empty hain to use nh show karna hain
+  (Email main whatsaap ka icon show ho raha hain... agr template main email ka option
+  nhi hain to usko show hi nh karna hain)
+
+* Edit profile wale main top button se save changes karte hain to aap restart ho jata hain 
+  (Profile photo selecteon main bht issues hain usko fix karna hoga)
+  (Box header ko bold karna hain)
+  (Box ka shadow lagagna hain)
+  (on radio selcetion changed call api directly)
+  (Placeholder ka fontsize badhana hain)
+  (check wale button ko outline button bana hain and [Save] text ke sath)
+  (Profile photos wala api se  3 photos dikhana tha wo reh gaya hain)
+  (extra box bana hua hain top and bottom se usko hatana hain)
+
+
+* App main back button pe tab chnages ho rahe hain usko restrci karna hain agr main 
+  screen pe hain to direct ek dialog laga dena are you sure want to exist
+  (tab agr already active hain fir v wo select ho raha hain use band karna hain)
+  (Top shadow dena hain)
+  (Active tab pe koi color change nh ho raha hain usko fixed karna hain)
+
+* Poster main pdding dena hain thora left-right se and border width badhana hain with outer shadow
+
+
+
+
+
+
+
+
+Image resize main round circle lagana hain dil ke jgh pe & ek niche main line with value()
+whatsaap share integration
+facebook icon & button share ke jgh pe67592ccde704352e894d41d2
+
+
+
+
+
+
+======== New Bugs  ========
+
+Share whatsaap & facebook button click delay ho raha hain 
+Switch position of whatsaap & facebook share button
+If both whatsaap & whatsaap Business not install open modal for normal share
+Download pe photo view khulwana hain 
+Bottom tab main active pe active color lagana hain primary color
+Bottom tab main top se shadow dalna hain
+When party selected from tab change, redirected to Greeting tab after selcetion
+When leaders phtos changes not effect chnages on poster after success update
+
+
+
+
+Youtube Video
+Normal text
+Web page
+Poster => With Category and Political
+
+
+
+https://www.appbrain.com/app/crafto/com.crafto.android
+
+==== Production =====
+
+
+  "TemplateColors": "{\"name\": \"#fffff\", \"designation\": \"#ffffff\", \"socialLinks\": \"#000000\", \"contacts\": \"#000000\", \"backgrounds\": [\"#0a5c30\", \"#b85000\", \"#b85000\"], \"others\": []}"
+Enhance your influence, connect with supporters, and shape a powerful public personality.
+Drafto Walkthrough (Screenshots Showcase)
+
+Poster download path "Download Folder main hona chahiye"
+Share pe app share ka text v share karna hain when free
+profile se phone ke back button pe direct app exit ho raha hain
+
+
+
+
+========     ========
+
+Party change pe arrow pe clikc karne se to back ho jaa rha ahian lkn mobile ke back button se nh ho rha ahain 
+Greeting Category ka text ko semi bold kar dena

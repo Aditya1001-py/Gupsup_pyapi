@@ -1,0 +1,211 @@
+
+PosterElementType:
+  IMAGE,
+  TEXT
+
+ImageBlurDirection:
+  TOP_TO_BOTTOM, 
+  BOTTOM_TO_TOP, 
+  LEFT_TO_RIGHT, 
+  RIGHT_TO_LEFT, 
+  DIAGONAL
+
+
+enum class AnimationType {
+  FADE_IN,         // Gradual appearance
+  FADE_OUT,        // Gradual disappearance
+  SLIDE_IN,        // Slide from any direction
+  SLIDE_OUT,       // Slide out to any direction
+  SCALE_UP,        // Zoom in
+  SCALE_DOWN,      // Zoom out
+  ROTATE,          // Rotate around center
+  FLIP_HORIZONTAL, // Flip horizontally
+  FLIP_VERTICAL,   // Flip vertically
+  BOUNCE,          // Bouncing effect
+  WOBBLE,          // Slight shaking effect
+  PULSE,           // Expanding and contracting
+  SPIN,            // Continuous rotation
+  SHAKE,           // Quick side-to-side movement
+  SWING,           // Pendulum-like movement
+  ZOOM_IN,         // Zoom in with slight bounce
+  ZOOM_OUT,        // Zoom out with slight bounce
+  ROLL_IN,         // Roll in like a paper scroll
+  ROLL_OUT,        // Roll out like a paper scroll
+  FADE_SLIDE_IN,   // Combine fade and slide in
+  FADE_SLIDE_OUT,  // Combine fade and slide out
+  TILT,            // Tilting effect
+  DROP,            // Drop from the top with bounce
+  BLUR_IN,         // Appear from a blur
+  BLUR_OUT,        // Disappear into a blur
+  POP,             // Quick scale up and down
+  HEARTBEAT,       // Heartbeat-like pulse
+  CUSTOM           // Use keyframes for custom animations
+}
+
+enum class EasingType {
+  LINEAR,
+  EASE,
+  EASE_IN,
+  EASE_OUT,
+  EASE_IN_OUT,
+  EASE_IN_QUAD,
+  EASE_OUT_QUAD,
+  EASE_IN_OUT_QUAD,
+  EASE_IN_CUBIC,
+  EASE_OUT_CUBIC,
+  EASE_IN_OUT_CUBIC,
+  EASE_IN_QUART,
+  EASE_OUT_QUART,
+  EASE_IN_OUT_QUART,
+  EASE_IN_QUINT,
+  EASE_OUT_QUINT,
+  EASE_IN_OUT_QUINT,
+  EASE_IN_SINE,
+  EASE_OUT_SINE,
+  EASE_IN_OUT_SINE,
+  EASE_IN_BACK,
+  EASE_OUT_BACK,
+  EASE_IN_OUT_BACK,
+  EASE_IN_ELASTIC,
+  EASE_OUT_ELASTIC,
+  EASE_IN_OUT_ELASTIC,
+  EASE_IN_BOUNCE,
+  EASE_OUT_BOUNCE,
+  EASE_IN_OUT_BOUNCE
+}
+
+
+
+"animationConfig": {
+  "enabled": true,
+  "type": "slide_in", // Options: fade_in, slide_in, scale, rotate
+  "duration": 1000, // in milliseconds
+  "delay": 200, // in milliseconds
+  "iterationCount": 1, // Use -1 for infinite
+  "direction": "up", // up, down, left, right
+  "easing": "ease-in-out", // linear, ease, ease-in, ease-out, ease-in-out
+  "keyframes": [
+    { "time": 0, "scale": 0.8, "opacity": 0, "translateX": 0, "translateY": 200 },
+    { "time": 0.5, "scale": 1.05, "opacity": 0.8, "translateX": 0, "translateY": 100 },
+    { "time": 1, "scale": 1, "opacity": 1, "translateX": 0, "translateY": 0 }
+  ]
+}
+
+Poster: https://drawfixpub.b-cdn.net/temp/2.png
+
+
+image top side 563 left 0
+image size 722.55 x 897.13 px
+symbol sing left 577.95 px top 1,234.68 px
+Name left 826.46 px top 1,234.68 px font size 22 color #Ff0000  
+ward number left 1,056.89 px top 962.98 px font size 28 color code #990000
+
+"posterElements": [
+    {
+      "id": "682716b6e43c5572f8a79b30",
+      "key": "IMAGE_CANDIDATE",
+      "type": "IMAGE",
+      "imageConfig": {
+        "width": 723,
+        "height": 897,
+        "topOffset": 563,
+        "leftOffset": 0
+      }
+    },
+    {
+      "id": "68271889a6914b6011065090",
+      "key": "IMAGE_ELECTION_SYMBOL",
+      "type": "IMAGE",
+      "imageConfig": {
+        "width": 128,
+        "height": 128,
+        "topOffset": 1235,
+        "leftOffset": 578,
+        "borderRadius": 15,
+        "borderColor": "#990000",
+        "borderWidth": 1
+      }
+    },
+    {
+      "id": "6827193537bdb4292008c202",
+      "key": "TEXT_WARD_NAME",
+      "type": "TEXT",
+      "textConfig": {
+        "fontSize": 28,
+        "fontFamily": "ARIAL",
+        "fontWeight": 600,
+        "textColor": "#990000",
+        "topOffset": 963,
+        "leftOffset": 1057,
+        "textAlignment": "CENTER",
+        "maxWidth": 50,
+        "multiLine": false
+      }
+    },
+    {
+      "id": "68271a7e0541c8e239b790e2",
+      "key": "TEXT_WARD_NAME",
+      "type": "TEXT",
+      "textConfig": {
+        "fontSize": 22,
+        "fontFamily": "ARIAL",
+        "fontWeight": 600,
+        "textColor": "#Ff0000",
+        "topOffset": 1235,
+        "leftOffset": 826,
+        "textAlignment": "CENTER",
+        "maxWidth": 180,
+        "multiLine": false
+      }
+    }
+  ]
+
+
+
+{
+  "id": "element_001",
+  "type": "TEXT",
+  "key": "sample_text_element",
+  "textConfig": {
+    "fontSize": 24,
+    "fontFamily": "Roboto",
+    "fontWeight": 700,
+    "textAlignment": "CENTER",
+    "textColor": "#FFFFFF",
+    "letterSpacing": 2,
+    "topOffset": 50,
+    "leftOffset": 100,
+    "shadowEnabled": true,
+    "shadowOption": {
+      "blur": 5.0,
+      "color": "#000000",
+      "xOffset": 2,
+      "yOffset": 2
+    },
+    "minWidth": 100,
+    "maxWidth": 300,
+    "multiLine": true
+  },
+  "imageConfig": {
+    "width": 300,
+    "height": 200,
+    "topOffset": 20,
+    "leftOffset": 40,
+    "borderRadius": 10,
+    "borderColor": "#FF0000",
+    "borderWidth": 2,
+    "overlayGifUrl": "https://example.com/overlay.gif",
+    "overlayImageUrl": "https://example.com/overlay.png",
+    "placeholderImageUrl": "https://example.com/placeholder.png",
+    "applyBlurEffect": true,
+    "blurEffectConfig": {
+      "width": 300,
+      "height": 200,
+      "intensity": 20,
+      "direction": "DIAGONAL",
+      "startColor": "#000000",
+      "endColor": "#FFFFFF",
+      "cornerRadius": 15
+    }
+  }
+}

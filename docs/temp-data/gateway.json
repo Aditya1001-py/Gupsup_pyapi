@@ -1,0 +1,18 @@
+{
+  "Gateways":[
+    {
+      "_id": "64cd08aa94093d2caef463e3",
+      "TypeId": 100,
+      "Title": "Razorpay Staging Gateway (MerchantID: Fkrevd4vkfpND9)",
+      "Description": "Configuration for a payment gateway with webhook and API details.",
+      "ApiKey": "rzp_test_j8rNDs5vWFIRDR",
+      "ApiSecret": "oszEIlbRzNNI4sDp2vtcy9bK",
+      "CurrencySupported": ["INR"],
+      "AllowStakes": false,
+      "CreatedAt": { "$date": "2024-12-15T12:00:00.000Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "Roles":[
+    {
+      "_id": "64cd08aa94093d2caef463b9",
+      "Name": "Super Admin",
+      "Description": "This role has all permissions, including management of other roles and users.",
+      "CreatedAt": { "$date": "2024-11-24T12:00:00.000Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsReadOnly": true,
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "64cd08aa94093d2caef463ba",
+      "Name": "Subscriber",
+      "Description": "This role is assigned to users with basic access to subscribed content.",
+      "CreatedAt": { "$date": "2024-11-24T12:30:00.000Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsReadOnly": false,
+      "IsActive": true,
+      "Deleted": false
+    }
+  ],
+  "RoleClaims":[
+    
+  ]
+}

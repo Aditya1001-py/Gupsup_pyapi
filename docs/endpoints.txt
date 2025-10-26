@@ -1,0 +1,67 @@
+✅ [GET] /app/configurations
+
+✅ [POST] /devices  => Create Device
+✅ [POST] /devices/{id} => Modify Device
+✅ [DELETE] /devices/{id} => Delete Device
+
+✅ [GET] /oauth/configurations
+✅ [POST] /oauth/external/google => isSignup = False
+✅ [POST] /oauth/tokens/refresh
+
+✅ [GET] /users/me => Get LogedIn User Data personal details, contact details, social media, party data, template data
+✅ [POST] /users/change-state => Change party of loged in user with state, district and party selection
+✅ [POST] /users/change-district
+✅ [POST] /users/change-party
+✅ [POST] /users/change-template
+✅ [POST] /users/change-leaders
+✅ [POST] /users/ => Update user profile , Name, Phone, Designation, SocialMedia
+✅ [POST] /users/signup => Update signup data with locked flag , if locked skip update indicating already signup previously
+#[GET] /users/orders
+✅ [GET] /users/posters
+✅ [POST] /users/profile-photos => url
+✅ [GET] /users/profile-photos => Paginated List of Profile images
+✅ [DELETE] /users/profile-photos => Delete profile photo
+
+✅ [GET] /states => List of states into two parts [Main, Others]
+✅ [GET] /states/{id}/districts => All districts of selected state
+✅ [GET] /states/{id}/parties => All parties of selected state
+
+✅ [GET] /parties/{id} => GetPartyDetails [Id, Logo, Name, ShortName, Templates, Leaders]
+
+✅ [GET] /posters => Get Posters Category Wise 
+[POST] /posters => Create
+[PATCH] /posters => Modify/Update poster
+[DELETE] /posters => Delete Poster
+
+✅ [GET] /templates => List of templates with their configurations
+
+[GET] /products/subscriptions => Get all subscriptions plans
+
+[POST] /cart/validate =>  product_id, plan_id, coupons, referral_code 
+[POST] /cart/success => 
+[POST] /cart/failure => 
+
+[POST] /cart/validate-plan => Validate a subscription plan for emandate
+  product_id,
+  plan_id,
+
+  
+
+✅ [POST] /leaders => Add leader
+✅ [DELETE] /leaders/{id} => Delete leader
+
+  [POST] /app/newsletter/ => Add email to news letter
+  [DELETE] /app/newsletter/{emailId} => Remove from news letter
+
+  [POST] /
+
+/v1/razorpay/webhook
+  Subscriptions: All events
+  Payment: [Authorized, Failed, Captured]
+  Order: [Paid]
+  Invoices: [Paid, Partial Paid]
+
+/v1/subscriptions/re-authenticate
+/v1/subscriptions/pause
+/v1/subscriptions/resume
+/v1/subscriptions/cancel

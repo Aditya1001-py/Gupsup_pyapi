@@ -1,0 +1,49 @@
+# Ignore virtual environments
+.venv/
+venv/
+env/
+
+# Ignore Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Ignore macOS system files
+.DS_Store
+
+# Ignore Visual Studio Code settings
+.vscode/
+.history/
+
+# Ignore log files
+*.log
+
+# Ignore Python egg files
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Ignore node_modules for JavaScript/TypeScript projects
+node_modules/
+
+# Ignore compiled code
+*.o
+*.out
+*.class
+
+# Ignore environment variables or config files
+.env
+.env.local
+
+.temp/
+.cache/
+temp/
+logs/
+
+#Celery Beat
+schedule.db
+celerybeat-schedule.db
+
+pyright_output.txt

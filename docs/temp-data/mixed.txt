@@ -1,0 +1,30 @@
+ExtendedAttribute: {
+  "_id":"",
+  "TypeId": 101,
+  "EntityId": "656359f4d8f5c60275d1c1e1",
+  "Key": "TemplateId",
+  "Decimal": 123.45,
+  "Text": "Sample text value",
+  "DateTime": "2024-11-23T12:34:56.789Z",
+  "Json": {
+    "exampleKey1": "value1",
+    "exampleKey2": "value2"
+  },
+  "Boolean": true,
+  "Integer": 42,
+  "ExternalId": "external-123456",
+  "Group": "Sample Group",
+  "Description": "This is a sample description for the field.",
+  "IsActive": true,
+  "IsReadOnly": false
+}
+
+
+
+[{'$match': {'TypeId': '64a2aada190f6b77a9305736', 'Deleted': false, 'IsActive': true}}, {'$lookup': {'from': 'categoryextendedattributes', 'let': {'categoryId': '$_id'}, 'pipeline': [{'$match': {'$expr': {'$and': [{'$eq': ['$EntityId', '$$categoryId']}, {'$eq': ['$IsActive', true]}, {'$in': ['$Key', ['IsPolitical', 'TemplateId', 'TemplateCategoryId']]}]}}}, {'$project': {'EntityId': 1, 'Key': 1, 'Text': 1, 'Boolean': 1}}], 'as': 'attributes'}}, {'$project': {'_id': 1, 'Title': 1, 'SortingOrder': 1, 'attributes': 1}}, {'$addFields': {'templateIds': {'$map': {'input': {'$filter': {'input': '$attributes', 'as': 'attr', 'cond': {'$eq': ['$$attr.Key', 'TemplateId']}}}, 'as': 'filteredAttr', 'in': '$$filteredAttr.Text'}}, 'templateCategoryIds': {'$map': {'input': {'$filter': {'input': '$attributes', 'as': 'attr', 'cond': {'$eq': ['$$attr.Key', 'TemplateCategoryId']}}}, 'as': 'filteredAttr', 'in': '$$filteredAttr.Text'}}, 'isPolitical': {'$let': {'vars': {'politicalAttr': {'$arrayElemAt': [{'$filter': {'input': '$attributes', 'as': 'attr', 'cond': {'$eq': ['$$attr.Key', 'IsPolitical']}}}, 0]}}, 'in': {'$ifNull': ['$$politicalAttr.Boolean', false]}}}}}, {'$unset': ['attributes']}]
+
+[{'$match': {'CategoryId': {'$in': ['656359f4d8f5c60275d1c1e5', '656359f4d8f5c60275d1c1eb']}}}, {'$lookup': {'from': 'categories', 'let': {'catId': '$CategoryId'}, 'pipeline': [{'$match': {'$expr': {'$and': [{'$eq': ['$_id', '$$catId']}, {'$eq': ['$Deleted', false]}, {'$eq': ['$IsActive', true]}]}}}, {'$project': {'_id': 1}}], 'as': 'category'}}, {'$unwind': {'path': '$category', 'preserveNullAndEmptyArrays': false}}, {'$group': {'_id': '$CategoryId', 'tIds': {'$addToSet': '$TemplateId'}}}]
+
+
+
+{"id": 2, "title": "Poltical", "iconUrl": "https://ptechpub.b-cdn.net/202411/poltical-tab-icon.png", "isPolitical": true}

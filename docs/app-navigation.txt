@@ -1,0 +1,594 @@
+SplashScreen:
+  If deviceId not found in datastore:
+    Api => /v1/devices/ (On Application Context so that we can proceed with other task)
+      OnSuccess:
+        Save device id in datastore
+      OnFailure:
+        Don't show error message
+        **(Run Background task for this until have success api with interval of 5 min)
+  EndIf
+
+  Api => /v1/app/configurations
+    OnFailure:
+      *App not working without configurations data
+      Show message in dialogue with two buttons
+        Restart: on click restart app
+        Exit: Exit app
+    OnSuccess:
+      Save to datastore for app usecases
+      templateRefreshed = False
+      Api => /v1/templates/ (Loop with max 3)
+        ids => array of merged value [politicalTemplateIds & greetingTemplateIds]
+        OnFailure: (index ++, continue)
+        OnSuccess:
+          save templates data to RoomDb[templates] with isPolitical flag
+          templateRefreshed = True
+          break loop
+      
+      activeTemplates[int] => get count from RoomDb[templates]
+      If templateRefreshed == False && 0 == activeTemplates:
+        Create LocalData of templates from UI json and save to RoomDb
+        Only active template ids array of merged value [politicalTemplateIds & greetingTemplateIds]
+      EndIf
+      
+      If not LogedIn (Datastore):
+        Goto GoogleLoginScreen
+        [Exit Screen]
+      EndIf
+      
+      If not SignupCompleted (Datastore):
+        Goto CreateAccountScreen
+        [Exit Screen]
+      EndIf
+
+      If not StateSelected (Datastore):
+        Goto SelectStateScreen
+        [Exit Screen]
+      EndIf
+
+      errorMessages = []
+      Api => /v1/users/me (loop with max 3) [bypassCache=True]
+        errorMessages = []
+        OnFailure: (index++, errorMessages = error.messages, continue)
+        OnSuccess:
+          userData = response
+          Save in RoomDb/Datastore
+          break
+      
+      If errorMessages not Empty:
+        Show Dialog with errorMessages
+        LogoutButton, RestartApp
+      EndIf
+      
+      Goto HomeScreen
+      [Exit Screen]
+   
+
+GoogleLoginScreen:
+  Api => /v1/oauth/configurations
+    OnFailure:
+      Show message in dialogue with two buttons
+        Restart: on click reload screen
+        Exit: Exit app
+      [Return]
+    OnSuccess:
+      GoogleLoginButton:
+        Disable Button
+        Show Loading
+        OAuth flow by Google
+          OnFailure:
+            Hide Loading
+            Enable Button
+            Show error message by google in toast
+            [Return]
+          OnSuccess:
+            Api => /v1/oauth/external/google
+              OnFailure:
+                Hide Loading
+                Enable Button
+                Show message in toast
+                [Return]
+            
+            Save data to datastore
+            Api => /v1/devices/ (with userId, loginId get from datastore) [On App Context]
+              OnSuccess:
+                Save device id in datastore
+              OnFailure:
+                Don't show error message
+                **(Run Background task for this until have success api with interval of 5 min)
+
+            If isSignup == True:
+              Goto CreateAccountScreen
+              [Exit Screen]
+            EndIf
+
+            If isStateSelected == False:
+              Goto SelectStateScreen
+              [Exit Screen]
+            EndIf
+
+            Goto HomeScreen
+            [Exit Screen]
+
+
+CreateAccountScreen:
+  MobileNumberField:
+    Mandatory, NumberOnly, LengthLimit: 10
+    Empty onLoading
+  FullNameField:
+    Mandatory, LengthLimit: 3-50, AlphaNumeric, Allow Symbols, Emojies
+    getData from Datastore/Parameter
+  DesignationField:
+    Optional, LengthLimit: 3-80, AlphaNumeric, Allow Symbols, Emojies
+    Empty onLoading
+  ReferralCodeField:
+    Optional, LengthLimit: 20, AlphaNumeric
+    Empty onLoading/Get value from InstallReffer(Android Api)
+
+  SaveButton:
+    Api => /v1/users/ [PATCH]
+      Body: {
+        "dialcode": "+91",
+        "phoneNumber": "", //field
+        "isWhatsappEnabled": true, 
+        "displayName": "string", //field
+        "designation": "string", //field
+        "referralCode": "string" //field
+      }
+      OnFailure:
+        EnableButton
+        HideLoading
+        Show error message on toast
+        [Return]
+
+      Goto SelectStateScreen
+        OnBackCallback: NoAction
+      [Exit Screen]
+
+  LogoutButton:
+    Run LogoutFunctionality
+    Goto GoogleLoginScreen
+    [Exit Screen]
+
+
+SelectStateScreen:
+  *OnSelectedCallback
+  *OnBackCallback
+  *HideBackButton = False
+
+  isMainStates = True
+  ShowLoading
+  DisableButtons
+  Api => /v1/states/
+    Queries:
+      bypassCache = False
+    OnFailure:
+      HideLoading
+      EnableButton
+      Show message on screen with reload button
+      [Return]
+    OnSuccess:
+      HideLoading
+      EnableButton
+      states = response
+      listData = states with filter isMain
+    OnPullRefresh: bypassCache=True
+
+  ButtonShowToggleClick:
+    If isMainStates == True:
+      ButtonText = "Other States"
+      isMainStates = False
+      listData = states with filter not isMain
+    EndIf
+
+    ButtonText = "Main States"
+    isMainStates = True
+    listData = states with filter isMain
+
+  OnSelected:
+    userData.partyData = initPartyDataObject()
+    userData.partyData.stateId = selectedStateId
+    userData.partyData.stateName = selectedStateName
+    Update [Datastore/RoomDb]
+
+    If OnSelectedCallback == Null:
+      Goto SelectDistrictScreen
+      [Exit Screen]
+    EndIf
+    OnSelectedCallback(selectedStateId, selectedStateName)
+    [Exit Screen]
+  
+  OnBack:
+    If HideBackButton == True:
+      [Return]
+    EndIf
+
+    If OnBackCallback == Null:
+      Goto BackScreen
+      [Return]
+    EndIf
+
+    OnBackCallback()
+  
+
+SelectDistrictScreen:
+  *StateId => Mandatory
+  *OnSelectedCallback
+  *OnBackCallback
+  *HideBackButton = False
+
+  ShowLoading
+  DisableButtons
+  Api => /v1/states/{id}/districts 
+    Path: {id} => StateId
+    Queries:
+      bypassCache = False
+    OnFailure:
+      HideLoading
+      EnableButton
+      Show message on screen with reload button
+      [Return]
+    OnSuccess:
+      HideLoading
+      EnableButton
+      listData = response
+    OnPullRefresh: bypassCache=True
+
+  OnSelected:
+    userData.partyData.districtId = selectedDistrictId
+    userData.partyData.districtName = selectedDistrictName
+    Update [Datastore/RoomDb]
+
+    If OnSelectedCallback == Null:
+      Goto HomeScreen
+      [Exit Screen]
+    EndIf
+    OnSelectedCallback(selectedDistrictId, selectedDistrictName)
+    [Exit Screen]
+  
+  OnBack:
+    If HideBackButton == True:
+      [Return]
+    EndIf
+
+    If OnBackCallback == Null:
+      Goto BackScreen
+      [Return]
+    EndIf
+
+    OnBackCallback()
+  
+
+HomeScreen:
+  If not LogedIn:
+    Goto GoogleLoginScreen
+    [Exit Screen]
+  EndIf
+
+  userData = get from RoomDb/Datastore
+  If userData == Null or Empty(according to RoomDb):
+    Api => /v1/users/me (loop with max 3)
+      OnFailure: (index++ , continue)
+      OnSuccess:
+        userData = response
+        Save in RoomDb/Datastore
+        break
+    
+    If userData not in RoomDb/Datastore:
+      Show message in toast
+      Run LogoutFunctionality
+      Goto GoogleLoginScreen
+      [Return]
+    EndIf
+  EndIf
+  
+  If not userData.templateData.greetings.templateId:
+    Api => /v1/users/change-template [Try within loop with 3 time]
+      Body: {
+        "greetings": {
+          "templateId": "string", // Select first id from RoomDb[templates] where not isPolitical
+          "activeDetails": [], // get data from UI [templateId] if support name, degination
+          "activeContacts": [], // get data from UI [templateId] if support phone, email 
+          "activeSocialLinks": [] // get data from UI [templateId] if support fb, insta, yt, twitter 
+        }
+      }
+      OnFailure: (index ++, continue)
+      OnSuccess:
+        userData.templateData.greetings = Body.greetings
+        Update to RoomDb/Datastore
+    If not userData.templateData.greetings.templateId:
+      Show dialogue with message => "Failed to set the default template. Please restart the app or try again later."
+      Restart App Button
+    EndIf
+  EndIf
+
+  Bottom Tabs (tabs Datastore [App Configurations])
+    Greetings (tabs[0 index or check id according to local routes]):
+      List Categories (tabs[index].posterCategories Datastore [App Configurations])
+      Share App Button(shareAppText, shareAppImageUrl  Datastore [App Configurations])
+
+      Api => /v1/posters/
+        Queries: 
+          pageIndex => 1 //default
+          pageSize => 20 //default
+          bypassCache => False //default
+          stateId => userData.partyData.stateId
+          categoryIds => Select all id of (tabs[index].posterCategories Datastore [App Configurations])
+        OnFailure:
+          If pageIndex == 1:
+            Show message in screen with reload Button
+            [Return]
+          Else:
+            Show error message in toast
+            [yaha pe hame dekhna hain kaise user fir se retry kar sakta hain]
+          EndIf
+        Populate Posters (for Poster Action see PosterActions)
+        OnScroll: pageIndex++
+          OnSuccess: Append Posters to current List(Bottom main add hona hain)
+        OnPullRefresh: bypassCache=True, pageIndex=1
+
+    Political (tabs[1 index or check id according to local routes]): //Action Done Only when user switch Tab
+      If userData.partyData.partyId == NullOrEmpty:
+        Goto SelectPartyScreen
+          OnSelectedCallback:
+            userData.partyData.partyId = selectedPartyId
+            Update userData to RoomDb/Datastore
+            ensurePoliticalTabInit()
+          OnBackCallback:
+            Navigate To GreetingsTab
+        [Return]
+      EndIf
+      ensurePoliticalTabInit()
+  
+  #ensurePoliticalTabInit():
+    activePartyId = userData.partyData.partyId
+    partyData = get from Datastore/RoomDb by activePartyId
+    If partyData == Null:
+      Api => /v1/parties/{id}
+        OnFailure:
+          Show error message on screen with Retry Button
+          [Return]
+        partyData = response
+        Save to Datastore/RoomDb
+        If userData.partyData.leadersIds == NullOrEmpty:
+          userData.partyData.leadersIds = Select id from partyData.leaders Where isPrivate == False && Limit 5
+          Update Datastore/RoomDb
+        EndIf
+    EndIf
+
+    If userData.templateData.political.templateId == NullOrEmpty:
+      politicalTemplates = Select RoomDb[templates] where isPolitical
+      ForEach partyData.templates.copy(): //use copy of array to handel index exception while removing
+        If it.id not available in politicalTemplates[id]:
+          DeleteItem: partyData.templates[id==it.id]
+        EndIf
+        map color if not available from politicalTemplates
+      EndForEach
+
+      If partyData.templates == Empty && politicalTemplates == Empty:
+        Show message on screen => "No active political template found."
+        Restart App Button 
+      ElseIf partyData.templates == Empty:
+        partyData.templates = [
+          Select First from politicalTemplates and map type
+        ]
+      EndIf
+
+      Update partyData[RoomDb/Datastore]
+      Api => /v1/users/change-template [Try within loop with 3 time]
+      Body: {
+        "political": {
+          "templateId": "", //Select first id from partyData.templates
+          "activeDetails": [], // get data from UI [templateId] if support name, degination
+          "activeContacts": [], // get data from UI [templateId] if support phone, email 
+          "activeSocialLinks": [] // get data from UI [templateId] if support fb, insta, yt, twitter 
+        }
+      }
+      OnFailure: (index ++, continue)
+      OnSuccess:
+        userData.templateData.political = Body.political
+        Update to RoomDb/Datastore
+      If not userData.templateData.political.templateId:
+        Show dialogue with message => "Failed to set the default template. Please restart the app or try again later."
+        Restart App Button
+      EndIf
+    EndIf
+
+    Api => /v1/posters/
+      Queries: 
+        pageIndex => 1 //default
+        pageSize => 20 //default
+        bypassCache => False //default
+        partyId => userData.partyData.partyId
+        stateId => userData.partyData.stateId
+      OnFailure:
+        If pageIndex == 1:
+          Show message in screen with reload Button
+          [Return]
+        Else:
+          Show error message in toast
+          [yaha pe hame dekhna hain kaise user fir se retry kar sakta hain]
+        EndIf
+      Populate Posters (for Poster Action see PosterActions)
+      OnScroll: pageIndex++
+        OnSuccess: Append Posters to current List(Bottom main add hona hain)
+      OnPullRefresh: bypassCache=True, pageIndex=1
+
+[PosterActions]
+  WhatsApp:
+    ensurePremium()
+    whatsAppShareBottomSheet() //already discuss
+  Facebook:
+    ensurePremium()
+    shareBottomSheet() //already discuss
+  Download:
+    ensurePremium()
+    downloadBottomSheet() //already discuss
+  EditPoster:
+    Open EditPosterBottomSheet
+      poster: (posterData)
+      isPolitical: tab.isPolitical
+    [Return]
+
+  #ensurePremium():
+    If appConfig.isPaymentModuleActive == True && userData.hasPremiumPlan == False:
+      Goto PremiumScreen
+      [Return]
+    EndIf
+
+EditPosterBottomSheet:
+
+  ChangeLeaders: If isPolitical
+    Open LeadersBottomSheet
+    [Return]
+  ChangeParty: If isPolitical
+    Goto Select Party Screen
+      OnSelectedCallback:
+        userData.partyData.partyId = selectedPartyId
+        Update userData to RoomDb/Datastore
+        ensurePoliticalTabInit()
+      OnBackCallback:
+        Open EditPosterBottomSheet
+          poster: poster
+          isPolitical: isPolitical
+    [Return]
+  EditPlate:
+    templates = []
+    If isPolitical:
+      ForEach RoomDb[partyData].templates:
+        map colors and configs
+      EndForEach
+      [Return]
+    EndIf
+
+    ForEach RoomDb[templates] where not isPolitical:
+      configure templates
+    EndForEach
+  EditProfile:
+    Goto PosterContentScreen
+    [Return]
+
+
+PosterContentScreen:
+  *IsPolitical
+
+  ShowLoading
+  ShowProfilePhotoLoading
+  Api => /v1/users/profile-photos (Async Call)
+    Queries:
+      bypassCache = False //default
+      pageIndex = 1 //default
+      pageSize = 3 
+    OnFailure:
+      HideProfilePhotoLoading
+      Show error message within photo section
+      Retry Button
+      [Return]
+    OnSuccess:
+      HideProfilePhotoLoading
+      activeDpId = userData.profileDpId
+      If activeDpId == NullOrEmpty:
+        listPhotos = map response
+        [Return]
+      EndIf
+
+      listPhotos = []
+      If activeDpId not in response[id]:
+        activePhoto = initObject(
+          id=userData.profileDpId,
+          url=userData.profileDp,
+          isActive=True
+        )
+        listPhotos.push(activePhoto)
+        listPhotos.extend(response.take(2))
+        [Return]
+      EndIf
+
+      listPhotos = map response
+      ForEach listPhotos:
+        If it.id == activeDpId:
+          it.isActive = True
+          break
+        EndIf
+      EndForEach
+      
+    OnPullRefresh: bypassCache=True
+
+  userData = get userData from [Datastore/RoomDb]
+  userTemplateConfig = userData.templateData.greetings
+  
+  If IsPolitical == True:
+    userTemplateConfig = userData.templateData.political
+  EndIf
+
+  If userTemplateConfig == NullOrEmpty:
+    HideLoading
+    Show error message on screen:  "Missing configuration, please restart application."
+    RetartAppButton
+    [Return]
+  EndIf
+
+  templateConfig = get RoomDb[templates] where id [userTemplateConfig.templateId]
+  
+  showActiveDetailsSection = False
+  showFullNameField = False
+  shwoDesignationField = False
+  If templateConfig.nameConfig || templateConfig.designationConfig:
+    showActiveDetailsSection = True
+    activeDetails = userTemplateConfig.activeDetails
+  EndIf
+
+  If templateConfig.nameConfig == Null:
+    showFullNameField = True
+    FullNameField:
+      Mandatory, LengthLimit: 3-50, AlphaNumeric, Allow Emojies, Allow Symbols
+      userData.displayName onLoading
+  EndIf
+
+  If templateConfig.designationConfig == Null:
+    shwoDesignationField = True
+    DesignationField:
+      Optional, LengthLimit: 3-80, AlphaNumeric, Allow Emojies, Allow Symbols
+      userData.designation onLoading
+  EndIf
+
+  showActiveContactSection = False
+  showMobileNumberField = False
+  shwoEmailIdField = False
+  If templateConfig.phoneConfig || templateConfig.emailConfig:
+    showActiveContactSection = True
+    activeContacts = userTemplateConfig.activeContacts
+  EndIf
+
+  If templateConfig.phoneConfig == Null:
+    showMobileNumberField = True
+    MobileNumberField:
+      Mandatory, NumberOnly, LengthLimit: 10
+      userData.phoneNumber onLoading
+  EndIf
+
+  If templateConfig.emailConfig == Null:
+    shwoEmailIdField = True
+    EmailIdField:
+      Mandatory, Disable
+      userData.emailId onLoading
+  EndIf
+  
+  showActiveSocialLinksSection = False
+  If templateConfig.socialLinksConfig:
+    activeSocialLinks = userTemplateConfig.activeSocialLinks
+    FacebookField:
+      Optional, LengthLimit: 5-50, AlphaNumeric, Allow (.) Only
+      userData.socialLinks.facebook onLoading
+    YoutubeField:
+      Optional, LengthLimit: 3-30, AlphaNumeric, Allow (. - _ · @) Only
+      userData.socialLinks.youtube onLoading
+    InstagramField:
+      Optional, LengthLimit: 64, AlphaNumeric, Allow (. - _) Only
+      userData.socialLinks.instagram onLoading
+    TwitterField:
+      Optional, LengthLimit: 4-20, AlphaNumeric, Allow (_) Only
+      userData.socialLinks.twitter onLoading
+  EndIf
+  
+

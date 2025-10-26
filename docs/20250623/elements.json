@@ -1,0 +1,224 @@
+{
+  "Components": [
+    {
+      "_id": "686916be2cf48513cac6d32d",
+      "TypeId": 101,
+      "ElementTypeId": 100,
+      "TextElement": {
+        "Key": "DATE_TAG_TEXT_RIGHT_ALIGN",
+        "Dimension": {
+          "Width": 100,
+          "Height": 40,
+          "MaxWidth": 150,
+          "MaxHeight": 50,
+          "AutoScale": true,
+          "UnitId": 1
+        },
+        "Padding": {
+          "Start": 16,
+          "End": 16,
+          "Top": 8,
+          "Bottom": 8
+        },
+        "Alignment": {
+          "HorizontalId": 2,
+          "VerticalId": 0
+        },
+        "ContentAlignment": {
+          "HorizontalId": 1,
+          "VerticalId": 1
+        },
+        "Background": {
+          "FillTypeId": 3,
+          "ImageUrl": "https://drawfixpub.b-cdn.net/images/202507/04/date-tag-04.png",
+          "ImageTypeId": 0
+        },
+        "Margin": {
+          "End": 40,
+          "Top": 40
+        },
+        "Shadow": {
+          "Blur": 6,
+          "Color": "rgba(0,0,0,0.25)",
+          "Offset": {
+            "Left": 2,
+            "Top": 2
+          }
+        },
+        "Clickable": true,
+        "MaxLines": 1,
+        "OverflowId": 1,
+        "SoftWrap": false,
+        "TextAlignId": 1,
+        "Font": {
+          "Family": "POPPINS",
+          "Size": 18,
+          "WeightId": 600,
+          "StyleId": 100
+        },
+        "Color": "#ffffff"
+      },
+      "CreatedAt": {
+        "$date": "2025-06-25T00:00:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "686ba969854c86668afca8b9",
+      "TypeId": 103,
+      "ElementTypeId": 104,
+      "GroupElement": {
+        "Key": "DarshanHeader",
+        "LayoutId": 0,
+        "Padding": {
+          "Start": 30,
+          "End": 30,
+          "Top": 20,
+          "Bottom": 20
+        },
+        "Background": {
+          "FillTypeId": 2,
+          "Gradient": "linear-gradient(to right, #ff0000, #8b3a3a)"
+        },
+        "Children": [
+          {
+            "Key": "TITLE_TEXT_ELEMENT",
+            "TypeId": 100,
+            "Text": "आज का दर्शन",
+            "Color": "#ffffff",
+            "Font": {
+              "Size": 64,
+              "WeightId": 700,
+              "Family": "Mangal"
+            },
+            "Shadow": {
+              "Blur": 2,
+              "Color": "#b8860b",
+              "Offset": {
+                "Left": 2,
+                "Top": 2
+              }
+            },
+            "Alignment": {
+              "HorizontalId": 0,
+              "VerticalId": 1
+            }
+          },
+          {
+            "Key": "RightTextGroup",
+            "TypeId": 104,
+            "LayoutId": 1,
+            "Spacing": 10,
+            "Alignment": {
+              "HorizontalId": 2,
+              "VerticalId": 1
+            },
+            "Children": [
+              {
+                "Key": "GOD_TEXT_ELEMENT",
+                "TypeId": 100,
+                "Text": "श्री राम लल्ला - अयोध्या वाले",
+                "Color": "#ffe066",
+                "Font": {
+                  "Size": 28,
+                  "WeightId": 500,
+                  "Family": "Mangal"
+                },
+                "TextAlignId": 2
+              },
+              {
+                "Key": "DATE_TEXT_ELEMENT",
+                "TypeId": 100,
+                "Text": "30 - जून - 2025",
+                "Color": "#00FF00",
+                "Font": {
+                  "Size": 32,
+                  "WeightId": 700,
+                  "Family": "Mangal"
+                },
+                "TextAlignId": 2
+              }
+            ]
+          }
+        ]
+      },
+      "CreatedAt": {
+        "$date": "2025-06-25T00:00:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    }
+  ],
+  "Elements": [
+    {
+      "_id": "686b85a1ae886102259e88cb",
+      "TypeId": 102,
+      "PosterId": "6837a5427df5d4258682fac1",
+      "ComponentId": "686916be2cf48513cac6d32d",
+      "ComponentTypeId": 101,
+      "ComponentCustomized": false,
+      "CreatedAt": {
+        "$date": "2025-06-25T00:00:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "686ba9640f4f9dca0f4cefc0",
+      "TypeId": 102,
+      "PosterId": "6837a53d7df5d4258682faa7",
+      "ComponentId": "686ba969854c86668afca8b9",
+      "ComponentTypeId": 103,
+      "ComponentCustomized": false,
+      "CreatedAt": {
+        "$date": "2025-06-25T00:00:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "TypeId": 102,
+      "PosterId": "poster_xyz789",
+      "ElementKey": "party_logo_component",
+      "ElementTypeId": 4,
+      "ComponentId": "component_logo_01",
+      "ComponentTypeId": 101,
+      "ComponentCustomized": false,
+      "ComponentElement": {
+        "ImageElement": {
+          "Url": "https://cdn.example.com/assets/logo.png",
+          "Width": 120,
+          "Height": 60
+        }
+      },
+      "TextElement": null,
+      "ImageElement": null,
+      "Clickable": true,
+      "IsActive": true,
+      "CreatedAt": "2025-07-05T12:00:00Z",
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "ModifiedAt": "2025-07-05T13:00:00Z",
+      "ModifiedBy": "64cd08aa94093d2caef463b9"
+    }
+  ],
+  "Attributes": [
+    {
+      "_id": "686baf4ffcf7616afd550158",
+      "TypeId": 103,
+      "EntityId": "6837a53d7df5d4258682faa7",
+      "Key": "DarshanConfig",
+      "Json": "{\"god\":\"Manohar Kumar\"}",
+      "Description": "Darshan card configuration.",
+      "CreatedAt": {
+        "$date": "2025-07-07T00:00:00.000Z"
+      },
+      "IsActive": true,
+      "IsReadOnly": false
+    }
+  ]
+}

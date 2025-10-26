@@ -1,0 +1,427 @@
+{
+  "Text": {
+    "Key": "TextElement-001",
+    "Dimension": {
+      "Width": 300,
+      "Height": 100,
+      "MinWidth": 100,
+      "MinHeight": 50,
+      "MaxWidth": 600,
+      "MaxHeight": 200,
+      "AspectRatio": "3:1",
+      "FillMaxWidth": false,
+      "FillMaxHeight": false,
+      "AutoScale": true,
+      "UnitId": 1
+    },
+    "Padding": {
+      "Start": 8,
+      "End": 8,
+      "Top": 4,
+      "Bottom": 4
+    },
+    "Alignment": {
+      "HorizontalId": 1,
+      "VerticalId": 2
+    },
+    "Background": {
+      "FillTypeId": 1,
+      "Color": "#f0f0f0",
+      "Gradient": "linear-gradient(to right, #ffffff, #eeeeee)",
+      "ImageUrl": "https://cdn.example.com/bg.jpg",
+      "ImageTypeId": 1
+    },
+    "Offset": {
+      "Left": 20,
+      "Top": 10
+    },
+    "Shadow": {
+      "Blur": 6,
+      "Color": "rgba(0,0,0,0.25)",
+      "Offset": {
+        "Left": 2,
+        "Top": 2
+      }
+    },
+    "Animation": {
+      "TypeId": 1,
+      "DirectionId": 2,
+      "EasingId": 1,
+      "DurationMs": 1000,
+      "DelayMs": 200,
+      "Repeat": false,
+      "Offset": {
+        "FromX": 0,
+        "FromY": -20,
+        "ToX": 0,
+        "ToY": 0
+      }
+    },
+    "Rotation": 0,
+    "ZIndex": 1,
+    "Border": {
+      "Radius": {
+        "TopStart": 5,
+        "TopEnd": 5,
+        "BottomStart": 5,
+        "BottomEnd": 5
+      },
+      "Color": "#000000",
+      "Width": 2,
+      "StyleId": 1
+    },
+    "Alpha": 1,
+    "Clickable": true,
+    "Text": "वन्दे मातरम्",
+    "MaxLines": 2,
+    "OverflowId": 1,
+    "SoftWrap": true,
+    "TextAlignId": 2,
+    "LineHeight": 1.4,
+    "LetterSpacing": 1.2,
+    "DecorationId": 2,
+    "Font": {
+      "Family": "Roboto",
+      "Size": 24,
+      "WeightId": 700,
+      "StyleId": 1,
+      "Url": "https://cdn.example.com/fonts/roboto-bold.ttf"
+    },
+    "Color": "#333333"
+  },
+  "Icon": {
+    "Key": "IconElement-001",
+    "Dimension": {
+      "Width": 64,
+      "Height": 64,
+      "MinWidth": 32,
+      "MinHeight": 32,
+      "MaxWidth": 128,
+      "MaxHeight": 128,
+      "AspectRatio": "1:1",
+      "FillMaxWidth": false,
+      "FillMaxHeight": false,
+      "AutoScale": true,
+      "UnitId": 1
+    },
+    "Padding": {
+      "Start": 6,
+      "End": 6,
+      "Top": 4,
+      "Bottom": 4
+    },
+    "Alignment": {
+      "HorizontalId": 1,
+      "VerticalId": 2
+    },
+    "Background": {
+      "FillTypeId": 2,
+      "Color": "#ffffff",
+      "Gradient": "linear-gradient(to bottom, #ffcc00, #ff9900)",
+      "ImageUrl": "https://cdn.example.com/icon-bg.jpg",
+      "ImageTypeId": 1
+    },
+    "Offset": {
+      "Left": 12,
+      "Top": 8
+    },
+    "Shadow": {
+      "Blur": 5,
+      "Color": "rgba(0, 0, 0, 0.3)",
+      "Offset": {
+        "Left": 1,
+        "Top": 3
+      }
+    },
+    "Animation": {
+      "TypeId": 2,
+      "DirectionId": 1,
+      "EasingId": 2,
+      "DurationMs": 800,
+      "DelayMs": 150,
+      "Repeat": true,
+      "Offset": {
+        "FromX": -10,
+        "FromY": 0,
+        "ToX": 0,
+        "ToY": 0
+      }
+    },
+    "Rotation": 45,
+    "ZIndex": 2,
+    "Border": {
+      "Radius": 8,
+      "Color": "#cccccc",
+      "Width": 1,
+      "StyleId": 1
+    },
+    "Alpha": 0.95,
+    "Clickable": true,
+    "Name": "star",
+    "ImageUrl": "https://cdn.example.com/icons/star.svg",
+    "Tint": "#ffaa00",
+    "Scale": 1.2
+  },
+  "Image": {
+    "Key": "ImageElement-001",
+    "Dimension": {
+      "Width": 400,
+      "Height": 300,
+      "MinWidth": 100,
+      "MinHeight": 100,
+      "MaxWidth": 800,
+      "MaxHeight": 600,
+      "AspectRatio": "4:3",
+      "FillMaxWidth": false,
+      "FillMaxHeight": false,
+      "AutoScale": true,
+      "UnitId": 1
+    },
+    "Padding": {
+      "Start": 10,
+      "End": 10,
+      "Top": 5,
+      "Bottom": 5
+    },
+    "Alignment": {
+      "HorizontalId": 2,
+      "VerticalId": 2
+    },
+    "Background": {
+      "FillTypeId": 1,
+      "Color": "#ffffff",
+      "Gradient": "linear-gradient(to right, #e0e0e0, #ffffff)",
+      "ImageUrl": "https://cdn.example.com/bg-layer.png",
+      "ImageTypeId": 1
+    },
+    "Offset": {
+      "Left": 20,
+      "Top": 15
+    },
+    "Shadow": {
+      "Blur": 6,
+      "Color": "rgba(0, 0, 0, 0.2)",
+      "Offset": {
+        "Left": 3,
+        "Top": 3
+      }
+    },
+    "Animation": {
+      "TypeId": 1,
+      "DirectionId": 2,
+      "EasingId": 3,
+      "DurationMs": 1000,
+      "DelayMs": 100,
+      "Repeat": false,
+      "Offset": {
+        "FromX": 0,
+        "FromY": -50,
+        "ToX": 0,
+        "ToY": 0
+      }
+    },
+    "Rotation": 0,
+    "ZIndex": 1,
+    "Border": {
+      "Radius": {
+        "TopStart": 10,
+        "TopEnd": 10,
+        "BottomStart": 10,
+        "BottomEnd": 10
+      },
+      "Color": "#000000",
+      "Width": 2,
+      "StyleId": 1
+    },
+    "Alpha": 1.0,
+    "Clickable": true,
+    "Url": "https://cdn.example.com/posters/sample.jpg",
+    "TypeId": 1,
+    "ContentScaleId": 2,
+    "Tint": "#ffffff",
+    "Blur": {
+      "Radius": 5,
+      "DirectionId": 1,
+      "Colors": [
+        "#ffffff",
+        "#dddddd"
+      ],
+      "Width": 400,
+      "Height": 300
+    },
+    "BgOverlay": true,
+    "PlaceholderUrl": "https://cdn.example.com/posters/placeholder.png"
+  },
+  "Shape": {
+    "Key": "ShapeElement-001",
+    "Dimension": {
+      "Width": 120,
+      "Height": 120,
+      "MinWidth": 60,
+      "MinHeight": 60,
+      "MaxWidth": 240,
+      "MaxHeight": 240,
+      "AspectRatio": "1:1",
+      "FillMaxWidth": false,
+      "FillMaxHeight": false,
+      "AutoScale": true,
+      "UnitId": 1
+    },
+    "Padding": {
+      "Start": 5,
+      "End": 5,
+      "Top": 5,
+      "Bottom": 5
+    },
+    "Alignment": {
+      "HorizontalId": 1,
+      "VerticalId": 2
+    },
+    "Background": {
+      "FillTypeId": 1,
+      "Color": "#ffdddd",
+      "Gradient": "linear-gradient(to bottom right, #ff9999, #ffdddd)",
+      "ImageUrl": "https://cdn.example.com/bg-shape.png",
+      "ImageTypeId": 1
+    },
+    "Offset": {
+      "Left": 15,
+      "Top": 20
+    },
+    "Shadow": {
+      "Blur": 4,
+      "Color": "rgba(0, 0, 0, 0.15)",
+      "Offset": {
+        "Left": 2,
+        "Top": 2
+      }
+    },
+    "Animation": {
+      "TypeId": 1,
+      "DirectionId": 2,
+      "EasingId": 1,
+      "DurationMs": 700,
+      "DelayMs": 100,
+      "Repeat": false,
+      "Offset": {
+        "FromX": -30,
+        "FromY": 0,
+        "ToX": 0,
+        "ToY": 0
+      }
+    },
+    "Rotation": 30,
+    "ZIndex": 3,
+    "Border": {
+      "Radius": 12,
+      "Color": "#990000",
+      "Width": 2,
+      "StyleId": 2
+    },
+    "Alpha": 0.85,
+    "Clickable": false,
+    "TypeId": 2,
+    "Sides": 6,
+    "PathData": "M10 80 Q 95 10 180 80 T 350 80"
+  },
+  "Group": {
+    "Key": "GroupElement-001",
+    "Dimension": {
+      "Width": 500,
+      "Height": 300,
+      "AspectRatio": "5:3",
+      "AutoScale": true,
+      "UnitId": 1
+    },
+    "Padding": {
+      "Start": 10,
+      "End": 10,
+      "Top": 10,
+      "Bottom": 10
+    },
+    "Alignment": {
+      "HorizontalId": 2,
+      "VerticalId": 1
+    },
+    "Background": {
+      "FillTypeId": 1,
+      "Color": "#f0f0f0"
+    },
+    "Offset": {
+      "Left": 30,
+      "Top": 50
+    },
+    "Shadow": {
+      "Blur": 8,
+      "Color": "rgba(0, 0, 0, 0.2)",
+      "Offset": {
+        "Left": 3,
+        "Top": 3
+      }
+    },
+    "Animation": {
+      "TypeId": 2,
+      "DirectionId": 3,
+      "EasingId": 1,
+      "DurationMs": 1200,
+      "DelayMs": 0,
+      "Repeat": false
+    },
+    "Rotation": 0,
+    "ZIndex": 1,
+    "Border": {
+      "Radius": {
+        "TopStart": 12,
+        "TopEnd": 12,
+        "BottomStart": 12,
+        "BottomEnd": 12
+      },
+      "Color": "#cccccc",
+      "Width": 2,
+      "StyleId": 1
+    },
+    "Alpha": 1,
+    "Clickable": true,
+    "LayoutId": 1,
+    "Spacing": 12,
+    "ClipChildren": true,
+    "JustifyContentId": 2,
+    "AlignItemsId": 2,
+    "Children": [
+      {
+        "Key": "TextElement-Child",
+        "Text": "भारत माता की जय",
+        "Color": "#222222",
+        "Font": {
+          "Family": "Poppins",
+          "Size": 20,
+          "WeightId": 600,
+          "StyleId": 1
+        },
+        "TextAlignId": 2,
+        "LineHeight": 1.5,
+        "Dimension": {
+          "Width": 200,
+          "Height": 50
+        },
+        "Padding": {
+          "Start": 8,
+          "End": 8
+        },
+        "Alpha": 1,
+        "Clickable": false
+      },
+      {
+        "Key": "ImageElement-Child",
+        "Url": "https://cdn.example.com/images/flag.png",
+        "ContentScaleId": 2,
+        "Dimension": {
+          "Width": 100,
+          "Height": 60
+        },
+        "Alpha": 1,
+        "Clickable": false
+      }
+    ]
+  }
+}

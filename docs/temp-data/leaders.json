@@ -1,0 +1,765 @@
+{
+  "Leaders": [
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Devendra Fadnavis",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Bhajan Lal Sharma",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Dr. Mohan Yadav",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Samrat Choudhary",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Pushkar Singh Dhami",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Himanta Biswa Sarma",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Dr. Manik Saha",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Nayab Singh Saini",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Pramod Sawant",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Y Patton",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Vishnu Deo Sai",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Pema Khandu",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Yogi Adityanath",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri N. Biren Singh",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Arun Sao",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Mohan Charan Majhi",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Jagdish Devda",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Vijay Kumar Sinha",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Rajendra Shukla",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Dr. Prem Chand Bairwa",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Smt. Pravati Parida",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Kanak Vardhan Singh Deo",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Keshav Prasad Maurya",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Smt. Diya Kumari",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Brajesh Pathak",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "ObjectId()",
+      "Name": "Shri Vijay Sharma",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "<blank>"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    }
+  ],
+  "temp": [
+    {
+      "_id": "656359f4d8f5c60275d1c1ee",
+      "Name": "Narender Modi",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "https://ptechpub.b-cdn.net/202411/30/bjp-modi.png"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1ef",
+      "Name": "Amit Shah",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "https://ptechpub.b-cdn.net/202411/30/bjp-amit-shah.png"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1f0",
+      "Name": "Atal Bihari Bajpay",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "https://ptechpub.b-cdn.net/202411/30/bjp-atalji.png"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1f1",
+      "Name": "JP Nadda",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "https://ptechpub.b-cdn.net/202411/30/bjp-jp-nadda.png"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+
+    {
+      "_id": "656359f4d8f5c60275d1c1f3",
+      "Name": "Jawaharlal Nehru",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "https://ptechpub.b-cdn.net/202411/30/inc-jawahar-lal-nehru.png"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1f4",
+      "Name": "Indira Gandhi",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "https://ptechpub.b-cdn.net/202411/30/inc-indira.png"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1f5",
+      "Name": "Rahul Gandhi",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "https://ptechpub.b-cdn.net/202411/30/inc-rahul-gandhi.png"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1f6",
+      "Name": "Mallikarjun Kharge",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "https://ptechpub.b-cdn.net/202411/30/inc-kharge.png"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+
+    {
+      "_id": "656359f4d8f5c60275d1c1f7",
+      "Name": "Arvind Kejriwal",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "https://ptechpub.b-cdn.net/202411/30/aap-kejriwal.png"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1f8",
+      "Name": "Manish Sisodia",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "https://ptechpub.b-cdn.net/202411/30/aap-manish-sisodia.png"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1f9",
+      "Name": "Bhagwant Mann",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "https://ptechpub.b-cdn.net/202411/30/aap-bhagwat-maan.png"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1fa",
+      "Name": "Atishi Marlena",
+      "Images": [
+        {
+          "TypeId": 101,
+          "ImageUrl": "https://ptechpub.b-cdn.net/202411/30/aap-atishi.png"
+        }
+      ],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    }
+  ],
+
+  "PartyLeaders":[
+    {
+      "_id": "656359f4d8f5c60275d1c1fb",
+      "PartyId": "64c12fa4e6f5c2b6f432abcd",
+      "LeaderId": "656359f4d8f5c60275d1c1ee",
+      "StateIds": [],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1fc",
+      "PartyId": "64c12fa4e6f5c2b6f432abcd",
+      "LeaderId": "656359f4d8f5c60275d1c1ef",
+      "StateIds": [],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1fd",
+      "PartyId": "64c12fa4e6f5c2b6f432abcd",
+      "LeaderId": "656359f4d8f5c60275d1c1f1",
+      "StateIds": [],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1fe",
+      "PartyId": "64c12fa4e6f5c2b6f432abcd",
+      "LeaderId": "656359f4d8f5c60275d1c1f0",
+      "StateIds": [],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+
+    {
+      "_id": "656359f4d8f5c60275d1c1ff",
+      "PartyId": "64c12fa4e6f5c2b6f432abce",
+      "LeaderId": "656359f4d8f5c60275d1c1f3",
+      "StateIds": [],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c200",
+      "PartyId": "64c12fa4e6f5c2b6f432abce",
+      "LeaderId": "656359f4d8f5c60275d1c1f4",
+      "StateIds": [],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c201",
+      "PartyId": "64c12fa4e6f5c2b6f432abce",
+      "LeaderId": "656359f4d8f5c60275d1c1f5",
+      "StateIds": [],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c202",
+      "PartyId": "64c12fa4e6f5c2b6f432abce",
+      "LeaderId": "656359f4d8f5c60275d1c1f6",
+      "StateIds": [],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+
+    {
+      "_id": "656359f4d8f5c60275d1c203",
+      "PartyId": "64c12fa4e6f5c2b6f432abcf",
+      "LeaderId": "656359f4d8f5c60275d1c1f7",
+      "StateIds": [],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c204",
+      "PartyId": "64c12fa4e6f5c2b6f432abcf",
+      "LeaderId": "656359f4d8f5c60275d1c1f8",
+      "StateIds": [],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c205",
+      "PartyId": "64c12fa4e6f5c2b6f432abcf",
+      "LeaderId": "656359f4d8f5c60275d1c1f9",
+      "StateIds": [],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c206",
+      "PartyId": "64c12fa4e6f5c2b6f432abcf",
+      "LeaderId": "656359f4d8f5c60275d1c1fa",
+      "StateIds": [],
+      "SortingOrder": 0,
+      "IsPublic": true,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Create subscription in razorpay
+Save subscription details in db with razorpay details
+
+
+
+Valid Active status
+  Active
+  Authenticated
+  Pending =>
+
+
+If Created status check with plan Id 
+  update with plan id, start date, remaning count, quantity
+
+
+subscription mai upi mode main addon nh lagega
+

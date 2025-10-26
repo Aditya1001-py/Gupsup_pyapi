@@ -1,0 +1,111 @@
+fun shareImageWithApp(context: Context, packageName: String, imageFile: File) {
+    val imageUri: Uri = FileProvider.getUriForFile(
+        context,
+        "${context.packageName}.provider",
+        imageFile
+    )
+
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "image/*"
+        putExtra(Intent.EXTRA_STREAM, imageUri)
+        setPackage(packageName)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+
+    context.startActivity(Intent.createChooser(intent, "Share Image"))
+}
+
+
+import android.content.Context
+import android.content.pm.PackageManager
+
+fun isAppInstalled(context: Context, packageName: String): Boolean {
+    return try {
+        context.packageManager.getPackageInfo(packageName, 0)
+        true
+    } catch (e: PackageManager.NameNotFoundException) {
+        false
+    }
+}
+
+import androidx.compose.material.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.tooling.preview.Preview
+import android.content.Intent
+import android.net.Uri
+import androidx.core.content.FileProvider
+import java.io.File
+
+@Composable
+fun ShareImageBottomSheet(
+    onDismiss: () -> Unit,
+    onSelectWhatsApp: () -> Unit,
+    onSelectWhatsAppBusiness: () -> Unit
+) {
+    ModalBottomSheetLayout(
+        sheetContent = {
+            Column {
+                TextButton(onClick = onSelectWhatsApp) {
+                    Text("Share with WhatsApp")
+                }
+                TextButton(onClick = onSelectWhatsAppBusiness) {
+                    Text("Share with WhatsApp Business")
+                }
+            }
+        },
+        sheetState = rememberModalBottomSheetState(initialValue = ModalBottomSheetValue.Hidden),
+        content = {
+            // Main UI content here
+        }
+    )
+}
+
+
+@Composable
+fun ShareImageButton() {
+    val context = LocalContext.current
+    var showBottomSheet by remember { mutableStateOf(false) }
+
+    val imageFile = File(context.getExternalFilesDir(null), "your_image.jpg")
+
+    val isWhatsAppInstalled = isAppInstalled(context, "com.whatsapp")
+    val isWhatsAppBusinessInstalled = isAppInstalled(context, "com.whatsapp.w4b")
+
+    Button(onClick = {
+        when {
+            isWhatsAppInstalled && isWhatsAppBusinessInstalled -> {
+                // Show bottom sheet if both are installed
+                showBottomSheet = true
+            }
+            isWhatsAppInstalled -> {
+                // Directly share with WhatsApp
+                shareImageWithApp(context, "com.whatsapp", imageFile)
+            }
+            isWhatsAppBusinessInstalled -> {
+                // Directly share with WhatsApp Business
+                shareImageWithApp(context, "com.whatsapp.w4b", imageFile)
+            }
+            else -> {
+                // Handle case where neither app is installed
+                Toast.makeText(context, "Neither WhatsApp nor WhatsApp Business is installed.", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }) {
+        Text("Share Image")
+    }
+
+    if (showBottomSheet) {
+        ShareImageBottomSheet(
+            onDismiss = { showBottomSheet = false },
+            onSelectWhatsApp = {
+                showBottomSheet = false
+                shareImageWithApp(context, "com.whatsapp", imageFile)
+            },
+            onSelectWhatsAppBusiness = {
+                showBottomSheet = false
+                shareImageWithApp(context, "com.whatsapp.w4b", imageFile)
+            }
+        )
+    }
+}

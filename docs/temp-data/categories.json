@@ -1,0 +1,178 @@
+[
+  {
+    "_id": "656359f4d8f5c60275d1c1e1",
+    "TypeId": "64a2aada190f6b77a9305736",
+    "Title": "Political - BJP",
+    "Description": "This category is specifically for BJP posters.",
+    "SortingOrder": 100,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1e2",
+    "TypeId": "64a2aada190f6b77a9305736",
+    "Title": "Political - Congress",
+    "Description": "This category is specifically for Congress posters.",
+    "SortingOrder": 200,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1e3",
+    "TypeId": "64a2aada190f6b77a9305736",
+    "Title": "Political - AAP",
+    "Description": "This category is specifically for Aam Aadmi Party posters.",
+    "SortingOrder": 300,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1e4",
+    "TypeId": "64a2aada190f6b77a9305736",
+    "Title": "Good Morning",
+    "Description": "This category is for Good Morning posters.",
+    "SortingOrder": 400,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1e5",
+    "TypeId": "64a2aada190f6b77a9305736",
+    "Title": "Good Night",
+    "Description": "This category is for Good Night posters.",
+    "SortingOrder": 500,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1e6",
+    "TypeId": "64a2aada190f6b77a9305736",
+    "Title": "Birthday",
+    "Description": "This category is for Birthday posters.",
+    "SortingOrder": 600,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1e7",
+    "TypeId": "64a2aada190f6b77a9305736",
+    "Title": "Motivation",
+    "Description": "This category is for Motivational posters.",
+    "SortingOrder": 700,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1e8",
+    "TypeId": "64a2aada190f6b77a9305736",
+    "Title": "Suvichar",
+    "Description": "This category is for Suvichar posters.",
+    "SortingOrder": 800,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1e9",
+    "TypeId": "64a2aada190f6b77a9305736",
+    "Title": "Anniversary",
+    "Description": "This category is for Anniversary posters.",
+    "SortingOrder": 900,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1ea",
+    "TypeId": "64a2aada190f6b77a9305736",
+    "Title": "Islamic Quotes",
+    "Description": "This category is for Islamic Quotes posters.",
+    "SortingOrder": 1000,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1eb",
+    "TypeId": "64a2aada190f6b77a9305736",
+    "Title": "Bhagwan",
+    "Description": "This category is for Bhagwan posters.",
+    "SortingOrder": 1100,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1ec",
+    "TypeId": "64a2aada190f6b77a9305736",
+    "Title": "Sad",
+    "Description": "This category is for Sad posters.",
+    "SortingOrder": 1200,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1ed",
+    "TypeId": "64a2aada190f6b77a9305736",
+    "Title": "Updesh",
+    "Description": "This category is for Updesh posters.",
+    "SortingOrder": 1300,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1ee",
+    "TypeId": "64a2aada190f6b77a9305736",
+    "Title": "Attitude",
+    "Description": "This category is for Attitude posters.",
+    "SortingOrder": 1400,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1e5",
+    "TypeId": "656359f4d8f5c60275d1c1e4",
+    "Title": "Political Template",
+    "Description": "This category is for political poster templates.",
+    "SortingOrder": 100,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "656359f4d8f5c60275d1c1eb",
+    "TypeId": "656359f4d8f5c60275d1c1e4",
+    "Title": "Greeting Template",
+    "Description": "This category is for greeting poster templates.",
+    "SortingOrder": 100,
+    "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+    "CreatedBy": "64cd08aa94093d2caef463b9",
+    "IsActive": true,
+    "Deleted": false
+  }
+]

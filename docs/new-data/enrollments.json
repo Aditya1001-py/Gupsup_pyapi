@@ -1,0 +1,24 @@
+{
+  "Enrollments": [
+    {
+      "_id": "6821e2f38f354eead23179fb",
+      "UserId": "67e23d8edf01b5c42f2a4ea8",
+      "CountryId": "64d6c9118312cbbe140a8daf",
+      "ProductTypeId": 100,
+      "ProductId": "674c7828f6bc69b867d1ad78",
+      "SubscriptionId": "681b244f00932bf6fa600bce",
+      "StartedAt": { "$date": "2025-05-10T00:00:00.000Z" },
+      "ExpiredAt": { "$date": "2025-06-10T00:00:00.000Z" },
+      "BufferExpiredAt": { "$date": "2025-06-17T00:00:00.000Z" },
+      "ModeId": 101,
+      "StatusId": 101,
+      "IsFree": false,
+      "Remarks": ["First-time enrollment", "Special discount applied"],
+      "CreatedAt": { "$date": "2025-05-12T00:05:00.456Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    }
+    
+  ]
+}

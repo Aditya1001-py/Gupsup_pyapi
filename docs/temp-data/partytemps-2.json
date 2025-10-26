@@ -1,0 +1,254 @@
+[
+  {
+    "_id": "679c90efaff26057a9357d17",
+    "PartyId": "67667ff93e2b5f9b40b2d33e",
+    "TemplateId": "678cfd8fc77c7af647707826",
+    "TemplateColors": "{\"name\": \"#000000\", \"designation\": \"#006633\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#004d33\", \"#ffffff\", \"#ff6600\", \"#ff6600\"], \"others\": [\"#ff6d0d\", \"#fef8f5\"]}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d18",
+    "PartyId": "67667ff93e2b5f9b40b2d33e",
+    "TemplateId": "678cff67c77c7af647707829",
+    "TemplateColors": "{\"name\": \"#ffffff\", \"designation\": \"#000000\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#ff6600\", \"#006633\", \"#ff6600\", \"#35865d\"], \"others\": []}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d19",
+    "PartyId": "67667ff93e2b5f9b40b2d33d",
+    "TemplateId": "678cfd8fc77c7af647707826",
+    "TemplateColors": "{\"name\": \"#000000\", \"designation\": \"#ffffff\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#006433\", \"#ff6600\", \"#660066\", \"#ff6600\"], \"others\": [\"#006433\", \"#004d33\"]}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d1a",
+    "PartyId": "67667ff93e2b5f9b40b2d33d",
+    "TemplateId": "678cff67c77c7af647707829",
+    "TemplateColors": "{\"name\": \"#ffffff\", \"designation\": \"#0a0400\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#ff6600\", \"#006633\", \"#006633\", \"#ff6600\"], \"others\": []}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d1b",
+    "PartyId": "67667ff93e2b5f9b40b2d340",
+    "TemplateId": "678cfd8fc77c7af647707826",
+    "TemplateColors": "{\"name\": \"#000000\", \"designation\": \"#000000\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#003399\", \"#ffffff\", \"#000066\", \"#000066\"], \"others\": [\"#5d9cff\", \"#00ccff\"]}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d1c",
+    "PartyId": "67667ff93e2b5f9b40b2d340",
+    "TemplateId": "678cff67c77c7af647707829",
+    "TemplateColors": "{\"name\": \"#ffffff\", \"designation\": \"#ffffff\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#0114a1\", \"#000066\", \"#000066\", \"#0114a1\"], \"others\": []}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d1d",
+    "PartyId": "67667ff93e2b5f9b40b2d341",
+    "TemplateId": "678cfd8fc77c7af647707826",
+    "TemplateColors": "{\"name\": \"#000000\", \"designation\": \"#000000\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#336699\", \"#ffffff\", \"#003399\", \"#08399c\"], \"others\": [\"#649aff\", \"#336699\"]}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d1e",
+    "PartyId": "67667ff93e2b5f9b40b2d341",
+    "TemplateId": "678cff67c77c7af647707829",
+    "TemplateColors": "{\"name\": \"#ffffff\", \"designation\": \"#ffffff\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#003399\", \"#336699\", \"#336699\", \"#023599\"], \"others\": []}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d1f",
+    "PartyId": "67667ff93e2b5f9b40b2d349",
+    "TemplateId": "678cfd8fc77c7af647707826",
+    "TemplateColors": "{\"name\": \"#000000\", \"designation\": \"#000000\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#ff0000\", \"#ffffff\", \"#006633\", \"#006633\"], \"others\": [\"#ff1818\", \"#ffdddd\"]}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d20",
+    "PartyId": "67667ff93e2b5f9b40b2d349",
+    "TemplateId": "678cff67c77c7af647707829",
+    "TemplateColors": "{\"name\": \"#ffffff\", \"designation\": \"#ffffff\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#ff0000\", \"#006633\", \"#006633\", \"#ff0000\"], \"others\": []}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d21",
+    "PartyId": "67667ff93e2b5f9b40b2d34a",
+    "TemplateId": "678cfd8fc77c7af647707826",
+    "TemplateColors": "{\"name\": \"#000000\", \"designation\": \"#ffffff\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#037f05\", \"#ffffff\", \"#037f05\", \"#000000\"], \"others\": [\"#44a246\", \"#44a246\"]}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d22",
+    "PartyId": "67667ff93e2b5f9b40b2d34a",
+    "TemplateId": "678cff67c77c7af647707829",
+    "TemplateColors": "{\"name\": \"#000000\", \"designation\": \"#ffffff\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#037f05\", \"#037f05\", \"#000000\", \"#44a246\"], \"others\": []}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d23",
+    "PartyId": "67667ff93e2b5f9b40b2d359",
+    "TemplateId": "678cfd8fc77c7af647707826",
+    "TemplateColors": "{\"name\": \"#000000\", \"designation\": \"#006633\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#004d33\", \"#ffffff\", \"#ff6600\", \"#ff6600\"], \"others\": [\"#ff6d0d\", \"#fef8f5\"]}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d24",
+    "PartyId": "67667ff93e2b5f9b40b2d359",
+    "TemplateId": "678cff67c77c7af647707829",
+    "TemplateColors": "{\"name\": \"#ffffff\", \"designation\": \"#000000\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#ff6600\", \"#006633\", \"#ff6600\", \"#35865d\"], \"others\": []}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d25",
+    "PartyId": "67667ff93e2b5f9b40b2d35a",
+    "TemplateId": "678cfd8fc77c7af647707826",
+    "TemplateColors": "{\"name\": \"#000000\", \"designation\": \"#006633\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#015519\", \"#ffffff\", \"#009933\", \"#000000\"], \"others\": [\"#ffffff\", \"#4d875d\"]}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d26",
+    "PartyId": "67667ff93e2b5f9b40b2d35a",
+    "TemplateId": "678cff67c77c7af647707829",
+    "TemplateColors": "{\"name\": \"#ffffff\", \"designation\": \"#000000\", \"socialLinks\": \"#000000\", \"contacts\": \"#000000\", \"email\": \"#000000\", \"phone\": \"#000000\", \"backgrounds\": [\"#015519\", \"#ffffff\", \"#000000\", \"#015519\"], \"others\": []}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d27",
+    "PartyId": "676954b9ccb8e8e3d5f311ee",
+    "TemplateId": "678cfd8fc77c7af647707826",
+    "TemplateColors": "{\"name\": \"#000000\", \"designation\": \"#000000\", \"socialLinks\": \"#000000\", \"contacts\": \"#000000\", \"email\": \"#000000\", \"phone\": \"#000000\", \"backgrounds\": [\"#ffff00\", \"#ffffff\", \"#ffcc00\", \"#000000\"], \"others\": [\"#fefefe\", \"#ffda4a\"]}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d28",
+    "PartyId": "676954b9ccb8e8e3d5f311ee",
+    "TemplateId": "678cff67c77c7af647707829",
+    "TemplateColors": "{\"name\": \"#302c2d\", \"designation\": \"#302c2d\", \"socialLinks\": \"#000000\", \"contacts\": \"#000000\", \"email\": \"#000000\", \"phone\": \"#000000\", \"backgrounds\": [\"#ffff00\", \"#ffcc00\", \"#ffcc00\", \"#ffff17\"], \"others\": []}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d29",
+    "PartyId": "676954b9ccb8e8e3d5f311f0",
+    "TemplateId": "678cfd8fc77c7af647707826",
+    "TemplateColors": "{\"name\": \"#000000\", \"designation\": \"#000000\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#ff0000\", \"#ffffff\", \"#006633\", \"#006633\"], \"others\": [\"#ff1818\", \"#ffdddd\"]}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d2a",
+    "PartyId": "676954b9ccb8e8e3d5f311f0",
+    "TemplateId": "678cff67c77c7af647707829",
+    "TemplateColors": "{\"name\": \"#ffffff\", \"designation\": \"#ffffff\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#ff0000\", \"#006633\", \"#006633\", \"#ff0000\"], \"others\": []}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d2b",
+    "PartyId": "676954b9ccb8e8e3d5f311f1",
+    "TemplateId": "678cfd8fc77c7af647707826",
+    "TemplateColors": "{\"name\": \"#000000\", \"designation\": \"#000000\", \"socialLinks\": \"#000000\", \"contacts\": \"#000000\", \"email\": \"#000000\", \"phone\": \"#000000\", \"backgrounds\": [\"#ffff00\", \"#ffffff\", \"#ffcc00\", \"#000000\"], \"others\": [\"#fefefe\", \"#ffda4a\"]}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d2c",
+    "PartyId": "676954b9ccb8e8e3d5f311f1",
+    "TemplateId": "678cff67c77c7af647707829",
+    "TemplateColors": "{\"name\": \"#302c2d\", \"designation\": \"#302c2d\", \"socialLinks\": \"#000000\", \"contacts\": \"#000000\", \"email\": \"#000000\", \"phone\": \"#000000\", \"backgrounds\": [\"#ffff00\", \"#ffcc00\", \"#ffcc00\", \"#ffff17\"], \"others\": []}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d2d",
+    "PartyId": "676954b9ccb8e8e3d5f311f4",
+    "TemplateId": "678cfd8fc77c7af647707826",
+    "TemplateColors": "{\"name\": \"#000000\", \"designation\": \"#000000\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#003399\", \"#ffffff\", \"#000066\", \"#000066\"], \"others\": [\"#5d9cff\", \"#00ccff\"]}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d2e",
+    "PartyId": "676954b9ccb8e8e3d5f311f4",
+    "TemplateId": "678cff67c77c7af647707829",
+    "TemplateColors": "{\"name\": \"#ffffff\", \"designation\": \"#ffffff\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#0114a1\", \"#000066\", \"#000066\", \"#0114a1\"], \"others\": []}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d2f",
+    "PartyId": "67667ff93e2b5f9b40b2d347",
+    "TemplateId": "678cfd8fc77c7af647707826",
+    "TemplateColors": "{\"name\": \"#000000\", \"designation\": \"#000000\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#f37021\", \"#ffffff\", \"#000000\", \"#000000\"], \"others\": [\"#ff7345\", \"#ffefea\"]}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d30",
+    "PartyId": "67667ff93e2b5f9b40b2d347",
+    "TemplateId": "678cff67c77c7af647707829",
+    "TemplateColors": "{\"name\": \"#ffffff\", \"designation\": \"#ffffff\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#f37021\", \"#000000\", \"#000000\", \"#f37021\"], \"others\": []}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d31",
+    "PartyId": "67667ff93e2b5f9b40b2d35b",
+    "TemplateId": "678cfd8fc77c7af647707826",
+    "TemplateColors": "{\"name\": \"#000000\", \"designation\": \"#ff7701\", \"socialLinks\": \"#ffffff\", \"contacts\": \"#ffffff\", \"email\": \"#ffffff\", \"phone\": \"#ffffff\", \"backgrounds\": [\"#ff7701\", \"#ffffff\", \"#27176f\", \"#27176f\"], \"others\": [\"#fefefe\", \"#ff8635\"]}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  },
+  {
+    "_id": "679c90efaff26057a9357d32",
+    "PartyId": "67667ff93e2b5f9b40b2d35b",
+    "TemplateId": "678cff67c77c7af647707829",
+    "TemplateColors": "{\"name\": \"#ffffff\", \"designation\": \"#000000\", \"socialLinks\": \"#000000\", \"contacts\": \"#000000\", \"email\": \"#000000\", \"phone\": \"#000000\", \"backgrounds\": [\"#27176f\", \"#ff7701\", \"#ff7701\", \"#27176f\"], \"others\": []}",
+    "SortingOrder": 0,
+    "IsActive": true,
+    "Deleted": false
+  }
+]

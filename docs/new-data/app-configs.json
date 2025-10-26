@@ -1,0 +1,83 @@
+{
+  "AppSettings": [
+    {
+      "_id": "67dd4835d5f250510f203c24",
+      "SettingKey": "AboutUsLink",
+      "ExternalId": "com.poster.android",
+      "SettingValue": "https://www.drawfix.in",
+      "IsReadOnly": false,
+      "CreatedAt": {
+        "$date": "2025-03-21T16:37:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "67dd49cf45c6d36aedacf276",
+      "ExternalId": "com.poster.android",
+      "SettingKey": "TermsConditionsLink",
+      "SettingValue": "https://www.drawfix.in/terms-and-condition.html",
+      "IsReadOnly": false,
+      "CreatedAt": {
+        "$date": "2025-03-21T16:37:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "67dd49c9cf585305ed77afe9",
+      "ExternalId": "com.poster.android",
+      "SettingKey": "PrivacyPolicyLink",
+      "SettingValue": "https://www.drawfix.in/privacy-policy.html",
+      "IsReadOnly": false,
+      "CreatedAt": {
+        "$date": "2025-03-21T16:37:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "67dd49c5c434c6c2ec9518ed",
+      "ExternalId": "com.poster.android",
+      "SettingKey": "RefundPolicyUrl",
+      "SettingValue": "https://www.drawfix.in/refund-policy.html",
+      "IsReadOnly": false,
+      "CreatedAt": {
+       "$date": "2025-03-21T16:37:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "67dd49bed7dddc90d8892898",
+      "ExternalId": "com.poster.android",
+      "SettingKey": "TitleText",
+      "SettingGroup": "OAuth",
+      "SettingValue": "DrawFix",
+      "IsReadOnly": false,
+      "CreatedAt": {
+       "$date": "2025-03-21T16:37:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "67dd49b75a33eb45c953c1bf",
+      "ExternalId": "com.poster.android",
+      "SettingKey": "ShareAppText",
+      "SettingValue": "अभी डाउनलोड करें DrawFix App : https://play.google.com/store/apps/details?id=com.poster.android",
+      "IsReadOnly": false,
+      "CreatedAt": {
+        "$date": "2025-03-21T16:37:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    }
+  ]
+}

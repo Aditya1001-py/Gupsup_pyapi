@@ -1,0 +1,10 @@
+db["userlogins"].updateMany(
+  {},
+  [
+    {
+      $set: {
+        ProviderId: "$Provider"
+      }
+    }
+  ]
+);

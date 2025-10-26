@@ -1,0 +1,1 @@
+Devices can be support nullable fcmtoken

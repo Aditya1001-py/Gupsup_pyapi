@@ -1,0 +1,108 @@
+{ 
+  "Templates": 
+  [
+    {
+      "_id": "656359f4d8f5c60275d1c1e6",
+      "Title": "Poltical Template 1",
+      "Description": "This template is used for political posters.",
+      "NameFontSize": 17,
+      "NameFontStyle": 102,
+      "DesignationFontSize": 15,
+      "DesignationFontStyle": 101,
+      "AllowIconicLeaders": true,
+      "IconicLeadersLimit": 5,
+      "IconicLeadersImageType": 101,
+      "SocialMediaLinksLimit": 3,
+      "ContactDetailsLimit": 1,
+      "DefaultDpImageSize": 0,
+      "AllowPartyLogo": true,
+      "TemplateColors": {
+        "Name": "#000000",
+        "Designation": "#000000",
+        "SocialLinks": "#000000",
+        "Contacts": "#000000",
+        "Backgrounds": ["#006122", "#ff7300"],
+        "Others": []
+      },
+      "SortingOrder": 100,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1e7",
+      "Title": "Poltical Template 2",
+      "Description": "This template is used for political posters.",
+      "NameFontSize": 17,
+      "NameFontStyle": 102,
+      "DesignationFontSize": 15,
+      "DesignationFontStyle": 101,
+      "AllowIconicLeaders": true,
+      "IconicLeadersLimit": 5,
+      "IconicLeadersImageType": 101,
+      "SocialMediaLinksLimit": 3,
+      "ContactDetailsLimit": 1,
+      "DefaultDpImageSize": 0,
+      "AllowPartyLogo": true,
+      "TemplateColors": {
+        "Name": "#ffffff",
+        "Designation": "#ffe600",
+        "SocialLinks": "#000000",
+        "Contacts": "#000000",
+        "Backgrounds": ["#006122", "#ff7300", "#d9d9d9"],
+        "Others": []
+      },
+      "SortingOrder": 200,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1e8",
+      "Title": "Greetings Template 1",
+      "Description": "This template is used for greetings posters.",
+      "NameFontSize": 17,
+      "NameFontStyle": 102,
+      "DesignationFontSize": 15,
+      "DesignationFontStyle": 101,
+      "AllowIconicLeaders": false,
+      "SocialMediaLinksLimit": 1,
+      "ContactDetailsLimit": 1,
+      "DefaultDpImageSize": 0,
+      "AllowPartyLogo": false,
+      "TemplateColors": {
+        "Name": "#ffffff",
+        "Designation": "#ffffff",
+        "SocialLinks": "#ffffff",
+        "Contacts": "#ffffff",
+        "Backgrounds": ["#042836", "#040636"],
+        "Others": []
+      },
+      "SortingOrder": 100,
+      "CreatedAt": { "$date": "2024-11-15T16:07:33.821Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    }
+  ],
+  "TemplateCategories": 
+  [
+    {
+      "_id": "656359f4d8f5c60275d1c1e9",
+      "TemplateId": "656359f4d8f5c60275d1c1e6",
+      "CategoryId": "656359f4d8f5c60275d1c1e5"
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1ea",
+      "TemplateId": "656359f4d8f5c60275d1c1e7",
+      "CategoryId": "656359f4d8f5c60275d1c1e5"
+    },
+    {
+      "_id": "656359f4d8f5c60275d1c1ed",
+      "TemplateId": "656359f4d8f5c60275d1c1e8",
+      "CategoryId": "656359f4d8f5c60275d1c1eb"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+<html>
+   <body>
+      <button id="rzp-button">Authenticate</button>
+      <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+      <script>
+         var options = {
+            "handler": function (response){
+               console.log(response);
+               alert(response.razorpay_payment_id);
+            },
+            "key": "rzp_test_j8rNDs5vWFIRDR",
+    "currency": "INR",
+    "name": "DrawFix",
+    "description": "Monthly Plan",
+    "image": "https://drawfixpub.b-cdn.net/logos/drawfix-logo-128x128-tiny.png",
+    "prefill": {
+      "contact": "918101056149",
+      "email": "2024cse59prabal@buie.ac.in",
+      "method": "upi"
+    },
+    "notes": {
+      "gatewayId": "64cd08aa94093d2caef463e3",
+      "userId": "67e23d8edf01b5c42f2a4ea8",
+      "registeredPhoneNumber": "918101056149",
+      "registeredEmailId": "2024cse59prabal@buie.ac.in",
+      "planId": "67e6dd47598ed5062ba46f40",
+      "productId": "674c7828f6bc69b867d1ad78",
+      "subscriptionId": "68322fd73f1511a5b1f3991e",
+      "trialPlanId": "6829d794530fd756d90befd6",
+      "hasAuthPayment": "True",
+      "isAuthPayment": "True"
+    },
+    "show_coupons": false,
+    "theme": {
+      "hide_topbar": false
+    },
+    "modal": {
+      "backdropclose": false,
+      "escape": true,
+      "handleback": true,
+      "confirm_close": false,
+      "animation": true
+    },
+    "subscription_id": "sub_QYu1YiPBRhdln8",
+    "subscription_card_change": false,
+    "recurring": false,
+    "redirect": false,
+    "remember_customer": false,
+    "timeout": 1200,
+    "readonly": {
+      "contact": true,
+      "email": true,
+      "name": true
+    },
+    "hidden": {
+      "contact": true,
+      "email": true
+    },
+    "send_sms_hash": true,
+    "allow_rotation": false,
+    "retry": {
+      "enabled": true,
+      "max_count": 5
+    },
+    "config": {
+      "display": {
+        "language": "en"
+      }
+    }
+         };
+         var rzp1 = new Razorpay(options);
+         document.getElementById('rzp-button').onclick = function(e){
+           rzp1.open();
+         }
+      </script>
+   </body>
+</html>

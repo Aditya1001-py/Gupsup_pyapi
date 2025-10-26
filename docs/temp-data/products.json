@@ -1,0 +1,119 @@
+{
+  "Products":[
+    {
+      "_id": "674c7828f6bc69b867d1ad78",
+      "TypeId": 100,
+      "Title": "Premium Android App Subscription",
+      "Sku": "PS-Android",
+      "Slug": "android-app-subscription",
+      "Description": "Get access to all premium features of the Android app with this subscription. Enjoy an enhanced user experience with exclusive content and functionalities.",
+      "MarkedPrice": 9900,
+      "SalePrice": 4900,
+      "HasDelivery": false,
+      "VisibilityId": 1,
+      "IsNew": true,
+      "AllowOffers": false,
+      "AllowReferrals": false,
+      "CreatedAt": { "$date": "2024-11-15T17:05:00.456Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsPublished": true,
+      "PublishedAt": { "$date": "2024-11-15T17:05:00.456Z" },
+      "PublishedBy": "64cd08aa94093d2caef463b9",
+      "SortingOrder": 0,
+      "SalesCount": 0,
+      "SalesAmount": 0,
+      "TaxTypeId": 100,
+      "Deleted": false
+    }       
+  ],
+  "ProductAttributes": [
+    {
+      
+    }
+  ],
+  "Taxes": [
+    {
+      "_id": "674c7828f6bc69b867d1ad7a",
+      "CountryId": "64d6c9118312cbbe140a8daf",
+      "ProductId": "674c7828f6bc69b867d1ad78",
+      "TaxGroupId": "674c7828f6bc69b867d1ad75",
+      "CreatedAt": { "$date": "2024-11-15T17:20:00.123Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    }
+  ],
+  "Plans": [
+    {
+      "_id": "64cd08aa94093d2caef463e3",
+      "ProductId": "674c7828f6bc69b867d1ad78",
+      "Title": "Monthly Plan",
+      "Description": "A premium subscription offering exclusive content with a monthly billing cycle.",
+      "IsDefault": true,
+      "ExternalId": "EXT-1002",
+      "BillingInterval": 1,
+      "BillingPeriodId": 103,
+      "Validity": 30,
+      "BufferValidity": 7,
+      "HasTrail": true,
+      "TrailPrice": 900,
+      "TrailValidity": 30,
+      "TrailDescription": "Trail Plan (Full Premium Acccess)",
+      "TrailTitle": "Free Trial Plan",
+      "MarkedPrice": 9900,
+      "SalePrice": 4900,
+      "AllowOffers": false,
+      "AllowReferrals": false,
+      "SortingOrder": 100,
+      "SalesCount": 0,
+      "SalesAmount": 0,
+      "CreatedAt": { "$date": "2024-11-16T09:45:00.123Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "674c7828f6bc69b867d1ad7b",
+      "ProductId": "674c7828f6bc69b867d1ad78",
+      "Title": "Yearly Plan",
+      "Description": "A premium subscription for exclusive content with a discounted yearly billing cycle.",
+      "IsDefault": true,
+      "ExternalId": "EXT-1002",
+      "BillingInterval": 1,
+      "BillingPeriodId": 104,
+      "UnitPriceDetail": "₹33/month",
+      "Validity": 365,
+      "BufferValidity": 7,
+      "HasTrail": false,
+      "MarkedPrice": 118800,
+      "SalePrice": 39900,
+      "AllowOffers": false,
+      "AllowReferrals": false,
+      "SortingOrder": 200,
+      "SalesCount": 0,
+      "SalesAmount": 0,
+      "CreatedAt": { "$date": "2024-11-16T09:45:00.123Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    }
+  ],
+  "Prices": [
+    {
+      "_id": "674c7828f6bc69b867d1ad7c",
+      "ProductId": "674c7828f6bc69b867d1ad78",
+      "PlanId": "674c7828f6bc69b867d1ad7b",
+      "SalePrice": 49900,
+      "StartedAt": { "$date": "2024-11-16T17:30:00.123Z" },
+      "ExpiredAt": { "$date": "2025-11-17T17:30:00.123Z" },
+      "AllowOffers": false,
+      "AllowReferrals": false,
+      "SalesCount": 0,
+      "SalesAmount": 0,
+      "CreatedAt": { "$date": "2024-11-15T17:20:00.123Z" },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    }    
+  ]
+}

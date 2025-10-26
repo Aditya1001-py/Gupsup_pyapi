@@ -1,0 +1,163 @@
+# Stage 1: Match CountryState
+      pipeline = [
+        {
+          "$match": {
+            CountryState.Fields.ID: command.state_id,
+            CountryState.Fields.IS_ACTIVE: True,
+            CountryState.Fields.DELETED: False
+          }
+        }
+      ]
+
+      # Projection for the final output
+      projection = {
+        CountryState.Fields.ID: 1
+      }
+
+      # Stage 2: District Lookup
+      if command.district_id:
+        pipeline.append({
+          "$lookup": {
+            "from": CountryDistrict.__collection__,
+            "let": {"stateId": f"${CountryState.Fields.ID}"},
+            "pipeline": [
+              {
+                "$match": {
+                  "$expr": {
+                    "$and": [
+                      {"$eq": [f"${CountryDistrict.Fields.ID}", command.district_id]},
+                      {"$eq": [f"${CountryDistrict.Fields.STATE_ID}", "$$stateId"]},
+                      {"$eq": [f"${CountryDistrict.Fields.IS_ACTIVE}", True]},
+                      {"$eq": [f"${CountryDistrict.Fields.DELETED}", False]}
+                    ]
+                  }
+                }
+              },
+              {
+                "$project": {
+                  CountryDistrict.Fields.ID: 1
+                }
+              }
+            ],
+            "as": "districts"
+          }
+        })
+        projection["districts"] = 1
+
+      # Stage 3: Party Lookup
+      if command.party_id:
+        pipeline.append({
+          "$lookup": {
+            "from": CountryStateParty.__collection__,
+            "let": {"stateId": "$CountryState.Fields.ID"},
+            "pipeline": [
+              {
+                "$match": {
+                  "$expr": {
+                    "$and": [
+                      {"$eq": [f"${CountryStateParty.Fields.PARTY_ID}", command.party_id]},
+                      {"$eq": [f"${CountryStateParty.Fields.STATE_ID}", "$$stateId"]},
+                      {"$eq": [f"${CountryStateParty.Fields.IS_ACTIVE}", True]}
+                    ]
+                  }
+                }
+              },
+              {
+                "$lookup": {
+                  "from": PoliticalParty.__collection__,
+                  "let": {"partyId": f"${CountryStateParty.Fields.PARTY_ID}"},
+                  "pipeline": [
+                    {
+                      "$match": {
+                        "$expr": {
+                          "$and": [
+                            {"$eq": [f"${PoliticalParty.Fields.ID}", "$$partyId"]},
+                            {"$eq": [f"${PoliticalParty.Fields.IS_ACTIVE}", True]},
+                            {"$eq": [f"${PoliticalParty.Fields.DELETED}", False]}
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "$project": {
+                        PoliticalParty.Fields.ID: 1
+                      }
+                    }
+                  ],
+                  "as": "partyData"
+                }
+              },
+              {
+                "$unwind": {
+                  "path": "$partyData",
+                  "preserveNullAndEmptyArrays": False
+                }
+              },
+              {
+                "$project": {
+                  CountryStateParty.Fields.PARTY_ID: 1
+                }
+              }
+            ],
+            "as": "parties"
+          }
+        })
+        projection["parties"] = 1
+
+      # Final Projection Stage
+      pipeline.append({"$project": projection})
+
+      cursor = self._state_repo.get_collection().aggregate(pipeline)
+      entities = await cursor.to_list(length=1)
+      if not entities: return Result.fail([
+        f"Invalid state ID [{command.state_id}]: No active state found in the system."
+      ])
+      
+      if command.district_id and entities[0].get('districts', []):
+        return Result.fail([
+          f"Invalid district ID [{command.state_id}]: No active district found in the system."
+        ])
+      
+      if command.party_id and entities[0].get('parties', []):
+        return Result.fail([
+          f"Invalid party ID [{command.state_id}]: No active party found in the system."
+        ])
+
+
+
+[
+  {
+    "$match": {
+      "IsActive": true,
+      "Deleted": false,
+      "UserId": {
+        "$exists": true,
+        "$ne": ""
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 1,
+      "Identifier": 1,
+      "UserId": 1,
+      "LoginId": 1,
+      "CreatedAt": 1,
+      "ModifiedAt": 1
+    }
+  },
+  {
+    "$group": {
+      "_id": "$Identifier",
+      "firstDoc": { "$first": "$$ROOT" }
+    }
+  },
+  {
+    "$replaceRoot": { "newRoot": "$firstDoc" }
+  }
+]
+
+
+
+
+

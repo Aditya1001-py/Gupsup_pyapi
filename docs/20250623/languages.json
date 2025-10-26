@@ -1,0 +1,3066 @@
+{
+  "languages": [
+    {
+      "_id":"685bb410cf767c743191b2c1",
+      "Code": "en",
+      "Name": "English",
+      "AltName": "English",
+      "IsActive": true,
+      "PosterCount": 0,
+      "CategoryCount": 0,
+      "SortingOrder": 900,
+      "IconText": "E",
+      "IconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbef5869f701bf4bbf164.png",
+      "AltIconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbee3fa732608799dfee5.png",
+      "CreatedAt": {
+        "$date": "2025-06-25T00:00:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "Deleted": false
+    },
+    {
+      "_id":"6859141a51caf14a3d0daa82",
+      "Code": "hi",
+      "Name": "Hindi",
+      "AltName": "हिंदी",
+      "IsActive": true,
+      "PosterCount": 0,
+      "CategoryCount": 0,
+      "SortingOrder": 1000,
+      "IconText": "हिं",
+      "IconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbf04e301d1ba6951117b.png",
+      "AltIconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbf09fd9698320286880e.png",
+      "CreatedAt": {
+        "$date": "2025-06-25T00:00:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "Deleted": false
+    },
+    {
+      "_id":"685914205645ab06094cd234",
+      "Code": "mr",
+      "Name": "Marathi",
+      "AltName": "मराठी",
+      "IsActive": true,
+      "PosterCount": 0,
+      "CategoryCount": 0,
+      "SortingOrder": 2000,
+      "IconText": "म",
+      "IconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbf1ba2f06e394c0e94d1.png",
+      "AltIconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbf204837d07edb5d656e.png",
+      "CreatedAt": {
+        "$date": "2025-06-25T00:00:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "Deleted": false
+    },
+    {
+      "_id":"6859142404c9f4ae086920aa",
+      "Code": "gu",
+      "Name": "Gujarati",
+      "AltName": "ગુજરાતી",
+      "IsActive": true,
+      "PosterCount": 0,
+      "CategoryCount": 0,
+      "SortingOrder": 3000,
+      "IconText": "ગુ",
+      "IconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbef950b9f985ae17a80c.png",
+      "AltIconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbeff9067bdc8281b7f62.png",
+      "CreatedAt": {
+        "$date": "2025-06-25T00:00:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "Deleted": false
+    },
+    {
+      "_id":"68591428861aace0ecb24602",
+      "Code": "kn",
+      "Name": "Kannada",
+      "AltName": "ಕನ್ನಡ",
+      "IsActive": true,
+      "PosterCount": 0,
+      "CategoryCount": 0,
+      "SortingOrder": 4000,
+      "IconText": "ಕ",
+      "IconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbf0d53da770713306efb.png",
+      "AltIconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbf1583bb52db9a56bf45.png",
+      "CreatedAt": {
+        "$date": "2025-06-25T00:00:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "Deleted": false
+    },
+    {
+      "_id":"685bb7bff38b4948ca8e69a8",
+      "Code": "te",
+      "Name": "Telugu",
+      "AltName": "తెలుగు",
+      "IsActive": true,
+      "PosterCount": 0,
+      "CategoryCount": 0,
+      "SortingOrder": 5000,
+      "IconText": "తె",
+      "IconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbf3cee0ea6f37a15dd84.png",
+      "AltIconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbf368c4be259c5aa66e2.png",
+      "CreatedAt": {
+        "$date": "2025-06-25T00:00:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "Deleted": false
+    },
+    {
+      "_id":"685914343f19259d97234d88",
+      "Code": "ml",
+      "Name": "Malayalam",
+      "AltName": "മലയാളം",
+      "IsActive": true,
+      "PosterCount": 0,
+      "CategoryCount": 0,
+      "SortingOrder": 6000,
+      "IconText": "മ",
+      "IconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbf2be33197c15a2dcd6d.png",
+      "AltIconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbf2540212371639d644b.png",
+      "CreatedAt": {
+        "$date": "2025-06-25T00:00:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "Deleted": false
+    },
+    {
+      "_id":"6859143947eebb96ec54c363",
+      "Code": "ta",
+      "Name": "Tamil",
+      "AltName": "தமிழ்",
+      "IsActive": true,
+      "PosterCount": 0,
+      "CategoryCount": 0,
+      "SortingOrder": 7000,
+      "IconText": "த",
+      "IconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbf33805bd8e0025ff7eb.png",
+      "AltIconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbf33805bd8e0025ff7eb.png",
+      "CreatedAt": {
+        "$date": "2025-06-25T00:00:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "Deleted": false
+    },
+    {
+      "_id":"6859143fdbabf44e73072302",
+      "Code": "bn",
+      "Name": "Bengali",
+      "AltName": "বাংলা",
+      "IsActive": true,
+      "PosterCount": 0,
+      "CategoryCount": 0,
+      "SortingOrder": 8000,
+      "IconText": "বা",
+      "IconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbef085f07d3f76ea90ed.png",
+      "AltIconUrl": "https://drawfixpub.b-cdn.net/icons/202506/25/685bbeea78a405606e0f2fe6.png",
+      "CreatedAt": {
+        "$date": "2025-06-25T00:00:00.000Z"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "Deleted": false
+    }
+  ],
+  "localizedPropertys": [
+    {
+      "_id": "685bdc70b4ac35bbfe7d2998",
+      "EntityId": "676954b9ccb8e8e3d5f310d5",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Day's Special",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2999",
+      "EntityId": "676954b9ccb8e8e3d5f310d5",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "दिन विशेष",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d299a",
+      "EntityId": "676954b9ccb8e8e3d5f310d5",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "दिवस विशेष",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d299b",
+      "EntityId": "676954b9ccb8e8e3d5f310d5",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "દિવસ વિશેષ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d299c",
+      "EntityId": "676954b9ccb8e8e3d5f310d5",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ದಿನ ವಿಶೇಷ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d299d",
+      "EntityId": "676954b9ccb8e8e3d5f310d5",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "రోజు ప్రత్యేకం",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d299e",
+      "EntityId": "676954b9ccb8e8e3d5f310d5",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ദിന പ്രത്യേകത",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d299f",
+      "EntityId": "676954b9ccb8e8e3d5f310d5",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "நாள் சிறப்பு",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29a0",
+      "EntityId": "676954b9ccb8e8e3d5f310d5",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "দিনের বিশেষ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29a1",
+      "EntityId": "676954b9ccb8e8e3d5f310d6",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Birthday 🎂",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29a2",
+      "EntityId": "676954b9ccb8e8e3d5f310d6",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "जन्मदिन",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29a3",
+      "EntityId": "676954b9ccb8e8e3d5f310d6",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "वाढदिवस",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29a4",
+      "EntityId": "676954b9ccb8e8e3d5f310d6",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "જન્મદિવસ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29a5",
+      "EntityId": "676954b9ccb8e8e3d5f310d6",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಹುಟ್ಟುಹಬ್ಬ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29a6",
+      "EntityId": "676954b9ccb8e8e3d5f310d6",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "పుట్టినరోజు",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29a7",
+      "EntityId": "676954b9ccb8e8e3d5f310d6",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ജന്മദിനം",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29a8",
+      "EntityId": "676954b9ccb8e8e3d5f310d6",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "பிறந்தநாள்",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29a9",
+      "EntityId": "676954b9ccb8e8e3d5f310d6",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "জন্মদিন",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29aa",
+      "EntityId": "676954b9ccb8e8e3d5f310d7",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Shri Khatu Shyam",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29ab",
+      "EntityId": "676954b9ccb8e8e3d5f310d7",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "श्री खाटू श्याम",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29ac",
+      "EntityId": "676954b9ccb8e8e3d5f310d7",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "श्री खाटू श्याम",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29ad",
+      "EntityId": "676954b9ccb8e8e3d5f310d7",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "શ્રી ખાટૂ શ્યામ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29ae",
+      "EntityId": "676954b9ccb8e8e3d5f310d7",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಶ್ರೀ ಖಾಟು ಶ್ಯಾಮ್",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29af",
+      "EntityId": "676954b9ccb8e8e3d5f310d7",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "శ్రీ ఖాటు ஷ్యామ్",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29b0",
+      "EntityId": "676954b9ccb8e8e3d5f310d7",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ശ്രീ ഖാറ്റു ശ്യാം",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29b1",
+      "EntityId": "676954b9ccb8e8e3d5f310d7",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ஸ்ரீ காடு ஷ்யாம்",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29b2",
+      "EntityId": "676954b9ccb8e8e3d5f310d7",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "শ্রী খাটু শ্যাম",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29b3",
+      "EntityId": "676954b9ccb8e8e3d5f310da",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Happy Monday",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29b4",
+      "EntityId": "676954b9ccb8e8e3d5f310da",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ सोमवार",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29b5",
+      "EntityId": "676954b9ccb8e8e3d5f310da",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ सोमवार",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29b6",
+      "EntityId": "676954b9ccb8e8e3d5f310da",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "શુભ સોમવાર",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29b7",
+      "EntityId": "676954b9ccb8e8e3d5f310da",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಶುಭ ಸೋಮವಾರ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29b8",
+      "EntityId": "676954b9ccb8e8e3d5f310da",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "శుభ సోమవారం",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29b9",
+      "EntityId": "676954b9ccb8e8e3d5f310da",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ശുഭ തിങ്കള്‍",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29ba",
+      "EntityId": "676954b9ccb8e8e3d5f310da",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "இனிய திங்கள்",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29bb",
+      "EntityId": "676954b9ccb8e8e3d5f310da",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "শুভ সোমবার",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29bc",
+      "EntityId": "676954b9ccb8e8e3d5f310db",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Happy Tuesday",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29bd",
+      "EntityId": "676954b9ccb8e8e3d5f310db",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ मंगलवार",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29be",
+      "EntityId": "676954b9ccb8e8e3d5f310db",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ मंगळवार",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29bf",
+      "EntityId": "676954b9ccb8e8e3d5f310db",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "શુભ મંગળવાર",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29c0",
+      "EntityId": "676954b9ccb8e8e3d5f310db",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಶುಭ ಮಂಗಳವಾರ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29c1",
+      "EntityId": "676954b9ccb8e8e3d5f310db",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "శుభ మంగళవారం",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29c2",
+      "EntityId": "676954b9ccb8e8e3d5f310db",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ശുഭ ചൊവ്വ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29c3",
+      "EntityId": "676954b9ccb8e8e3d5f310db",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "இனிய செவ்வாய்",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29c4",
+      "EntityId": "676954b9ccb8e8e3d5f310db",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "শুভ মঙ্গলবার",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29c5",
+      "EntityId": "676954b9ccb8e8e3d5f310dc",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Happy Wednesday",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29c6",
+      "EntityId": "676954b9ccb8e8e3d5f310dc",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ बुधवार",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29c7",
+      "EntityId": "676954b9ccb8e8e3d5f310dc",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ बुधवार",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29c8",
+      "EntityId": "676954b9ccb8e8e3d5f310dc",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "શુભ બુધવાર",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29c9",
+      "EntityId": "676954b9ccb8e8e3d5f310dc",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಶುಭ ಬುಧವಾರ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29ca",
+      "EntityId": "676954b9ccb8e8e3d5f310dc",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "శుభ బుధవారం",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29cb",
+      "EntityId": "676954b9ccb8e8e3d5f310dc",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ശുഭ ബുധന്‍",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29cc",
+      "EntityId": "676954b9ccb8e8e3d5f310dc",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "இனிய புதன்",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29cd",
+      "EntityId": "676954b9ccb8e8e3d5f310dc",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "শুভ বুধবার",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29ce",
+      "EntityId": "676954b9ccb8e8e3d5f310dd",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Happy Thursday",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29cf",
+      "EntityId": "676954b9ccb8e8e3d5f310dd",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ गुरुवार",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29d0",
+      "EntityId": "676954b9ccb8e8e3d5f310dd",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ गुरुवार",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29d1",
+      "EntityId": "676954b9ccb8e8e3d5f310dd",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "શુભ ગુરુવાર",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29d2",
+      "EntityId": "676954b9ccb8e8e3d5f310dd",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಶುಭ ಗುರುವಾರ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29d3",
+      "EntityId": "676954b9ccb8e8e3d5f310dd",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "శుభ గురువారం",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29d4",
+      "EntityId": "676954b9ccb8e8e3d5f310dd",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ശുഭ വ്യാഴം",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29d5",
+      "EntityId": "676954b9ccb8e8e3d5f310dd",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "இனிய வியாழன்",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29d6",
+      "EntityId": "676954b9ccb8e8e3d5f310dd",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "শুভ বৃহস্পতিবার",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29d7",
+      "EntityId": "676954b9ccb8e8e3d5f310de",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Happy Friday",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29d8",
+      "EntityId": "676954b9ccb8e8e3d5f310de",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ शुक्रवार",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29d9",
+      "EntityId": "676954b9ccb8e8e3d5f310de",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ शुक्रवार",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29da",
+      "EntityId": "676954b9ccb8e8e3d5f310de",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "શુભ શુક્રવાર",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29db",
+      "EntityId": "676954b9ccb8e8e3d5f310de",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಶುಭ ಶುಕ್ರವಾರ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29dc",
+      "EntityId": "676954b9ccb8e8e3d5f310de",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "శుభ శుక్రవారం",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29dd",
+      "EntityId": "676954b9ccb8e8e3d5f310de",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ശുഭ വെള്ളി",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29de",
+      "EntityId": "676954b9ccb8e8e3d5f310de",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "இனிய vellsʻi",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29df",
+      "EntityId": "676954b9ccb8e8e3d5f310de",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "শুভ শুক্রবার",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29e0",
+      "EntityId": "676954b9ccb8e8e3d5f310df",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Happy Saturday",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29e1",
+      "EntityId": "676954b9ccb8e8e3d5f310df",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ शनिवार",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29e2",
+      "EntityId": "676954b9ccb8e8e3d5f310df",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ शनिवार",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29e3",
+      "EntityId": "676954b9ccb8e8e3d5f310df",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "શુભ શનિવાર",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29e4",
+      "EntityId": "676954b9ccb8e8e3d5f310df",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಶುಭ ಶನಿವಾರ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29e5",
+      "EntityId": "676954b9ccb8e8e3d5f310df",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "శుభ శనివారం",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29e6",
+      "EntityId": "676954b9ccb8e8e3d5f310df",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ശുഭ ശനി",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29e7",
+      "EntityId": "676954b9ccb8e8e3d5f310df",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "இனிய சனிக்கிழமை",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29e8",
+      "EntityId": "676954b9ccb8e8e3d5f310df",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "শুভ শনিবার",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29e9",
+      "EntityId": "676954b9ccb8e8e3d5f310e0",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Happy Sunday",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29ea",
+      "EntityId": "676954b9ccb8e8e3d5f310e0",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ रविवार",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29eb",
+      "EntityId": "676954b9ccb8e8e3d5f310e0",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ रविवार",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29ec",
+      "EntityId": "676954b9ccb8e8e3d5f310e0",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "શુભ રવિવાર",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29ed",
+      "EntityId": "676954b9ccb8e8e3d5f310e0",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಶುಭ ఆదివారం",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29ee",
+      "EntityId": "676954b9ccb8e8e3d5f310e0",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "శుభ ఆదివారం",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29ef",
+      "EntityId": "676954b9ccb8e8e3d5f310e0",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ശുഭ ഞായറ്",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29f0",
+      "EntityId": "676954b9ccb8e8e3d5f310e0",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "இனிய ஞாயிற்று",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29f1",
+      "EntityId": "676954b9ccb8e8e3d5f310e0",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "শুভ রবিবার",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29f2",
+      "EntityId": "676954b9ccb8e8e3d5f310e1",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Love 💖",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29f3",
+      "EntityId": "676954b9ccb8e8e3d5f310e1",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "प्यार",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29f4",
+      "EntityId": "676954b9ccb8e8e3d5f310e1",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "प्रेम",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29f5",
+      "EntityId": "676954b9ccb8e8e3d5f310e1",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "પ્રેમ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29f6",
+      "EntityId": "676954b9ccb8e8e3d5f310e1",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಪ್ರೇಮ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29f7",
+      "EntityId": "676954b9ccb8e8e3d5f310e1",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ప్రేమ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29f8",
+      "EntityId": "676954b9ccb8e8e3d5f310e1",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "പ്രേമം",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29f9",
+      "EntityId": "676954b9ccb8e8e3d5f310e1",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "காதல்",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29fa",
+      "EntityId": "676954b9ccb8e8e3d5f310e1",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ভালোবাসা",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29fb",
+      "EntityId": "676954b9ccb8e8e3d5f310e2",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Motivation 🎯",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29fc",
+      "EntityId": "676954b9ccb8e8e3d5f310e2",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "प्रेरणा",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29fd",
+      "EntityId": "676954b9ccb8e8e3d5f310e2",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "प्रेरणा",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29fe",
+      "EntityId": "676954b9ccb8e8e3d5f310e2",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "પ્રેરણા",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d29ff",
+      "EntityId": "676954b9ccb8e8e3d5f310e2",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಪ್ರೇರಣೆ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a00",
+      "EntityId": "676954b9ccb8e8e3d5f310e2",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ప్రేరణ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a01",
+      "EntityId": "676954b9ccb8e8e3d5f310e2",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "പ്രേരണ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a02",
+      "EntityId": "676954b9ccb8e8e3d5f310e2",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "தூண்டுதல",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a03",
+      "EntityId": "676954b9ccb8e8e3d5f310e2",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "প্রেরণা",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a04",
+      "EntityId": "676954b9ccb8e8e3d5f310e3",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "God 🙏",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a05",
+      "EntityId": "676954b9ccb8e8e3d5f310e3",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "भगवान",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a06",
+      "EntityId": "676954b9ccb8e8e3d5f310e3",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "भगवान",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a07",
+      "EntityId": "676954b9ccb8e8e3d5f310e3",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ભગવાન",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a08",
+      "EntityId": "676954b9ccb8e8e3d5f310e3",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ದೇವರು",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a09",
+      "EntityId": "676954b9ccb8e8e3d5f310e3",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "భగవంతుడు",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a0a",
+      "EntityId": "676954b9ccb8e8e3d5f310e3",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ദൈവം",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a0b",
+      "EntityId": "676954b9ccb8e8e3d5f310e3",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "கடவுள்",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a0c",
+      "EntityId": "676954b9ccb8e8e3d5f310e3",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ভগবান",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a0d",
+      "EntityId": "676954b9ccb8e8e3d5f310e4",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Good Morning 🌅",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a0e",
+      "EntityId": "676954b9ccb8e8e3d5f310e4",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "सुप्रभात",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a0f",
+      "EntityId": "676954b9ccb8e8e3d5f310e4",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ प्रभात",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a10",
+      "EntityId": "676954b9ccb8e8e3d5f310e4",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "શુભ સવાર",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a11",
+      "EntityId": "676954b9ccb8e8e3d5f310e4",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಶುಭೋದಯ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a12",
+      "EntityId": "676954b9ccb8e8e3d5f310e4",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "శుభోదయం",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a13",
+      "EntityId": "676954b9ccb8e8e3d5f310e4",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "സുപ്രഭാതം",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a14",
+      "EntityId": "676954b9ccb8e8e3d5f310e4",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "காலை வணக்கம்",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a15",
+      "EntityId": "676954b9ccb8e8e3d5f310e4",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "শুভ সকাল",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a16",
+      "EntityId": "676954b9ccb8e8e3d5f31265",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Good Night 🛏️",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a17",
+      "EntityId": "676954b9ccb8e8e3d5f31265",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ रात्रि",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a18",
+      "EntityId": "676954b9ccb8e8e3d5f31265",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ रात्री",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a19",
+      "EntityId": "676954b9ccb8e8e3d5f31265",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "શુભ રાત્રી",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a1a",
+      "EntityId": "676954b9ccb8e8e3d5f31265",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಶುಭ ರಾತ್ರಿ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a1b",
+      "EntityId": "676954b9ccb8e8e3d5f31265",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "శుభ రాత్రి",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a1c",
+      "EntityId": "676954b9ccb8e8e3d5f31265",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ശുഭരാത്രി",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a1d",
+      "EntityId": "676954b9ccb8e8e3d5f31265",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "இனிய இரவு",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a1e",
+      "EntityId": "676954b9ccb8e8e3d5f31265",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "শুভ রাত্রি",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a1f",
+      "EntityId": "676954b9ccb8e8e3d5f310e8",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Wisdom / Message",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a20",
+      "EntityId": "676954b9ccb8e8e3d5f310e8",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "उपदेश",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a21",
+      "EntityId": "676954b9ccb8e8e3d5f310e8",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "उपदेश",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a22",
+      "EntityId": "676954b9ccb8e8e3d5f310e8",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ઉપદેશ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a23",
+      "EntityId": "676954b9ccb8e8e3d5f310e8",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಉಪದೇಶ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a24",
+      "EntityId": "676954b9ccb8e8e3d5f310e8",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ఉపదేశం",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a25",
+      "EntityId": "676954b9ccb8e8e3d5f310e8",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ഉപദേശം",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a26",
+      "EntityId": "676954b9ccb8e8e3d5f310e8",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "உபதேசம்",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a27",
+      "EntityId": "676954b9ccb8e8e3d5f310e8",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "উপদেশ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a28",
+      "EntityId": "676954b9ccb8e8e3d5f310e9",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Jai Bhim",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a29",
+      "EntityId": "676954b9ccb8e8e3d5f310e9",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "जय भीम",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a2a",
+      "EntityId": "676954b9ccb8e8e3d5f310e9",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "जय भीम",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a2b",
+      "EntityId": "676954b9ccb8e8e3d5f310e9",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "જય ભૂમ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a2c",
+      "EntityId": "676954b9ccb8e8e3d5f310e9",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಜಯ ಭೀಂ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a2d",
+      "EntityId": "676954b9ccb8e8e3d5f310e9",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "జయ భీం",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a2e",
+      "EntityId": "676954b9ccb8e8e3d5f310e9",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ജയ് ഭീം",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a2f",
+      "EntityId": "676954b9ccb8e8e3d5f310e9",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ஜெய் பீம்",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a30",
+      "EntityId": "676954b9ccb8e8e3d5f310e9",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "জয় ভীম",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a31",
+      "EntityId": "676954b9ccb8e8e3d5f31268",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Good Evening",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a32",
+      "EntityId": "676954b9ccb8e8e3d5f31268",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ संध्या",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a33",
+      "EntityId": "676954b9ccb8e8e3d5f31268",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ संध्या",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a34",
+      "EntityId": "676954b9ccb8e8e3d5f31268",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "શુભ સંધ્યા",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a35",
+      "EntityId": "676954b9ccb8e8e3d5f31268",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಶುಭ ಸಂಜೆ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a36",
+      "EntityId": "676954b9ccb8e8e3d5f31268",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "శుభ సాయంత్రం",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a37",
+      "EntityId": "676954b9ccb8e8e3d5f31268",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ശുഭ Sandhyā",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a38",
+      "EntityId": "676954b9ccb8e8e3d5f31268",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "இனிய மாலை",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a39",
+      "EntityId": "676954b9ccb8e8e3d5f31268",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "শুভ সন্ধ্যা",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a3a",
+      "EntityId": "6780cdfab7d024c31933d4ea",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "All",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a3b",
+      "EntityId": "6780cdfab7d024c31933d4ea",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "सभी",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a3c",
+      "EntityId": "6780cdfab7d024c31933d4ea",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "सर्व",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a3d",
+      "EntityId": "6780cdfab7d024c31933d4ea",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "બધું",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a3e",
+      "EntityId": "6780cdfab7d024c31933d4ea",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಎಲ್ಲಾ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a3f",
+      "EntityId": "6780cdfab7d024c31933d4ea",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "అన్నీ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a40",
+      "EntityId": "6780cdfab7d024c31933d4ea",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "എല്ലാം",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a41",
+      "EntityId": "6780cdfab7d024c31933d4ea",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "அனைத்தும்",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a42",
+      "EntityId": "6780cdfab7d024c31933d4ea",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "সব",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a43",
+      "EntityId": "67c9a4cd2c36402120d722e6",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Cricket 🏏",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a44",
+      "EntityId": "67c9a4cd2c36402120d722e6",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "क्रिकेट",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a45",
+      "EntityId": "67c9a4cd2c36402120d722e6",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "क्रिकेट",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a46",
+      "EntityId": "67c9a4cd2c36402120d722e6",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ક્રિકેટ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a47",
+      "EntityId": "67c9a4cd2c36402120d722e6",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಕ್ರಿಕೆಟ್",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a48",
+      "EntityId": "67c9a4cd2c36402120d722e6",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "క్రికెట్",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a49",
+      "EntityId": "67c9a4cd2c36402120d722e6",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ക്രിക്കറ്റ്",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a4a",
+      "EntityId": "67c9a4cd2c36402120d722e6",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "கிரிக்கெட்",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a4b",
+      "EntityId": "67c9a4cd2c36402120d722e6",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ক্রিকেট",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a4c",
+      "EntityId": "6852d43337da1dbc04b1edda",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Good Afternoon",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a4d",
+      "EntityId": "6852d43337da1dbc04b1edda",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ दोपहर",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a4e",
+      "EntityId": "6852d43337da1dbc04b1edda",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शुभ दुपारी",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a4f",
+      "EntityId": "6852d43337da1dbc04b1edda",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "શુભ બપોરે",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a50",
+      "EntityId": "6852d43337da1dbc04b1edda",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಶುಭ ಮಧ್ಯಾಹ್ನ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a51",
+      "EntityId": "6852d43337da1dbc04b1edda",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "శుభ మధ్యాహ్నం",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a52",
+      "EntityId": "6852d43337da1dbc04b1edda",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ശുഭ നമ്മൾ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a53",
+      "EntityId": "6852d43337da1dbc04b1edda",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "நல்ல மாலையல்",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a54",
+      "EntityId": "6852d43337da1dbc04b1edda",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "শুভ দুপুর",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a55",
+      "EntityId": "6856b653fae437054b1910e6",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Premanand Ji Maharaj 🙏",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a56",
+      "EntityId": "6856b653fae437054b1910e6",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "प्रेमानन्द जी महाराज",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a57",
+      "EntityId": "6856b653fae437054b1910e6",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "प्रेमानंद जी महाराज",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a58",
+      "EntityId": "6856b653fae437054b1910e6",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "પ્રેમાનંદજી મહારાજ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a59",
+      "EntityId": "6856b653fae437054b1910e6",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಪ್ರೇಮಾನಂದ್ ಜೀ ಮಹಾರಾಜ್",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a5a",
+      "EntityId": "6856b653fae437054b1910e6",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ప్రమానంద్ జీ మహారాజ్",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a5b",
+      "EntityId": "6856b653fae437054b1910e6",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "പ്രേമാനന്ദ് ജി മഹാരാജ്",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a5c",
+      "EntityId": "6856b653fae437054b1910e6",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "பிரேமானந்த் ஜி மஹாராஜ்",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a5d",
+      "EntityId": "6856b653fae437054b1910e6",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "প্রেমানন্দজি মহারাজ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a5e",
+      "EntityId": "6856b7dbfae437054b1910e8",
+      "LanguageId": "685bb410cf767c743191b2c1",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "Shayari",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a5f",
+      "EntityId": "6856b7dbfae437054b1910e8",
+      "LanguageId": "6859141a51caf14a3d0daa82",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शायरी",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a60",
+      "EntityId": "6856b7dbfae437054b1910e8",
+      "LanguageId": "685914205645ab06094cd234",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "शायरी",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a61",
+      "EntityId": "6856b7dbfae437054b1910e8",
+      "LanguageId": "6859142404c9f4ae086920aa",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "શાયરી",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a62",
+      "EntityId": "6856b7dbfae437054b1910e8",
+      "LanguageId": "68591428861aace0ecb24602",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ಶಾಯರಿ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a63",
+      "EntityId": "6856b7dbfae437054b1910e8",
+      "LanguageId": "685bb7bff38b4948ca8e69a8",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "షాయరీ",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a64",
+      "EntityId": "6856b7dbfae437054b1910e8",
+      "LanguageId": "685914343f19259d97234d88",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ഷായരി",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a65",
+      "EntityId": "6856b7dbfae437054b1910e8",
+      "LanguageId": "6859143947eebb96ec54c363",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "ஷாயரி",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    },
+    {
+      "_id": "685bdc70b4ac35bbfe7d2a66",
+      "EntityId": "6856b7dbfae437054b1910e8",
+      "LanguageId": "6859143fdbabf44e73072302",
+      "LocaleKeyGroup": "Category",
+      "LocaleKey": "Title",
+      "LocaleValue": "শায়রি",
+      "CreatedAt": {
+        "$date": "2025-06-25T11:24:32.851112+00:00"
+      },
+      "CreatedBy": "64cd08aa94093d2caef463b9",
+      "IsActive": true,
+      "Deleted": false
+    }
+  ]
+}
