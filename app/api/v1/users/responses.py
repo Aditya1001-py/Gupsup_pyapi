@@ -2,9 +2,9 @@ from datetime import datetime, timezone
 from pydantic import Field
 from typing import List, Optional
 from ....schemas.responses import BaseResponse, LanguageModelResponse
-from ....models.enrollment import EnrollmentStatus, EnrollmentMode, Enrollment
-from ....models.subscription import SubscriptionStatus
-from ....models.product import ProductType
+from ....data.models.enrollment import EnrollmentStatus, EnrollmentMode, Enrollment
+from ....data.models.subscription import SubscriptionStatus
+from ....data.models.product import ProductType
 
 
 class UserMePartyData(BaseResponse):

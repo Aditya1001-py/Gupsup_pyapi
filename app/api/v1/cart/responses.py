@@ -1,7 +1,7 @@
 from typing import Dict, Optional
 from pydantic import Field
 from ....schemas.responses import BaseResponse
-from ....models.gateway import PaymentGatewayType
+from ....data.models.gateway import PaymentGatewayType
 
 
 class RazorpayPrefillOption(BaseResponse):

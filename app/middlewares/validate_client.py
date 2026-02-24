@@ -5,14 +5,14 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import Response
 from packaging.version import Version
 
-from ..enums.common import ApiClient
+from ..schemas.enums import ApiClient
 from ..core.constants import (
     REQUEST_STATE_CONTAINER,
     SKIP_VERSION_CHECK_PATHS,
 )
 from ..core.exceptions import http_exception_handler
-from ..dtos.contexts import RequestContext
-from ..dependencies.container import resolve, Container
+from ..schemas.context import RequestContext
+from ..container import resolve, Container
 
 
 class ValidateClientMiddleware(BaseHTTPMiddleware):

@@ -5,9 +5,11 @@ from starlette.status import (
     HTTP_401_UNAUTHORIZED,
     HTTP_500_INTERNAL_SERVER_ERROR,
 )
-from ....dtos.contexts import UserContext
-from ....dependencies.container import resolve, Container
-from ....dependencies.fastapi import get_container, authorize
+
+from ....core.base import UniqueId
+from ....schemas.context import UserContext
+from ....container import resolve, Container
+from ....container import get_container, authorize
 from ....schemas.responses import (
     MessageResponse,
     PaginatedResponse,
@@ -133,7 +135,7 @@ async def profile_photos_async(
     user_ctx = resolve(UserContext, container)
     handler = resolve(PaginatedProfilePhotosQueryHandler, container)
 
-    filters.id = str(user_ctx.id)
+    filters.id = UniqueId(user_ctx.id)
     result = await handler.handle(filters)
 
     if not result.succeeded or result.data is None:
@@ -177,7 +179,7 @@ async def posters_async(
     user_ctx = resolve(UserContext, container)
     handler = resolve(PaginatedPostersQueryHandler, container)
 
-    filters.id = str(user_ctx.id)
+    filters.id = UniqueId(user_ctx.id)
     result = await handler.handle(filters)
 
     if not result.succeeded or result.data is None:
@@ -219,7 +221,7 @@ async def signup_async(
     user_ctx = resolve(UserContext, container)
     handler = resolve(SignupCommandHandler, container)
 
-    command.id = str(user_ctx.id)
+    command.id = UniqueId(user_ctx.id)
     result = await handler.handle(command)
 
     if not result.succeeded:
@@ -261,7 +263,7 @@ async def change_state_async(
     user_ctx = resolve(UserContext, container)
     handler = resolve(ChangeStateCommandHandler, container)
 
-    command.id = str(user_ctx.id)
+    command.id = UniqueId(user_ctx.id)
     result = await handler.handle(command)
 
     if not result.succeeded:
@@ -304,7 +306,7 @@ async def change_district_async(
     user_ctx = resolve(UserContext, container)
     handler = resolve(ChangeDistrictCommandHandler, container)
 
-    command.id = str(user_ctx.id)
+    command.id = UniqueId(user_ctx.id)
     result = await handler.handle(command)
 
     if not result.succeeded:
@@ -345,7 +347,7 @@ async def change_party_async(
       - Authorization is required to access this endpoint.
     """
     user_ctx = resolve(UserContext, container)
-    command.id = str(user_ctx.id)
+    command.id = UniqueId(user_ctx.id)
 
     handler = resolve(ChangePartyCommandHandler, container)
     handler.tasks = tasks
@@ -391,7 +393,7 @@ async def change_leaders_async(
     user_ctx = resolve(UserContext, container)
     handler = resolve(ChangeLeaderCommandHandler, container)
 
-    command.id = str(user_ctx.id)
+    command.id = UniqueId(user_ctx.id)
     result = await handler.handle(command)
 
     if not result.succeeded:
@@ -433,7 +435,7 @@ async def change_template_async(
     user_ctx = resolve(UserContext, container)
     handler = resolve(ChangeTemplateCommandHandler, container)
 
-    command.id = str(user_ctx.id)
+    command.id = UniqueId(user_ctx.id)
     result = await handler.handle(command)
 
     if not result.succeeded:
@@ -475,7 +477,7 @@ async def change_language_async(
     user_ctx = resolve(UserContext, container)
     handler = resolve(ChangeLanguageCommandHandler, container)
 
-    command.id = str(user_ctx.id)
+    command.id = UniqueId(user_ctx.id)
     result = await handler.handle(command)
 
     if not result.succeeded:
@@ -533,7 +535,7 @@ async def modify_async(
     user_ctx = resolve(UserContext, container)
     handler = resolve(ModifyCommandHandler, container)
 
-    command.id = str(user_ctx.id)
+    command.id = UniqueId(user_ctx.id)
     result = await handler.handle(command)
 
     if not result.succeeded:
@@ -583,7 +585,7 @@ async def upload_profile_image_async(
     user_ctx = resolve(UserContext, container)
     handler = resolve(UploadProfileDpCommandHandler, container)
 
-    command.id = str(user_ctx.id)
+    command.id = UniqueId(user_ctx.id)
     result = await handler.handle(command)
 
     if not result.succeeded or result.data is None:
@@ -630,7 +632,7 @@ async def delete_profile_image_async(
     user_ctx = resolve(UserContext, container)
     handler = resolve(RemoveProfileDpCommandHandler, container)
 
-    command.id = str(user_ctx.id)
+    command.id = UniqueId(user_ctx.id)
     result = await handler.handle(command)
 
     if not result.succeeded:
@@ -651,7 +653,7 @@ async def delete_profile_image_async(
 )
 async def delete_profile_photo_async(
     container: Container = Depends(get_container),
-    photo_id: str = Path(
+    photo_id: UniqueId = Path(
         ...,
         alias="photoId",
         min_length=24,
@@ -681,7 +683,7 @@ async def delete_profile_photo_async(
     handler = resolve(RemoveProfileDpCommandHandler, container)
 
     command = RemoveProfileDpCommand(photo_id=photo_id)
-    command.id = str(user_ctx.id)
+    command.id = UniqueId(user_ctx.id)
     result = await handler.handle(command)
 
     if not result.succeeded:
@@ -702,7 +704,7 @@ async def delete_profile_photo_async(
 )
 async def profile_photo_remove_background_async(
     container: Container = Depends(get_container),
-    photo_id: str = Path(
+    photo_id: UniqueId = Path(
         ...,
         alias="photoId",
         min_length=24,
@@ -732,7 +734,7 @@ async def profile_photo_remove_background_async(
     handler = resolve(ProfileImageBGRemoveCommandHandler, container)
 
     command = ProfileImageBGRemoveCommand(photo_id=photo_id)
-    command.id = str(user_ctx.id)
+    command.id = UniqueId(user_ctx.id)
     result = await handler.handle(command)
 
     if not result.succeeded or result.data is None:

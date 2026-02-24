@@ -1,7 +1,9 @@
 from pydantic import Field
 from typing import Any, Dict, Optional, List, Union
+
+from ....core.base import UniqueId
 from ....schemas.responses import BaseResponse
-from ....models.appsetting import (
+from ....data.models.appsetting import (
     DialogIntervalType,
     DialogTargetType,
     DialogType,
@@ -17,7 +19,7 @@ class AppBottomTabCategory(BaseResponse):
     Represents a category in the app's bottom tab for navigation.
     """
 
-    id: str = Field(..., description="Unique identifier for the category")
+    id: UniqueId = Field(..., description="Unique identifier for the category")
     title: str = Field(..., description="Title of the category")
     title_html: Optional[str] = Field(
         default=None, description="The HTML-formatted title content of the category."
@@ -29,7 +31,7 @@ class AppBottomTab(BaseResponse):
     Represents the bottom tab configuration for the app, typically for navigation.
     """
 
-    id: str = Field(..., description="The unique identifier for the bottom tab.")
+    id: UniqueId = Field(..., description="The unique identifier for the bottom tab.")
     title: str = Field(..., description="The title of the bottom tab.")
     icon_url: str = Field(
         ..., description="The URL of the icon to be displayed for the tab."
@@ -254,7 +256,7 @@ class DialogItem(BaseResponse):
     Represents a single dialog item which can be shown to users with various content types and display rules.
     """
 
-    id: str = Field(..., description="Unique identifier for this dialog item.")
+    id: UniqueId = Field(..., description="Unique identifier for this dialog item.")
     type: DialogType = Field(..., description="Type of dialog content: IMAGE or WEB.")
     web_page_config: Optional[DialogWebPageConfig] = Field(
         default=None, description="Web page content configuration for this dialog item."

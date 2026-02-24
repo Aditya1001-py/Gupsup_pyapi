@@ -1,3 +1,4 @@
+from abc import ABC
 from decimal import Decimal
 from enum import Enum
 from io import BytesIO
@@ -46,23 +47,19 @@ def parse_enum(
     Raises:
       ValueError: If the value does not match any Enum member and no fallback is provided.
     """
-    if val is None:
-        return fallback
 
-    try:
+    def parse_enum(enum_cls, val):
+        if val is None:
+            return None
+
+        if isinstance(val, enum_cls):
+            return val
+
         for member in enum_cls:
-            if member.value == val or str(member.value).lower() == str(val).lower():
+            if member.value == val:
                 return member
-            if member.name.lower() == str(val).lower():
-                return member
-    except Exception:
-        pass
 
-    if fallback is not None:
-        return fallback
-
-    raise ValueError(f"Invalid value '{val}' for enum {enum_cls.__name__}")
-
+        return enum_cls.UNKNOWN
 
 def parse_bool(val: Any, fallback: Optional[bool] = None) -> bool:
     if isinstance(val, bool):
@@ -326,26 +323,6 @@ def get_extension_from_mimetype(mime_type: str) -> str:
             raise ValueError(f"Unknown MIME type: {mime_type}")
     except Exception as e:
         raise ValueError(f"Failed to get extension: {str(e)}")
-
-
-def remove_image_bg(stream: BytesIO) -> Tuple[bool, Union[BytesIO, str]]:
-    try:
-        if not stream or not isinstance(stream, BytesIO):
-            return False, "Invalid input: stream must be a BytesIO object."
-
-        stream.seek(0)
-        input_bytes = stream.read()
-        if not input_bytes:
-            return False, "The stream is empty."
-
-        # 🐢 Lazy import rembg only when needed
-        from rembg import remove
-
-        output_bytes = remove(input_bytes)
-        return True, BytesIO(output_bytes)  # type: ignore
-
-    except Exception as e:
-        return False, str(e)
 
 
 def compress_image(
@@ -699,3 +676,23 @@ async def sleep_random_async(max_seconds: int = 10):
     delay = random_uniform(0, max_seconds)
     await asyncio_sleep(delay)
     return delay
+
+
+def validate_object_id(v: Union[ObjectId, str]) -> ObjectId:
+    if isinstance(v, ObjectId):
+        return v
+    if isinstance(v, str) and ObjectId.is_valid(v):
+        return ObjectId(v)
+
+    raise ValueError(f"Invalid ObjectId type: {type(v)}")
+
+
+
+class Result:
+    @classmethod
+    def fail(cls, param):
+        pass
+
+
+class GenericResult:
+    pass

@@ -3,20 +3,21 @@ from json import loads as json_loads
 from asyncio import sleep
 from random import uniform as random_uniform
 
-from .....db.repository import Repository
-from .....models.gateway import RazorpayWebhook
-from .....models.subscription import Subscription, SubscriptionNote
-from .....models.user import UserExtendedAttribute
-from .....models.product import Product, ProductPlan
+from .....core.base import UniqueId
+from .....data.repository import Repository
+from .....data.models.gateway import RazorpayWebhook
+from .....data.models.subscription import Subscription, SubscriptionNote
+from .....data.models.user import UserExtendedAttribute
+from .....data.models.product import Product, ProductPlan
 from .....helpers.razorpay import IRazorpay
 from .....helpers.mixpanel import IMixpanelClient, MixpanelEvents
 from .....helpers.schemas.razorpay import RazorpaySubscriptionNote
 from .....core.logging import get_logger
 from .....core.utils import datetime_now
 from .....services.locker import ILockerService, LOCK_KEY_PREFIXES
-from .....enums.common import Visibility
-from .....dtos.contexts import UserContext
-from .....dependencies.container import initialize_container, resolve
+from .....schemas.enums import Visibility
+from .....schemas.context import UserContext
+from .....container import initialize_container, resolve
 
 _LOGGER = get_logger(__name__)
 
@@ -35,11 +36,11 @@ async def handle_subscription_resumed(webhook_id: str):
             verified, payment_gateway = await razorpay.verify_webhook_signature(
                 payload=webhook.payload,
                 signature=webhook.signature,
-                gateway=webhook.gateway_id,
+                gateway=str(webhook.gateway_id),
             )
             if not verified or not payment_gateway:
                 raise RuntimeError("Webhook signature verification failed.")
-            webhook.gateway_id = str(payment_gateway.id)
+            webhook.gateway_id = UniqueId(payment_gateway.id)
 
         webhook_payload = json_loads(webhook.payload)
         if not (

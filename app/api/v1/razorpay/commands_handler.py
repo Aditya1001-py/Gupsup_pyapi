@@ -2,32 +2,32 @@ from datetime import datetime, timedelta, timezone
 from typing import List
 from bson import ObjectId
 from fastapi import BackgroundTasks
-from ....db.repository import Repository
+from ....data.repository import Repository
 from ....core.logging import get_logger
 from ....core.utils import parse_bool, run_catching_async
-from ....core.base import BaseCommandHandler
-from ....dtos.common import Result
-from ....dtos.contexts import UserContext, RequestContext
-from ....models.subscription import (
+from ....core.base import BaseCommandHandler, UniqueId
+from ....core.utils import Result
+from ....schemas.context import UserContext, RequestContext
+from ....data.models.subscription import (
     Subscription,
     SubscriptionExtendedAttribute,
     SubscriptionStatus,
     SubscriptionNote,
 )
-from ....models.product import (
+from ....data.models.product import (
     Product,
     ProductExtendedAttribute,
     ProductPlan,
     ProductPrice,
 )
-from ....models.enrollment import (
+from ....data.models.enrollment import (
     Enrollment,
     EnrollmentMode,
     EnrollmentNote,
     EnrollmentStatus,
 )
-from ....models.order import Order, OrderItem, OrderNote, OrderStatus, OrderItemStatus
-from ....models.payment import (
+from ....data.models.order import Order, OrderItem, OrderNote, OrderStatus, OrderItemStatus
+from ....data.models.payment import (
     Payment,
     PaymentNote,
     PaymentStatus,
@@ -35,8 +35,8 @@ from ....models.payment import (
     PaymentUpiDetail,
     PaymentRefundStatus,
 )
-from ....models.gateway import PaymentGateway, RazorpayWebhook
-from ....models.user import UserExtendedAttribute
+from ....data.models.gateway import PaymentGateway, RazorpayWebhook
+from ....data.models.user import UserExtendedAttribute
 from ....helpers.razorpay import IRazorpay
 from ....helpers.mixpanel import IMixpanelClient, MixpanelEvents
 from ....helpers.schemas.razorpay import (
@@ -46,8 +46,8 @@ from ....helpers.schemas.razorpay import (
 )
 from ....services.products import IProductService
 from ....services.locker import ILockerService, LOCK_KEY_PREFIXES
-from ....enums.payment import ModeOfPayment, PaymentMethod, TaxType
-from ....enums.common import Visibility
+from ....schemas.enums import ModeOfPayment, PaymentMethod, TaxType
+from ....schemas.enums import Visibility
 from .webhooks import (
     handle_subscription_authenticated,
     handle_subscription_activated,
@@ -514,7 +514,7 @@ class SuccessPaymentCommandHandler(BaseCommandHandler):
                         raise exc
 
                 enrollment = Enrollment(
-                    _id=str(ObjectId()),
+                    _id=UniqueId(ObjectId()),
                     user_id=subscription.user_id,
                     subscription_id=subscription.id,
                     country_id=subscription.country_id,
@@ -530,7 +530,7 @@ class SuccessPaymentCommandHandler(BaseCommandHandler):
 
                 enrollment_notes = [
                     EnrollmentNote(
-                        _id=str(ObjectId()),
+                        _id=UniqueId(ObjectId()),
                         title="Enrollment Created via Success Payment Callback",
                         description=(
                             "Enrollment record created as part of the subscription authentication flow "
@@ -735,8 +735,8 @@ class WebhookCommandHandler(BaseCommandHandler):
             return webhook
 
         webhook = RazorpayWebhook(
-            _id=str(ObjectId()),
-            gateway_id=gateway_id,
+            _id=UniqueId(ObjectId()),
+            gateway_id=UniqueId(gateway_id),
             event_name=event_name,
             event_id=command.event_id,
             payload=command.payload,

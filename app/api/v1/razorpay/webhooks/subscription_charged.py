@@ -4,13 +4,13 @@ from json import loads as json_loads
 from datetime import datetime, timedelta, timezone
 from asyncio import sleep as await_sleep
 
-from .....db.repository import Repository
-from .....models.product import Product, ProductPlan, ProductPrice
-from .....models.gateway import RazorpayWebhook
-from .....models.enrollment import Enrollment, EnrollmentStatus, EnrollmentNote
-from .....models.subscription import Subscription, SubscriptionNote
-from .....models.order import Order, OrderItem, OrderNote, OrderStatus, OrderItemStatus
-from .....models.payment import (
+from .....data.repository import Repository
+from .....data.models.product import Product, ProductPlan, ProductPrice
+from .....data.models.gateway import RazorpayWebhook
+from .....data.models.enrollment import Enrollment, EnrollmentStatus, EnrollmentNote
+from .....data.models.subscription import Subscription, SubscriptionNote
+from .....data.models.order import Order, OrderItem, OrderNote, OrderStatus, OrderItemStatus
+from .....data.models.payment import (
     Payment,
     PaymentMethod,
     PaymentNote,
@@ -19,17 +19,17 @@ from .....models.payment import (
     PaymentCardDetail,
     PaymentUpiDetail,
 )
-from .....models.user import UserExtendedAttribute
+from .....data.models.user import UserExtendedAttribute
 from .....helpers.razorpay import IRazorpay
 from .....helpers.mixpanel import IMixpanelClient, MixpanelEvents
 from .....helpers.schemas.razorpay import RazorpaySubscriptionNote
 from .....core.logging import get_logger
 from .....core.utils import parse_bool, datetime_now, run_catching_async, to_utc
 from .....services.locker import ILockerService, LOCK_KEY_PREFIXES
-from .....enums.common import Visibility
-from .....enums.payment import ModeOfPayment, TaxType
-from .....dtos.contexts import UserContext
-from .....dependencies.container import initialize_container, resolve
+from .....schemas.enums import Visibility
+from .....schemas.enums import ModeOfPayment, TaxType
+from .....schemas.context import UserContext
+from .....container import initialize_container, resolve
 
 _LOGGER = get_logger(__name__)
 

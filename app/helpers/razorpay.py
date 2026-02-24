@@ -3,9 +3,11 @@ from datetime import datetime, timezone
 from typing import Any, List, Optional, Tuple, Union
 from razorpay import Client as RazorpayClient
 from requests.sessions import Session
-from ..dtos.common import GenericResult
-from ..db.repository import Repository
-from ..models.gateway import PaymentGatewayType, PaymentGateway, RazorpayWebhook
+
+from ..core.base import UniqueId
+from ..core.utils import GenericResult
+from ..data.repository import Repository
+from ..data.models.gateway import PaymentGatewayType, PaymentGateway, RazorpayWebhook
 from ..core.logging import get_logger
 from .schemas.razorpay import RazorpayCreateSubscription
 
@@ -270,30 +272,39 @@ class Razorpay(IRazorpay):
         }
 
         # Filter active gateways if not including inactives
+        and_filters = []
         if not include_inactives:
             dtnow = datetime.now(timezone.utc)
             query[PaymentGateway.Fields.IS_ACTIVE] = True
-            query["$or"] = [
-                {PaymentGateway.Fields.EXPIRED_AT: {"$exists": False}},
-                {PaymentGateway.Fields.EXPIRED_AT: {"$gte": dtnow}},
-            ]
+            and_filters.append(
+                {
+                    "$or": [
+                        {PaymentGateway.F.EXPIRED_AT: {"$exists": False}},
+                        {PaymentGateway.F.EXPIRED_AT: {"$gte": dtnow}},
+                    ]
+                }
+            )
 
         # Handle gateway ID and parent scanning
         if gateway_id:
             if scan_parent:
-                query["$or"] = query.get("$or", []) + [
-                    {PaymentGateway.Fields.ID: gateway_id},
-                    {PaymentGateway.Fields.PARENT_ID: gateway_id},
-                ]
+                and_filters.append(
+                    {
+                        "$or": [
+                            {PaymentGateway.F.ID: gateway_id},
+                            {PaymentGateway.F.PARENT_ID: gateway_id},
+                        ]
+                    }
+                )
             else:
-                query[PaymentGateway.Fields.ID] = gateway_id
+                query[PaymentGateway.Fields.ID] = int(gateway_id)
 
         # Fetch and sort the results
         cursor = self._gateway_repo.get_async_collection().find(query)
         entities = await self._gateway_repo.to_entities_async(cursor)
         entities.sort(key=lambda x: (x.id != gateway_id, not x.is_active))
 
-        return GenericResult(succeeded=True, data=entities)
+        return GenericResult()
 
     async def get_active_gateway(
         self,
@@ -456,7 +467,7 @@ class Razorpay(IRazorpay):
             }
 
             if model.notes:
-                model.notes.gateway_id = str(gateway.id)
+                model.notes.gateway_id = UniqueId(gateway.id)
                 options["notes"] = model.notes.to_rzp_notes()
 
             if model.start_at:
@@ -472,7 +483,7 @@ class Razorpay(IRazorpay):
                     options["addons"] = [{"item": x} for x in model.addons]
 
             subscription = rzp.subscription.create(options)  # type: ignore
-            return GenericResult(succeeded=True, data=(gateway, subscription))
+            return GenericResult()
         except Exception as e:
             message = "An error occered while creating subscription in razorpay."
             _LOGGER.exception(
@@ -502,7 +513,7 @@ class Razorpay(IRazorpay):
 
             # Fetch the invoices for the subscription
             response = rzp.subscription.fetch(subscription_id=rzp_subscription_id)  # type: ignore
-            return GenericResult(succeeded=True, data=(response, gateway))
+            return GenericResult()
 
         except Exception as e:
             message = "An error occurred while fetching subscription."
@@ -533,7 +544,7 @@ class Razorpay(IRazorpay):
             response = rzp.invoice.all({"subscription_id": rzp_subscription_id})  # type: ignore
             invoices = response.get("items", [])
 
-            return GenericResult(succeeded=True, data=(invoices, gateway))
+            return GenericResult()
 
         except Exception as e:
             message = "An error occurred while fetching invoices for the subscription."

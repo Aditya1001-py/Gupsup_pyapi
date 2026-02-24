@@ -1,51 +1,50 @@
 from abc import ABC, ABCMeta, abstractmethod
+from base64 import urlsafe_b64decode, urlsafe_b64encode
 from datetime import datetime
 from enum import Enum
-from typing import Any, Callable, Dict, List, Optional, TypeVar
-from fastapi import BackgroundTasks
-from pydantic import AfterValidator, PlainSerializer, PlainValidator
-from typing_extensions import Annotated
-from base64 import urlsafe_b64decode, urlsafe_b64encode
-from msgpack import packb, unpackb
-from importlib import import_module
-from hmac import new as hmac_new, compare_digest
 from hashlib import sha256
-from .utils import compress_ids, decompress_ids, T
+from hmac import new as hmac_new, compare_digest
+from importlib import import_module
+from typing import Any, Callable, Dict, List, Optional, TypeVar, TYPE_CHECKING
+
+from bson import ObjectId
+from fastapi import BackgroundTasks
+from msgpack import packb, unpackb
+from pydantic_core import core_schema
+
+from .utils import compress_ids, decompress_ids, validate_object_id, T
 
 
-def unique_id_validator(value: str) -> str:
-    """Validator for UniqueId type."""
-    if not isinstance(value, str):
-        raise TypeError("UniqueId must be a string.")
-    if len(value) != 24:
-        raise ValueError("UniqueId must be exactly 24 characters.")
-    return value
+if TYPE_CHECKING:
+    from ..container import Container
 
+class UniqueId(ObjectId):
+    @classmethod
+    def __get_pydantic_core_schema__(
+        cls, _source_type: Any, _handler: Any
+    ) -> core_schema.CoreSchema:
+        return core_schema.json_or_python_schema(
+            # JSON input: accept only string
+            json_schema=core_schema.str_schema(pattern="^[a-fA-F0-9]{24}$"),
+            # Python input: accept ObjectId or string validated
+            python_schema=core_schema.union_schema(
+                [
+                    core_schema.is_instance_schema(ObjectId),
+                    core_schema.no_info_plain_validator_function(validate_object_id),
+                ]
+            ),
+            # JSON output: always serialize to string
+            serialization=core_schema.plain_serializer_function_ser_schema(
+                lambda x: str(x), when_used="json-unless-none"
+            ),
+        )
 
-def validate_timestamp(v) -> datetime:
-    if isinstance(v, datetime):
-        return v
-    if isinstance(v, int):
-        if v < 0:
-            raise ValueError("Timestamp must be non-negative.")
-        return datetime.fromtimestamp(v)
-    if isinstance(v, str):
-        try:
-            # Support ISO 8601 strings, including "Z"
-            return datetime.fromisoformat(v.replace("Z", "+00:00"))
-        except Exception:
-            raise TypeError("Invalid ISO datetime string.")
-    raise TypeError("Timestamp must be an int, str, or datetime.")
+    @staticmethod
+    def empty() -> "UniqueId":
+        return UniqueId("000000000000000000000000")
 
-
-Timestamp = Annotated[
-    datetime,
-    AfterValidator(validate_timestamp),
-    PlainSerializer(lambda v: int(v.timestamp()), return_type=int),
-]
-
-
-UniqueId = Annotated[str, PlainValidator(unique_id_validator)]
+    def is_empty(self) -> bool:
+        return str(self) == "000000000000000000000000"
 
 
 class HandlerMeta(ABCMeta):
@@ -63,7 +62,6 @@ class HandlerMeta(ABCMeta):
       __new__: Called when a new handler class is defined. It registers
                the class unless it's abstract or a base handler.
     """
-
     registered_handlers: list[type] = []
 
     def __new__(
@@ -103,11 +101,23 @@ class BaseCommandHandler(ABC, metaclass=HandlerMeta):
 
     @property
     def tasks(self) -> BackgroundTasks:
+        if not hasattr(self, "_tasks"):
+            raise AttributeError("Background tasks not set.")
         return self._tasks
 
     @tasks.setter
     def tasks(self, _tasks: BackgroundTasks) -> None:
         self._tasks = _tasks
+
+    @property
+    def container(self) -> "Container":
+        if not hasattr(self, "_container"):
+            raise AttributeError("Dependency injection container not set.")
+        return self._container
+
+    @container.setter
+    def container(self, container: Container) -> None:
+        self._container = container
 
 
 class BaseQueryHandler(ABC, metaclass=HandlerMeta):
@@ -143,6 +153,7 @@ class BaseQueryHandler(ABC, metaclass=HandlerMeta):
 
 
 class TokenCodec:
+
     def __init__(self, hmac_secret: Optional[bytes] = None):
         self.hmac_secret = hmac_secret
 
@@ -264,7 +275,7 @@ class PaginationToken:
 
         self.page = page
         self.direction = direction
-        self.pinned_ids: List[str] = decompress_ids(raw.get("pids", []))
+        self.pinned_ids: List[str] = decompress_ids(str(raw.get("pids", [])))
         self.pinned_done: bool = bool(raw.get("pd", False))
 
         self._cursor_next: Optional[List[Any]] = None

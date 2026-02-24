@@ -1,5 +1,5 @@
 from ....schemas.queries import CacheableFilter
-from ....models.language import Language
+from ....data.models.language import Language
 
 
 class LanguagesQuery(CacheableFilter):

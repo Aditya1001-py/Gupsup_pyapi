@@ -15,8 +15,8 @@ from starlette.status import (
     HTTP_500_INTERNAL_SERVER_ERROR,
 )
 from ....core.logging import get_logger
-from ....dependencies.container import resolve, Container
-from ....dependencies.fastapi import get_container, authorize
+from ....container import resolve, Container
+from ....container import get_container, authorize
 from ....schemas.responses import MessageResponse, MediaTypes, ApiErrorResponses
 from .commands_handler import (
     SuccessPaymentCommand,

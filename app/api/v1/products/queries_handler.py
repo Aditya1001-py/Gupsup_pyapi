@@ -1,21 +1,21 @@
 from typing import List
-from ....db.repository import Repository
+from ....data.repository import Repository
 from ....core.cache import ICacheStore
 from ....core.utils import parse_enum, datetime_now
 from ....core.base import BaseQueryHandler
 from ....core.logging import get_logger
 from ....services.products import IProductService
-from ....models.product import (
+from ....data.models.product import (
     Product,
     ProductPrice,
     ProductType,
     ProductPlan,
     ProductExtendedAttribute,
 )
-from ....models.poster import PosterType
-from ....enums.common import Visibility
-from ....enums.payment import TaxType, UnitPriceType
-from ....dtos.common import GenericResult
+#from ....data.models.poster import PosterType
+from ....schemas.enums import Visibility
+from ....schemas.enums import TaxType, UnitPriceType
+from ....core.utils import GenericResult
 from .queries import SubscriptionPlansQuery
 from .responses import (
     TaxItem,
@@ -52,18 +52,10 @@ class SubscriptionPlansQueryHandler(BaseQueryHandler):
                     return GenericResult(succeeded=True, data=response)
 
             attribute_keys = [ProductExtendedAttribute.Keys.SUBSCRIPTION_SCREEN_BG_URL]
-            if query.poster_type == PosterType.PHOTO:
-                attribute_keys.extend(
+            attribute_keys.extend(
                     [
                         ProductExtendedAttribute.Keys.PHOTO_POSTER_TITLE_TEXT,
                         ProductExtendedAttribute.Keys.PHOTO_POSTER_FREE_TITLE_TEXT,
-                    ]
-                )
-            elif query.poster_type == PosterType.VIDEO:
-                attribute_keys.extend(
-                    [
-                        ProductExtendedAttribute.Keys.VIDEO_POSTER_TITLE_TEXT,
-                        ProductExtendedAttribute.Keys.VIDEO_POSTER_FREE_TITLE_TEXT,
                     ]
                 )
 
@@ -388,26 +380,26 @@ class SubscriptionPlansQueryHandler(BaseQueryHandler):
             )
 
             # Mapping poster types to their respective attribute keys
-            poster_keys = {
-                PosterType.PHOTO: {
-                    "title": ProductExtendedAttribute.Keys.PHOTO_POSTER_TITLE_TEXT,
-                    "freeTitle": ProductExtendedAttribute.Keys.PHOTO_POSTER_FREE_TITLE_TEXT,
-                },
-                PosterType.VIDEO: {
-                    "title": ProductExtendedAttribute.Keys.VIDEO_POSTER_TITLE_TEXT,
-                    "freeTitle": ProductExtendedAttribute.Keys.VIDEO_POSTER_FREE_TITLE_TEXT,
-                },
-            }
-
-            if query.poster_type in poster_keys:
-                keys = poster_keys[query.poster_type]
-                response.title = attributes.get(keys["title"], response.title)
-                response.free_title = attributes.get(
-                    keys["freeTitle"], response.free_title
-                )
-
-            await self._cache_store.set_async(cache_key, response)
-            return GenericResult(succeeded=True, data=response)
+            # poster_keys = {
+            #     PosterType.PHOTO: {
+            #         "title": ProductExtendedAttribute.Keys.PHOTO_POSTER_TITLE_TEXT,
+            #         "freeTitle": ProductExtendedAttribute.Keys.PHOTO_POSTER_FREE_TITLE_TEXT,
+            #     },
+            #     PosterType.VIDEO: {
+            #         "title": ProductExtendedAttribute.Keys.VIDEO_POSTER_TITLE_TEXT,
+            #         "freeTitle": ProductExtendedAttribute.Keys.VIDEO_POSTER_FREE_TITLE_TEXT,
+            #     },
+            # }
+            #
+            # if query.poster_type in poster_keys:
+            #     keys = poster_keys[query.poster_type]
+            #     response.title = attributes.get(keys["title"], response.title)
+            #     response.free_title = attributes.get(
+            #         keys["freeTitle"], response.free_title
+            #     )
+            #
+            # await self._cache_store.set_async(cache_key, response)
+            # return GenericResult(succeeded=True, data=response)
 
         except Exception as e:
             _LOGGER.exception(

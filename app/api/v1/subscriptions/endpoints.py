@@ -5,8 +5,8 @@ from starlette.status import (
     HTTP_422_UNPROCESSABLE_CONTENT,
     HTTP_500_INTERNAL_SERVER_ERROR,
 )
-from ....dependencies.fastapi import get_container, authorize
-from ....dependencies.container import resolve, Container
+from ....container import get_container, authorize
+from ....container import resolve, Container
 from ....schemas.responses import MessageResponse, MediaTypes, ApiErrorResponses
 from .commands_handler import (
     CancelSubscriptionCommand,

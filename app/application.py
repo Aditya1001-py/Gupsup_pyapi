@@ -1,16 +1,15 @@
-from fastapi import APIRouter, Depends, FastAPI
+from typing import Callable, Dict, List, Tuple, Type
+
+from fastapi import APIRouter, FastAPI
+from fastapi.exceptions import RequestValidationError, ResponseValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.exceptions import RequestValidationError, ResponseValidationError
-from typing import Callable, Dict, List, Tuple, Type
 from starlette.middleware import Middleware
-from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.authentication import AuthenticationMiddleware
+from starlette.middleware.base import BaseHTTPMiddleware
+
+from .container import initialize_container, resolve
 from .core.config import Settings
-from .dependencies.container import initialize_container, resolve
-from .dependencies.fastapi import bearer_security, get_default_headers
-from .core.logging import get_logger
-from .core.security import JwtAuthenticationBackend, authentication_error_handler
 from .core.exceptions import (
     http_exception_handler,
     validation_exception_handler,
@@ -18,18 +17,16 @@ from .core.exceptions import (
     unhandled_exception_handler,
     HTTPException,
 )
-from .schemas.responses import ApiJSONResponse
-from .middlewares.response_etag import ResponseETagMiddleware
-from .middlewares.request_context import RequestContextMiddleware
+from .core.logging import get_logger
+from .core.security import JwtAuthenticationBackend, authentication_error_handler
+# from .dependencies.fastapi import bearer_security, get_default_headers
 from .middlewares.exception_handler import ExceptionHandlerMiddleware
+from .middlewares.request_context import RequestContextMiddleware
+from .middlewares.response_etag import ResponseETagMiddleware
+from .schemas.responses import ApiJSONResponse
 
 _LOGGER = get_logger(__name__)
-_MAIN_APP_MIDDLEWARE = set(
-    [
-        RequestContextMiddleware.__name__,
-        ExceptionHandlerMiddleware.__name__,
-    ]
-)
+_MAIN_APP_MIDDLEWARE = {RequestContextMiddleware.__name__, ExceptionHandlerMiddleware.__name__}
 
 
 class AppBuilder:
@@ -48,8 +45,6 @@ class AppBuilder:
         self._middlewares: Dict[str, Tuple[int, Middleware]] = {}
         self._exception_handlers: Dict[Type[Exception], Callable] = {}
         self._container = initialize_container()
-
-    from typing import Dict, Tuple
 
     def _organize_middlewares(self) -> None:
         """
@@ -105,9 +100,9 @@ class AppBuilder:
 
         middlewares: Dict[str, Tuple[int, Middleware]] = {}
         for order, middleware in _list:
-            key = middleware.cls.__name__
-            if key not in self._middlewares:
-                middlewares[key] = (order, middleware)
+            middleware_name = getattr(middleware.cls, "__name__", str(middleware.cls))
+            if middleware_name not in self._middlewares:
+                middlewares[middleware_name] = (order,middleware)
 
         # Add user-defined middlewares (excluding duplicates for main app ones)
         for key, value in self._middlewares.items():
@@ -194,13 +189,10 @@ class AppBuilder:
         """
 
         self._sub_app = sub_app
-        user_deps = self._app_kwargs.pop("dependencies", [])
-        mandatory_deps = [Depends(bearer_security), Depends(get_default_headers)]
-
         seen_deps = set()
         merged_deps = [
             dep
-            for dep in mandatory_deps + user_deps
+            for dep in self._app_kwargs.pop("dependencies",[])
             if (key := getattr(dep, "dependency", dep)) not in seen_deps
             and not seen_deps.add(key)
         ]
@@ -213,7 +205,7 @@ class AppBuilder:
         # Apply all middlewares in sorted order
         self._organize_middlewares()
         for _, middleware in sorted(self._middlewares.values(), key=lambda x: x[0]):
-            app.add_middleware(middleware.cls, *middleware.args, **middleware.kwargs)
+            app.add_middleware(middleware.cls, *middleware.args ,**middleware.kwargs)
         _LOGGER.debug("Middleware initilizeds Count: %d", len(self._middlewares))
 
         # Add routers

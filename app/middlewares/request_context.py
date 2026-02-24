@@ -5,7 +5,8 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import Response
 from user_agents import parse as parse_user_agent
 
-from ..enums.common import ApiClient
+from .. import container
+from ..schemas.enums import ApiClient
 from ..core.utils import parse_enum
 from ..core.config import Settings
 from ..core.constants import (
@@ -17,10 +18,10 @@ from ..core.constants import (
     REQUEST_STATE_CONTAINER,
     SKIP_VERSION_CHECK_PATHS,
 )
-from ..dtos.contexts import RequestContext
+from ..schemas.context import RequestContext
 from ..schemas.responses import CLIENT_VERSION_CTX, LANGUAGE_ID_CTX, REQUEST_PATH_CTX
 from ..helpers.mixpanel import IMixpanelClient
-from ..dependencies.container import resolve
+from ..container import resolve
 
 
 class RequestContextMiddleware(BaseHTTPMiddleware):
@@ -61,7 +62,7 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
         # Parse API client from the headers with a fallback value
         api_client = parse_enum(
             ApiClient,
-            request.headers.get(REQUEST_HEADER_API_CLIENT, ApiClient.UNKNOWN.value),
+            request.headers.get(REQUEST_HEADER_API_CLIENT, ApiClient.UNKNOWN),
         )
 
         host_protocol = request.headers.get("X-Forwarded-Proto", "http")
@@ -111,7 +112,7 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
 
         if context.device_id:
             mixpanel = resolve(IMixpanelClient, request_container)
-            mixpanel.initialize(context.device_id)
+            mixpanel.initialize(str(context.device_id))
 
         setattr(request.state, REQUEST_STATE_CONTAINER, request_container)
         return await call_next(request)

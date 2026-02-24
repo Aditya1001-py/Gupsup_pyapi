@@ -2,8 +2,8 @@ from abc import ABC, abstractmethod
 import asyncio
 from datetime import datetime, timedelta, timezone
 from typing import List, Optional
-from ..db.repository import Repository
-from ..models.locker import Locker
+from ..data.repository import Repository
+from ..data.models.locker import Locker
 
 
 LOCK_KEY_PREFIXES = {

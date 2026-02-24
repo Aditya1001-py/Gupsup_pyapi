@@ -15,7 +15,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, AliasGenerator, Field
 from pydantic.alias_generators import to_camel, to_snake, to_pascal
 from packaging.version import Version
-from ..dtos.common import Result
+from ..core.utils import GenericResult
 from ..core.base import TokenCodec
 
 
@@ -57,7 +57,7 @@ def _enum_converter(en: Optional[Enum]) -> Optional[str]:
     return en
 
 
-def _remove_none_values(data: Dict[str, Any]) -> Dict[str, Any]:
+def _remove_none_values(data: Dict[str, Any]) -> list[dict[str, Any]] | dict[str, dict[str, Any]] | dict[str, Any]:
     """Recursively remove None values from a dictionary or list."""
 
     if isinstance(data, dict):
@@ -97,7 +97,7 @@ class MessageResponse(BaseResponse):
     messages: List[str] = Field(default_factory=list, description="Response messages.")
 
     @staticmethod
-    def from_result(result: Result) -> "MessageResponse":
+    def from_result(result: GenericResult) -> "MessageResponse":
         """Builds a response from a Result, returning its messages or an empty list."""
         messages = (result.messages or []) if result else []
         return MessageResponse(messages=messages)

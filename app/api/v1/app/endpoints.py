@@ -9,8 +9,8 @@ from .queries import ConfigurationQuery
 from .responses import ConfigurationResponse
 from .queries_handler import ConfigurationQueryHandler
 
-from ....dependencies.fastapi import get_container
-from ....dependencies.container import resolve, Container
+from ....container import get_container
+from ....container import resolve, Container
 
 router = APIRouter(prefix="/app", tags=["App"])
 

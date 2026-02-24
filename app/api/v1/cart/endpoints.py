@@ -4,8 +4,8 @@ from starlette.status import (
     HTTP_422_UNPROCESSABLE_CONTENT,
     HTTP_500_INTERNAL_SERVER_ERROR,
 )
-from ....dependencies.container import resolve, Container
-from ....dependencies.fastapi import get_container, authorize
+from ....container import resolve, Container
+from ....container import get_container, authorize
 from ....schemas.responses import MediaTypes, ApiErrorResponses
 from .commands_handler import (
     ValidateCartCommand,
@@ -18,11 +18,7 @@ router = APIRouter(prefix="/cart", tags=["Cart"])
 
 @router.post(
     path="/validate",
-    responses={
-        HTTP_400_BAD_REQUEST: ApiErrorResponses.BAD_REQUEST,
-        HTTP_422_UNPROCESSABLE_CONTENT: ApiErrorResponses.VALIDATION_ERROR,
-        HTTP_500_INTERNAL_SERVER_ERROR: ApiErrorResponses.INTERNAL_SERVER_ERROR,
-    },
+    response_model=None,
     dependencies=[Depends(authorize())],
 )
 async def validate_cart_async(

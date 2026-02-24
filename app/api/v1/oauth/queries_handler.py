@@ -1,10 +1,10 @@
 from .queries import ConfigurationQuery
 from .responses import ConfigurationResponse
 from ....core.base import BaseQueryHandler
-from ....dtos.common import GenericResult
-from ....dtos.contexts import RequestContext
-from ....models.appsetting import AppSetting, AppSettingKeys
-from ....db.repository import Repository
+from ....core.utils import GenericResult
+from ....schemas.context import RequestContext
+from ....data.models.appsetting import AppSetting, AppSettingKeys
+from ....data.repository import Repository
 from ....core.cache import ICacheStore
 from ....services.oauth import IOAuthService
 

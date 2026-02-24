@@ -4,9 +4,9 @@ from functools import wraps
 from time import perf_counter_ns
 from inspect import iscoroutinefunction
 from logging.handlers import RotatingFileHandler
-from .config import get_log_settings
+from .config import get_log_config
 
-_settings = get_log_settings()
+_settings = get_log_config()
 
 
 class LevelSwitchFormatter(logging.Formatter):

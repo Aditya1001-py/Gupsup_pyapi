@@ -2,7 +2,7 @@ from os import getenv
 from pathlib import Path
 from dotenv import load_dotenv
 from functools import lru_cache
-from pydantic import Field, BaseModel
+from pydantic import Field, BaseModel, AnyUrl
 from typing import Any, List, Optional
 from random import choice as random_choice
 from datetime import datetime, timedelta, timezone
@@ -31,7 +31,7 @@ class _BunnyStorageConfig(BaseModel):
 
 
 class _BunnyCDNConfig(BaseModel):
-    authkey: str = Field(
+    authkey: Optional[str] = Field(
         ..., description="The authentication key for accessing Bunny.net CDN"
     )
     endpoint: str = Field(
@@ -43,30 +43,23 @@ class _BunnyCDNConfig(BaseModel):
     )
 
 
-class BunnySettings(BaseSettings):
-    model_config = SettingsConfigDict(
-        env_nested_delimiter="__", env_prefix="BUNNY_"  # safer than single underscore
-    )
+class BunnyConfig(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="BUNNY_")
 
-    pvt_storage: _BunnyStorageConfig = Field(
-        default_factory=_BunnyStorageConfig,  # type: ignore
-        description="Private storage configuration for internal use",
-    )
-    pvt_cdn: _BunnyCDNConfig = Field(
-        default_factory=_BunnyCDNConfig,  # type: ignore
-        description="Private CDN configuration for internal secure delivery",
-    )
-    storage: _BunnyStorageConfig = Field(
-        default_factory=_BunnyStorageConfig,  # type: ignore
-        description="Public storage configuration for general use",
-    )
-    cdn: _BunnyCDNConfig = Field(
-        default_factory=_BunnyCDNConfig,  # type: ignore
-        description="Public CDN configuration for general content delivery",
-    )
+    name : Optional[str] = None
+    password : Optional[str] = None
 
 
-class JWTSettings(BaseSettings):
+    pvt_storage: Optional[_BunnyStorageConfig] = None
+
+    pvt_cdn: Optional[_BunnyCDNConfig] = None
+
+    storage: Optional[_BunnyStorageConfig] = None
+
+    cdn: Optional[_BunnyCDNConfig] = None
+
+
+class JWTConfig(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="JWT_")
 
     algorithm: str = Field(
@@ -106,20 +99,18 @@ class JWTSettings(BaseSettings):
 
 
 class _MongoConfig(BaseModel):
-    url: str = Field(..., description="MongoDB connection URI")
+    url: AnyUrl = Field(..., description="MongoDB connection URI")
+
     db: str = Field(..., description="MongoDB database name")
 
 
-class DatabaseSettings(BaseSettings):
+class DatabaseConfig(BaseSettings):
     model_config = SettingsConfigDict(env_nested_delimiter="__", env_nested_max_split=1)
 
-    mongo: _MongoConfig = Field(
-        default_factory=_MongoConfig,  # type: ignore
-        description="MongoDB configuration for application data storage",
-    )
+    mongo: Optional[_MongoConfig] = None
 
 
-class CelerySettings(BaseSettings):
+class CeleryConfig(BaseSettings):
     model_config = SettingsConfigDict(
         env_prefix="CELERY_",
     )
@@ -139,12 +130,12 @@ class CelerySettings(BaseSettings):
 
 
 @lru_cache()
-def get_celery_settings() -> CelerySettings:
+def get_celery_config() -> CeleryConfig:
     """eturns cached Celery settings loaded from environment variables."""
-    return CelerySettings()  # type: ignore
+    return CeleryConfig()
 
 
-class LogSettings(BaseSettings):
+class LogConfig(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="LOG_")
 
     level: str = Field(
@@ -162,12 +153,12 @@ class LogSettings(BaseSettings):
 
 
 @lru_cache()
-def get_log_settings() -> LogSettings:
+def get_log_config() -> LogConfig:
     """Returns cached log settings loaded from environment variables."""
-    return LogSettings()
+    return LogConfig()
 
 
-class CacheSettings(BaseSettings):
+class CacheConfig(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="CACHE_")
 
     default_ttl: int = Field(
@@ -209,17 +200,17 @@ class CacheSettings(BaseSettings):
 
 
 @lru_cache()
-def get_cache_settings() -> CacheSettings:
+def get_cache_config() -> CacheConfig:
     """
     Load and return cache settings from environment variables.
 
     This function is cached to ensure settings are only loaded once
     during the application's lifecycle.
     """
-    return CacheSettings()
+    return CacheConfig()
 
 
-class SmsSettings(BaseSettings):
+class SmsConfig(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="SMS_")
 
     url: str = Field(
@@ -362,3 +353,84 @@ def get_settings() -> Settings:
     and ensuring consistent configuration access.
     """
     return Settings()
+
+class AppConfig(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="")
+
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self._default_greeting_template = (None, None)
+
+    env: str = Field(
+        default="development",
+        description="App environment: development, staging, or production.",
+    )
+
+    deployment: str = Field(
+        default="fastapi,websocket",
+        description="Deployment mode: 'all' (API + WebSocket), 'fastapi' (API only), 'websocket' (WebSocket only)",
+    )
+
+    cors_origins: List[str] = Field(
+        default_factory=list, description="Allowed CORS origins (comma-separated)."
+    )
+
+    project_name: str = Field("Python API Starter", description="Name of project")
+    email_domain: str = Field(
+        default="mitroclub.in", description="Default email domain for the application."
+    )
+
+    mixpanel_enabled: bool = Field(
+        default=False, description="Indicates whether Mixpanel integration is enabled."
+    )
+    mixpanel_token: Optional[str] = Field(
+        default=None, description="API token used to authenticate with Mixpanel."
+    )
+
+    @property
+    def is_production(self) -> bool:
+        if self.env == "production":
+            return True
+        return False
+
+    @property
+    def deployments(self) -> List[str]:
+        """Returns a list of deployment modes from the deployment string."""
+        return [mode.strip().lower() for mode in self.deployment.split(",")]
+
+    @property
+    def is_websocket_listener_enabled(self) -> bool:
+        """Check if WebSocket listener should be started based on deployment mode."""
+        return "websocket" in self.deployments
+
+    @property
+    def is_fastapi_enabled(self) -> bool:
+        """Check if FastAPI routes should be mounted based on deployment mode."""
+        return "fastapi" in self.deployments
+
+    @property
+    def is_celery_enabled(self) -> bool:
+        """Check if Celery should be enabled based on deployment mode."""
+        return "celery" in self.deployments
+
+    @property
+    def is_celery_beat_enabled(self) -> bool:
+        """Check if Celery Beat should be enabled based on deployment mode."""
+        return "celerybeat" in self.deployments
+
+    @property
+    def is_celery_flower_enabled(self) -> bool:
+        """Check if Celery Flower should be enabled based on deployment mode."""
+        return "celeryflower" in self.deployments
+
+
+@lru_cache()
+def get_app_config() -> AppConfig:
+    """
+    Load and return application config from environment variables.
+
+    This function is cached to ensure that the config is initialized
+    only once during the application's lifecycle, improving performance
+    and ensuring consistent configuration access.
+    """
+    return AppConfig()

@@ -5,8 +5,8 @@ from starlette.status import (
     HTTP_500_INTERNAL_SERVER_ERROR,
 )
 from ....schemas.responses import ApiErrorResponses
-from ....dependencies.fastapi import get_container
-from ....dependencies.container import resolve, Container
+from ....container import get_container
+from ....container import resolve, Container
 from .queries_handler import (
     SubscriptionPlansQuery,
     SubscriptionPlanResponse,

@@ -1,15 +1,17 @@
 from bson import ObjectId
 from typing import Optional
+
+from ....core.base import UniqueId
 from ....core.logging import get_logger
-from ....dependencies.container import initialize_container, resolve
+from ....container import initialize_container, resolve
 from ....helpers.mixpanel import IMixpanelClient
-from ....db.repository import Repository
-from ....models.subscription import Subscription, SubscriptionExtendedAttribute
-from ....models.product import Product, ProductPlan
-from ....models.user import UserExtendedAttribute, UserPoliticalParty
-from ....models.base import ExtendedAttributeType
-from ....models.politicalparty import PoliticalParty
-from ....models.countrystate import CountryState, CountryDistrict
+from ....data.repository import Repository
+from ....data.models.subscription import Subscription, SubscriptionExtendedAttribute
+from ....data.models.product import Product, ProductPlan
+from ....data.models.user import UserExtendedAttribute, UserPoliticalParty
+from ....data.models.base import ExtendedAttributeType
+#from ....data.models.politicalparty import PoliticalParty
+from ....data.models.countrystate import CountryState, CountryDistrict
 from .responses import UserMeResponse
 
 _LOGGER = get_logger(__name__)
@@ -154,7 +156,7 @@ async def set_user_profile(me: UserMeResponse, device_id: Optional[str] = None):
 
         if not (mxattr := next(iter(attrs), None)):
             mxattr = UserExtendedAttribute(
-                _id=str(ObjectId()),
+                _id=UniqueId(ObjectId()),
                 entity_id=me.id,
                 key=UserExtendedAttribute.Keys.MIXPANEL_INITIALIZED,
                 type_id=ExtendedAttributeType.Boolean.value,
@@ -189,16 +191,16 @@ async def set_user_party_detail(
 
         profile_props = {"country_state_id": state.id, "country_state_name": state.name}
 
-        party_repo = resolve(Repository[PoliticalParty], container)
-        if user_party.party_id and (
-            party := await party_repo.get_by_id_async(user_party.party_id)
-        ):
-            profile_props.update(
-                {
-                    "political_party_id": party.id,
-                    "political_party_name": party.name,
-                }
-            )
+        #party_repo = resolve(Repository[PoliticalParty], container)
+        # if user_party.party_id and (
+        #     #party := await party_repo.get_by_id_async(user_party.party_id)
+        # ):
+        #     profile_props.update(
+        #         {
+        #             #"political_party_id": party.id,
+        #             "political_party_name": party.name,
+        #         }
+        #     )
 
         district_repo = resolve(Repository[CountryDistrict], container)
         if user_party.district_id and (

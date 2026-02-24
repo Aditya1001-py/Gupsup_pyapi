@@ -1,7 +1,7 @@
 from bson import ObjectId
 from pprint import pformat
 from datetime import datetime, timedelta, timezone
-from ....db.repository import Repository
+from ....data.repository import Repository
 from .commands import ValidateCartCommand, ValidateCartSubscriptionDetail
 from .responses import (
     ValidateCartResponse,
@@ -9,17 +9,17 @@ from .responses import (
     RazorpayPrefillOption,
 )
 from ....core.base import BaseCommandHandler
-from ....dtos.common import GenericResult
-from ....dtos.contexts import UserContext, RequestContext
-from ....models.subscription import (
+from ....core.utils import GenericResult
+from ....schemas.context import UserContext, RequestContext
+from ....data.models.subscription import (
     Subscription,
     SubscriptionStatus,
     SubscriptionNote,
     SubscriptionManageType,
     SubscriptionExtendedAttribute,
 )
-from ....models.gateway import PaymentGatewayType
-from ....models.product import (
+from ....data.models.gateway import PaymentGatewayType
+from ....data.models.product import (
     Product,
     ProductExtendedAttribute,
     ProductPlan,
@@ -29,15 +29,15 @@ from ....models.product import (
     AllowPaymentMethodModel,
     RazorpayPlanAddonItemModel,
 )
-from ....models.tax import TaxGroup, TaxItem
+from ....data.models.tax import TaxGroup, TaxItem
 from ....helpers.razorpay import IRazorpay
 from ....helpers.schemas.razorpay import (
     RazorpayCreateSubscription,
     RazorpaySubscriptionNote,
     RazorpaySubscriptionPaymentNote,
 )
-from ....enums.common import Visibility
-from ....enums.payment import BillingPeriod, TaxType, PaymentMethod, ValidateCartType
+from ....schemas.enums import Visibility, UnitPriceType
+from ....schemas.enums import BillingPeriod, TaxType, PaymentMethod
 from ....services.products import IProductService
 from ....core.utils import parse_enum, json_to_type
 from ....core.logging import get_logger
@@ -644,7 +644,7 @@ class ValidateCartCommandHandler(BaseCommandHandler):
     async def handle(
         self, command: ValidateCartCommand
     ) -> GenericResult[ValidateCartResponse]:
-        if command.cart_type == ValidateCartType.PRODUCTS:
+        if command.cart_type == UnitPriceType.PRODUCTS:
             return GenericResult.fail(
                 ["Cart validation for product type is not supported."]
             )

@@ -9,8 +9,8 @@ from ....schemas.responses import ApiErrorResponses
 from .queries import LanguagesQuery
 from .responses import LanguageItem
 from .queries_handler import LanguagesQueryHandler
-from ....dependencies.fastapi import get_container
-from ....dependencies.container import Container, resolve
+from ....container import get_container
+from ....container import Container, resolve
 
 router = APIRouter(prefix="/languages", tags=["Languages"])
 

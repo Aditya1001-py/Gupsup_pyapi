@@ -1,8 +1,8 @@
 from datetime import datetime
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
-from ....db.repository import Repository
-from ....models.appsetting import (
+from ....data.repository import Repository
+from ....data.models.appsetting import (
     AppSetting,
     AppSettingKeys,
     AppTabJsonModel,
@@ -10,20 +10,15 @@ from ....models.appsetting import (
     SupportNumberJsonModel,
     DialogModel,
 )
-from ....models.category import (
+from ....data.models.category import (
     Category,
     CategoryType,
     CategoryExtendedAttribute,
     PosterCategoryVisibilityRuleType,
     PosterCategoryVisibilityRuleModel,
 )
-from ....models.poster import (
-    PosterTemplate,
-    PosterTemplateType,
-    PosterTemplateCategory,
-)
-from ....dtos.common import GenericResult
-from ....dtos.contexts import RequestContext
+from ....core.utils import GenericResult
+from ....schemas.context import RequestContext
 from ....core.base import BaseQueryHandler
 from ....core.logging import get_logger
 from ....core.cache import ICacheStore
@@ -60,15 +55,11 @@ class ConfigurationQueryHandler(BaseQueryHandler):
         cache_store: ICacheStore,
         setting_repo: Repository[AppSetting],
         category_repo: Repository[Category],
-        poster_template_repo: Repository[PosterTemplate],
-        poster_template_category_repo: Repository[PosterTemplateCategory],
     ) -> None:
         self._request_ctx = request_ctx
         self._cache_store = cache_store
         self._setting_repo = setting_repo
         self._category_repo = category_repo
-        self._poster_template_repo = poster_template_repo
-        self._poster_template_category_repo = poster_template_category_repo
 
     async def handle(
         self, query: ConfigurationQuery
@@ -485,29 +476,29 @@ class ConfigurationQueryHandler(BaseQueryHandler):
                 key=lambda x: x.order if x.order != 0 else float("inf")
             )
 
-            cursor = self._poster_template_repo.get_async_collection().find(
-                {
-                    PosterTemplate.Fields.IS_ACTIVE: True,
-                    PosterTemplate.Fields.DELETED: False,
-                },
-                {PosterTemplate.Fields.ID: 1, PosterTemplate.Fields.TYPE_ID: 1},
-            )
-
-            political_template_ids, greeting_template_ids = set(), set()
-            for it in await cursor.to_list(length=None):
-                template_id = it.get(PosterTemplate.Fields.ID)
-                match parse_enum(
-                    PosterTemplateType,
-                    it.get(PosterTemplate.Fields.TYPE_ID),
-                    PosterTemplateType.GREETING,
-                ):
-                    case PosterTemplateType.GREETING:
-                        greeting_template_ids.add(template_id)
-                    case PosterTemplateType.POLITICAL:
-                        political_template_ids.add(template_id)
-
-            configs.political_template_ids = list(political_template_ids)
-            configs.greeting_template_ids = list(greeting_template_ids)
+            # cursor = self._poster_template_repo.get_async_collection().find(
+            #     {
+            #         PosterTemplate.Fields.IS_ACTIVE: True,
+            #         PosterTemplate.Fields.DELETED: False,
+            #     },
+            #     {PosterTemplate.Fields.ID: 1, PosterTemplate.Fields.TYPE_ID: 1},
+            # )
+            #
+            # political_template_ids, greeting_template_ids = set(), set()
+            # for it in await cursor.to_list(length=None):
+            #     template_id = it.get(PosterTemplate.Fields.ID)
+            #     match parse_enum(
+            #         PosterTemplateType,
+            #         it.get(PosterTemplate.Fields.TYPE_ID),
+            #         PosterTemplateType.GREETING,
+            #     ):
+            #         case PosterTemplateType.GREETING:
+            #             greeting_template_ids.add(template_id)
+            #         case PosterTemplateType.POLITICAL:
+            #             political_template_ids.add(template_id)
+            #
+            # configs.political_template_ids = list(political_template_ids)
+            # configs.greeting_template_ids = list(greeting_template_ids)
 
             for tab in [t for t in configs.tabs if not t.is_political]:
                 tab.poster_categories.extend(

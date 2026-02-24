@@ -4,9 +4,9 @@ from asgiref.sync import async_to_sync
 from abc import ABC, abstractmethod
 from inspect import iscoroutinefunction
 from ...core.logging import get_logger
-from ...dependencies.container import initialize_container
-from ...dtos.contexts import UserContext
-from ...enums.common import AuthProvider
+from ...container import initialize_container
+from ...schemas.context import UserContext
+from ...schemas.enums import AuthProvider
 
 REGISTERED_TASKS: set[type] = set()
 
@@ -38,7 +38,7 @@ class BaseTask(Task, ABC):
         self.push_request(args=args, kwargs=kwargs)
 
         try:
-            container = initialize_container()
+            container = initialize_container(True)
             container.register(
                 UserContext,
                 instance=UserContext(

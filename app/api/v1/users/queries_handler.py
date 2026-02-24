@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from typing import Optional
-from ....db.repository import Repository
-from ....models.user import (
+from ....data.repository import Repository
+from ....data.models.user import (
     User,
     UserPoliticalParty,
     UserExtendedAttribute,
@@ -9,15 +9,15 @@ from ....models.user import (
     PosterTemplateConfigJsonModel,
     UserPoliticalPartyTemplateConfig,
 )
-from ....models.poster import PosterExtendedAttribute, Poster
-from ....models.countrystate import CountryState, CountryDistrict
-from ....models.appsetting import AppSetting, AppSettingKeys
-from ....models.enrollment import Enrollment
-from ....models.politicalparty import PoliticalParty
-from ....models.subscription import Subscription
-from ....models.language import Language
-from ....dtos.common import GenericResult
-from ....dtos.contexts import RequestContext
+#from ....data.models.poster import PosterExtendedAttribute, Poster
+from ....data.models.countrystate import CountryState, CountryDistrict
+from ....data.models.appsetting import AppSetting, AppSettingKeys
+from ....data.models.enrollment import Enrollment
+#from ....models.politicalparty import PoliticalParty
+from ....data.models.subscription import Subscription
+from ....data.models.language import Language
+from ....core.utils import GenericResult
+from ....schemas.context import RequestContext
 from ....core.base import BaseQueryHandler
 from ....core.cache import ICacheStore
 from ....core.logging import get_logger
@@ -27,7 +27,7 @@ from ....schemas.responses import (
     PaginatedResponse,
     PaginatedPageInfo,
 )
-from ....services.language import ILanguageService
+#from ....services.language import ILanguageService
 from .queries import UserMeQuery, PaginatedProfilePhotosQuery, PaginatedPostersQuery
 from .responses import (
     UserMeResponse,
@@ -54,7 +54,6 @@ class UserMeQueryHandler(BaseQueryHandler):
         subscription_repo: Repository[Subscription],
         language_repo: Repository[Language],
         request_ctx: RequestContext,
-        language: ILanguageService,
     ) -> None:
         self._cache_store = cache_store
         self._user_repo = user_repo
@@ -65,7 +64,7 @@ class UserMeQueryHandler(BaseQueryHandler):
         self._subscription_repo = subscription_repo
         self._language_repo = language_repo
         self._request_ctx = request_ctx
-        self._language = language
+
 
     async def handle(self, query: UserMeQuery) -> GenericResult[UserMeResponse]:
         _LOGGER.info("Handling UserMeQuery: %s", query)
@@ -159,18 +158,18 @@ class UserMeQueryHandler(BaseQueryHandler):
                             },
                             {
                                 "$lookup": {
-                                    "from": PoliticalParty.__collection__,
-                                    "localField": UserPoliticalParty.Fields.PARTY_ID,
-                                    "foreignField": PoliticalParty.Fields.ID,
-                                    "pipeline": [
-                                        {
-                                            "$match": {
-                                                PoliticalParty.Fields.DELETED: False,
-                                                PoliticalParty.Fields.IS_ACTIVE: True,
-                                            }
-                                        },
-                                        {"$project": {PoliticalParty.Fields.NAME: 1}},
-                                    ],
+                                    # "from": PoliticalParty.__collection__,
+                                    # "localField": UserPoliticalParty.Fields.PARTY_ID,
+                                    # "foreignField": PoliticalParty.Fields.ID,
+                                    # "pipeline": [
+                                    #     {
+                                    #         "$match": {
+                                    #             PoliticalParty.Fields.DELETED: False,
+                                    #             PoliticalParty.Fields.IS_ACTIVE: True,
+                                    #         }
+                                    #     },
+                                    #     {"$project": {PoliticalParty.Fields.NAME: 1}},
+                                    # ],
                                     "as": "partyData",
                                 }
                             },
@@ -212,7 +211,7 @@ class UserMeQueryHandler(BaseQueryHandler):
                                     UserPoliticalParty.Fields.TEMPLATE_CONFIGS: 1,
                                     "stateName": f"$stateData.{CountryState.Fields.NAME}",
                                     "districtName": f"$districtData.{CountryDistrict.Fields.NAME}",
-                                    "partyName": f"$partyData.{PoliticalParty.Fields.NAME}",
+                                    #"partyName": f"$partyData.{PoliticalParty.Fields.NAME}",
                                 }
                             },
                         ],
@@ -583,10 +582,8 @@ class PaginatedPostersQueryHandler(BaseQueryHandler):
     def __init__(
         self,
         cache_store: ICacheStore,
-        poster_repo: Repository[Poster],
     ) -> None:
         self._cache_store = cache_store
-        self._poster_repo = poster_repo
 
     async def handle(
         self, query: PaginatedPostersQuery
@@ -605,12 +602,13 @@ class PaginatedPostersQueryHandler(BaseQueryHandler):
             pipeline = [
                 {
                     "$match": {
-                        Poster.Fields.IS_ACTIVE: True,
-                        Poster.Fields.DELETED: False,
-                        Poster.Fields.CREATED_BY: query.id,
-                        Poster.Fields.IS_PUBLISHED: True,
-                        Poster.Fields.IS_PRIVATE: True,
-                        Poster.Fields.PUBLISHED_AT: {
+                        # Poster.Fields.IS_ACTIVE: True,
+                        # Poster.Fields.DELETED: False,
+                        # Poster.Fields.CREATED_BY: query.id,
+                        # Poster.Fields.IS_PUBLISHED: True,
+                        # Poster.Fields.IS_PRIVATE: True,
+                        # Poster.Fields.PUBLISHED_AT:
+                         {
                             "$exists": True,
                             "$lte": datetime_now,
                         },
@@ -618,8 +616,8 @@ class PaginatedPostersQueryHandler(BaseQueryHandler):
                 },
                 {
                     "$lookup": {
-                        "from": PosterExtendedAttribute.__collection__,
-                        "let": {"posterId": f"${Poster.Fields.ID}"},
+                        #"from": PosterExtendedAttribute.__collection__,
+                        #"let": {"posterId": f"${Poster.Fields.ID}"},
                         "pipeline": [
                             {
                                 "$match": {
@@ -627,19 +625,19 @@ class PaginatedPostersQueryHandler(BaseQueryHandler):
                                         "$and": [
                                             {
                                                 "$eq": [
-                                                    f"${PosterExtendedAttribute.Fields.ENTITY_ID}",
+                                                    #f"${PosterExtendedAttribute.Fields.ENTITY_ID}",
                                                     "$$posterId",
                                                 ]
                                             },
                                             {
                                                 "$eq": [
-                                                    f"${PosterExtendedAttribute.Fields.KEY}",
-                                                    PosterExtendedAttribute.Keys.THUMBNAIL_URL,
+                                                  #  f"${PosterExtendedAttribute.Fields.KEY}",
+                                                  #  PosterExtendedAttribute.Keys.THUMBNAIL_URL,
                                                 ]
                                             },
                                             {
                                                 "$eq": [
-                                                    f"${PosterExtendedAttribute.Fields.IS_ACTIVE}",
+                                                    #f"${PosterExtendedAttribute.Fields.IS_ACTIVE}",
                                                     True,
                                                 ]
                                             },
@@ -649,24 +647,24 @@ class PaginatedPostersQueryHandler(BaseQueryHandler):
                             },
                             {
                                 "$project": {
-                                    PosterExtendedAttribute.Fields.ID: 1,
-                                    PosterExtendedAttribute.Fields.KEY: 1,
-                                    PosterExtendedAttribute.Fields.TEXT: 1,
+                                    # PosterExtendedAttribute.Fields.ID: 1,
+                                    # PosterExtendedAttribute.Fields.KEY: 1,
+                                    # PosterExtendedAttribute.Fields.TEXT: 1,
                                 }
                             },
                         ],
                         "as": "attributes",
                     }
                 },
-                {"$sort": {Poster.Fields.PUBLISHED_AT: -1}},
+               # {"$sort": {Poster.Fields.PUBLISHED_AT: -1}},
                 {"$skip": query.skip},
                 {"$limit": query.page_size},
                 {
                     "$project": {
-                        Poster.Fields.ID: 1,
-                        Poster.Fields.TITLE: 1,
-                        Poster.Fields.CREATED_AT: 1,
-                        Poster.Fields.MODIFIED_AT: 1,
+                        # Poster.Fields.ID: 1,
+                        # Poster.Fields.TITLE: 1,
+                        # Poster.Fields.CREATED_AT: 1,
+                        # Poster.Fields.MODIFIED_AT: 1,
                         "attributes": 1,
                     }
                 },
@@ -685,25 +683,25 @@ class PaginatedPostersQueryHandler(BaseQueryHandler):
                     (
                         x
                         for x in ent.get("attributes", [])
-                        if x.get(PosterExtendedAttribute.Fields.KEY)
-                        == PosterExtendedAttribute.Keys.THUMBNAIL_URL
+                        # if x.get(PosterExtendedAttribute.Fields.KEY)
+                        # == PosterExtendedAttribute.Keys.THUMBNAIL_URL
                     ),
                     None,
                 )
 
                 if not thumb_attr or not thumb_attr.get(
-                    PosterExtendedAttribute.Fields.TEXT
+                    #PosterExtendedAttribute.Fields.TEXT
                 ):
                     continue
 
-                model = PaginatedPosterItem(
-                    id=ent.get(Poster.Fields.ID),
-                    title=ent.get(Poster.Fields.TITLE),
-                    created_at=ent.get(Poster.Fields.CREATED_AT),
-                    modified_at=ent.get(Poster.Fields.MODIFIED_AT),
-                    thumbnail_url=thumb_attr.get(PosterExtendedAttribute.Fields.TEXT),
-                )
-                items.append(model)
+                #model = PaginatedPosterItem(
+                #     id=ent.get(Poster.Fields.ID),
+                #     title=ent.get(Poster.Fields.TITLE),
+                #     created_at=ent.get(Poster.Fields.CREATED_AT),
+                #     modified_at=ent.get(Poster.Fields.MODIFIED_AT),
+                #     thumbnail_url=thumb_attr.get(PosterExtendedAttribute.Fields.TEXT),
+                # )
+                #items.append(model)
 
             await query.remove_on_bypass_async(self._cache_store)
             await self._cache_store.set_async(cache_key, items)

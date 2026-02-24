@@ -7,12 +7,12 @@ from starlette.authentication import (
     AuthenticationError,
 )
 from starlette.status import HTTP_401_UNAUTHORIZED
-from ..dependencies.container import Container, resolve
+from ..container import Container, resolve
 from ..core.constants import REQUEST_STATE_CONTAINER
 from ..core.logging import get_logger
 from ..core.permissions import Permissions
 from ..services.oauth import IOAuthService
-from ..dtos.contexts import UserContext
+from ..schemas.context import UserContext
 from ..schemas.responses import ErrorResponse, ErrorResponseDetail
 from ..helpers.mixpanel import IMixpanelClient
 

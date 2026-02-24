@@ -3,9 +3,9 @@ from abc import ABC, abstractmethod
 from typing import List, Optional
 from httpx import Client, AsyncClient, Response
 
-from ..core.config import SmsSettings
+from ..core.config import SmsConfig
 from ..core.logging import get_logger
-from ..dtos.common import GenericResult, GenericResult
+from ..core.utils import GenericResult, GenericResult
 
 
 _LOGGER = get_logger(__name__)
@@ -51,14 +51,14 @@ class IMessagingClient(ABC):
 class MessagingClient(IMessagingClient):
 
     def __init__(
-        self, client: Client, async_client: AsyncClient, sms_settings: SmsSettings
+        self, client: Client, async_client: AsyncClient, sms_settings: SmsConfig
     ) -> None:
         self._client = client
         self._async_client = async_client
         self._sms_settings = sms_settings
 
     def _build_send_url(self, template: str, numbers: List[str], **kwargs: str) -> str:
-        message = SmsSettings.Templates.render(template, **kwargs)
+        message = SmsConfig.Templates.render(template, **kwargs)
         encoded_message = quote(message)
         encoded_numbers = quote(",".join(numbers))
 

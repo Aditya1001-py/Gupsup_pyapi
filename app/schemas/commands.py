@@ -1,15 +1,16 @@
 from base64 import b64decode
 from typing import Optional, Self
+
 from pydantic import (
     Field,
     PrivateAttr,
     model_validator,
 )
+
 from .base import (
     BaseRequestModel,
     PaginatedModel,
     PaginatedTokenModel,
-    CacheableModel,
     ByIdModel,
     ByIdCacheableModel,
     ByLanguageIdModel,

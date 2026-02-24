@@ -9,7 +9,7 @@ from starlette.status import (
     HTTP_500_INTERNAL_SERVER_ERROR,
 )
 from ....core.logging import get_logger
-from ....core.base import BaseCommandHandler
+from ....core.base import BaseCommandHandler, UniqueId
 from ....core.utils import datetime_now, from_utc, generate_otp, run_catching_async
 from ....core.constants import (
     OTP_LENGHT,
@@ -18,23 +18,23 @@ from ....core.constants import (
     ADMIN_ACCESS_ROLE_ID,
     MAX_LOGIN_FAILED_ACCESS,
 )
-from ....core.config import SmsSettings
+from ....core.config import SmsConfig
 from ....services.oauth import IOAuthService
 from ....services.schemas.oauth import JwtPayload
-from ....models.authtoken import AuthToken
-from ....models.base import RemoteEnvironment
-from ....models.verificationotp import VerificationOtp, OtpPurpose, OtpType
-from ....models.user import (
+from ....data.models.authtoken import AuthToken
+from ....data.models.base import RemoteEnvironment
+from ....data.models.verificationotp import VerificationOtp, OtpPurpose, OtpType
+from ....data.models.user import (
     UserLogin,
     User,
     UserRole,
 )
-from ....dtos.contexts import RequestContext, UserContext
-from ....dtos.common import GenericResult
-from ....enums.common import AuthProvider
-from ....db.repository import Repository
+from ....schemas.context import RequestContext, UserContext
+from ....core.utils import GenericResult
+from ....schemas.enums import AuthProvider
+from ....data.repository import Repository
 from ....helpers.messaging import IMessagingClient
-from ....dependencies.container import initialize_container, resolve
+from ....container import initialize_container, resolve
 from ....services.oauth import IOAuthService
 from .commands import (
     VerifyPhoneCommand,
@@ -54,7 +54,7 @@ async def _send_opt_sms_task(entity: VerificationOtp, resend: bool = False):
         messaging = resolve(IMessagingClient, container)
 
         result = await messaging.send_text_message_async(
-            template=SmsSettings.Templates.OTP,
+            template=SmsConfig.Templates.OTP,
             phone_numbers=[str(entity.phone_number)],
             code=entity.otp,
         )
@@ -216,7 +216,7 @@ class VerifyPhoneCommandHandler(BaseCommandHandler):
                 )
 
             verification_otp = VerificationOtp(
-                _id=str(ObjectId()),
+                _id=UniqueId(ObjectId()),
                 type_id=OtpType.PHONE.value,
                 purpose_id=OtpPurpose.AUTH.value,
                 otp=generate_otp(OTP_LENGHT),
@@ -321,7 +321,7 @@ class VerifyPhoneResendCommandHandler(BaseCommandHandler):
 
             # Return success response
             return VerifyPhoneResponse(
-                request_id=str(entity.id),
+                request_id=UniqueId(entity.id),
                 otp=(entity.otp if not self._request_ctx.is_production else None),
                 expired_at=entity.expired_at,
                 resend_remains=(entity.resend_limit - (entity.resend_count or 0)),
@@ -397,11 +397,11 @@ class VerifyPhoneSubmitCommandHandler(BaseCommandHandler):
                     ["The OTP you entered is incorrect. Please try again."]
                 )
 
-            user_id = str(entity.user_id)
-            login_id = str(entity.login_id)
+            user_id = UniqueId(entity.user_id)
+            login_id = UniqueId(entity.login_id)
 
             token_result = await self._oauth.create_authtoken_async(
-                user_id=user_id, login_id=login_id
+                user_id=UniqueId(user_id), login_id=UniqueId(login_id)
             )
 
             if not token_result.succeeded or not token_result.data:
@@ -499,9 +499,9 @@ class RefreshTokenCommandHandler(BaseCommandHandler):
             )
 
             token_result = await self._oauth_service.create_authtoken_async(
-                user_id=token_payload.user_id,
-                login_id=authtoken.login_id,
-                parent_id=authtoken.id,
+                user_id=UniqueId(token_payload.user_id),
+                login_id=UniqueId(authtoken.login_id),
+                parent_id=UniqueId(authtoken.id),
             )
             if not token_result.succeeded or not token_result.data:
                 return GenericResult.fail(token_result.messages)

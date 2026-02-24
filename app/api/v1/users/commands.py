@@ -1,7 +1,7 @@
 from typing import Any, List, Optional
 from pydantic import Field, field_validator
 from ....schemas.commands import BaseCommand, ByIdCommand, BaseImageUploadCommand
-from ....models.user import (
+from ....data.models.user import (
     POSTER_TEMPLATE_DETAIL_SET,
     POSTER_TEMPLATE_CONTACT_SET,
     POSTER_TEMPLATE_SOCIAL_SET,

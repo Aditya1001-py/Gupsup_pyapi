@@ -4,12 +4,12 @@ from typing import List, Optional
 from fastapi import HTTPException
 from starlette.status import HTTP_500_INTERNAL_SERVER_ERROR
 
-from .....db.repository import Repository
-from .....models.role import Role, RoleClaim
-from .....models.user import User, UserExtendedAttribute, UserRole
+from .....data.repository import Repository
+from .....data.models.role import Role, RoleClaim
+from .....data.models.user import User, UserExtendedAttribute, UserRole
 from .....schemas.queries import ByIdFilter
 from .....schemas.responses import BaseResponse
-from .....core.base import BaseQueryHandler
+from .....core.base import BaseQueryHandler, UniqueId
 from .....core.logging import get_logger
 
 _LOGGER = get_logger(__name__)
@@ -24,7 +24,7 @@ class MeQuery(ByIdFilter):
 
 
 class _Role(BaseResponse):
-    id: str = Field(..., description="")
+    id: UniqueId = Field(..., description="")
     name: str = Field(..., description="")
     read_only: bool = Field(default=False, description="")
     claim_count: int = Field(default=0, description="")
@@ -36,7 +36,7 @@ class _DashboardConfig(BaseResponse):
 
 
 class MeResponse(BaseResponse):
-    id: str = Field(..., description="Unique identifier of the user")
+    id: UniqueId = Field(..., description="Unique identifier of the user")
     display_name: str = Field(..., description="Full display name shown in the UI")
     first_name: str = Field(..., description="User's given/first name")
     last_name: str = Field(..., description="User's family/last name")
@@ -46,13 +46,13 @@ class MeResponse(BaseResponse):
     phone_number: Optional[str] = Field(
         default=None, description="Primary contact phone number"
     )
-    email_id: Optional[str] = Field(
+    email_id: Optional[UniqueId] = Field(
         default=None, description="Registered email address of the user"
     )
     profile_dp: Optional[str] = Field(
         default=None, description="Profile display picture URL"
     )
-    profile_dp_id: Optional[str] = Field(
+    profile_dp_id: Optional[UniqueId] = Field(
         default=None, description="Identifier of the profile display picture in storage"
     )
     created_at: datetime = Field(

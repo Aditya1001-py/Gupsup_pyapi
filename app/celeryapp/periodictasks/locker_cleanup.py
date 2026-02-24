@@ -3,8 +3,8 @@ from typing import Optional, Tuple, cast
 from celery.schedules import crontab
 from pymongo import DeleteOne
 from ..tasks.base import BaseTask
-from ...db.repository import Repository
-from ...models.locker import Locker
+from ...data.repository import Repository
+from ...data.models.locker import Locker
 
 
 class LockerCleanupTask(BaseTask):

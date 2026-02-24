@@ -10,8 +10,8 @@ from bson import ObjectId
 from typing import IO, AsyncIterator, Dict, Optional, Tuple, Union
 from asyncio import iscoroutinefunction, get_event_loop
 
-from ..core.config import BunnySettings
-from ..dtos.common import GenericResult
+from ..core.config import BunnyConfig
+from ..core.utils import GenericResult
 
 
 class IBunnyStorage(ABC):
@@ -90,7 +90,7 @@ class BunnyStorage(IBunnyStorage):
 
     _CHUNK_SIZE = 64 * 1024  # 64KB
 
-    def __init__(self, settings: BunnySettings) -> None:
+    def __init__(self, settings: BunnyConfig) -> None:
         """
         Initialize BunnyStorage with configuration.
 

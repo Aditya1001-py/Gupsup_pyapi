@@ -14,11 +14,11 @@ from redis.asyncio import Redis as AsyncRedis
 from typing import Any, Callable, Iterable, List, Optional, Union, cast
 from pickle import dumps as pickle_dumps, loads as pickle_loads, HIGHEST_PROTOCOL
 from msgpack import packb as msgpack_packb
-from .config import CacheSettings, get_cache_settings
+from ..core.config import CacheConfig, get_cache_config
 from .logging import get_logger
 
 _LOGGER = get_logger(__name__)
-DEFAULT_CACHE_TIME = get_cache_settings().default_ttl
+DEFAULT_CACHE_TIME = get_cache_config().default_ttl
 ADMIN_PREFIX = "admin:"
 
 
@@ -116,7 +116,7 @@ class CacheKey:
         Returns:
           str: The string with placeholders removed.
         """
-        return re_sub(r"\{[^\}]+\}", "", template)
+        return re_sub(r"\{[^}]+}", "", template)
 
     def __eq__(self, other: Any) -> bool:
         """Compare cache keys based on case-insensitive key string."""
@@ -190,7 +190,7 @@ class CacheKeyService(ICacheKeyService):
     Supports dynamic generation using positional and named parameters and custom TTL handling.
     """
 
-    def __init__(self, settings: CacheSettings):
+    def __init__(self, settings: CacheConfig):
         """
         Initialize the CacheKeyService.
 
@@ -390,7 +390,8 @@ def _get_disk_cache(dir, size_limit) -> Cache:
 
 
 class DiskCacheStore(CacheKeyService, ICacheStore):
-    def __init__(self, config: CacheSettings):
+    def __init__(self, config: CacheConfig, settings: CacheConfig):
+        super().__init__(settings)
         try:
             self._cache = _get_disk_cache(
                 config.diskcache_directory, config.diskcache_size_limit
@@ -475,7 +476,8 @@ def _get_redis(sync: bool, url: str, db=0, **kwargs) -> Union[SyncRedis, AsyncRe
 
 
 class RedisCacheStore(CacheKeyService, ICacheStore):
-    def __init__(self, setting: CacheSettings):
+    def __init__(self, setting: CacheConfig, settings: CacheConfig):
+        super().__init__(settings)
         try:
             if not setting.redis_url:
                 raise ValueError(
@@ -485,7 +487,7 @@ class RedisCacheStore(CacheKeyService, ICacheStore):
             db = setting.redis_db or 0
             self._redis = _get_redis(True, setting.redis_url, db)
             self._redis_async = _get_redis(False, setting.redis_url, db)
-        except Exception:
+        except Exception as e:
             _LOGGER.exception("Failed to initialize Redis connections.")
 
     def _preprocess(self, obj: Any) -> Any:

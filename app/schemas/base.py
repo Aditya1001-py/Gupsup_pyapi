@@ -27,7 +27,7 @@ from ..core.utils import parse_enum
 from ..core.logging import get_logger
 from ..core.cache import CacheKey, ICacheStore, DEFAULT_CACHE_TIME
 from ..core.base import TokenCodec
-from ..enums.common import SortingOrder
+from ..schemas.enums import SortingOrder
 
 _LOGGER = get_logger(__name__)
 
@@ -357,7 +357,7 @@ class CacheableModel(BaseModel):
     """
 
     __cache_key__: str = __qualname__
-    _PLACEHOLDER_REGEX = re_compile(r"(?<!{)\{(\d+)\}(?!})")
+    _PLACEHOLDER_REGEX = re_compile(r"(?<!{)\{(\d+)}(?!})")
 
     _cache_key: CacheKey = PrivateAttr(default=CacheKey("Response", ["Response"]))
     _cache_key_fields: Optional[List[str]] = PrivateAttr(default=None)

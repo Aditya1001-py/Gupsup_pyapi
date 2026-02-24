@@ -1,7 +1,7 @@
 from typing import List, Optional
 from pydantic import Field, PrivateAttr
 from ....schemas.responses import BaseResponse
-from ....enums.payment import TaxType
+from ....schemas.enums import TaxType
 
 
 class TaxItem(BaseResponse):

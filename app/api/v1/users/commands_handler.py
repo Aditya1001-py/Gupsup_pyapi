@@ -7,26 +7,24 @@ from pprint import pformat
 from requests import get as http_get
 from pymongo import InsertOne, ReplaceOne, UpdateOne
 from datetime import datetime, timezone
-from ....db.repository import Repository
-from ....dtos.common import Result, GenericResult
-from ....dtos.contexts import RequestContext
+from ....data.repository import Repository
+from ....core.utils import Result, GenericResult
+from ....schemas.context import RequestContext
 from ....core.logging import get_logger
 from ....core.constants import PLAY_CONSOLE_TEST_PHONE_NUMBER
 from ....core.utils import (
     type_to_json,
-    remove_image_bg,
     json_to_type,
     get_extension_from_mimetype,
     convert_image_to_webp,
 )
 from ....services.locker import ILockerService, LOCK_KEY_PREFIXES
-from ....services.parties import IPartyService
 from ....helpers.bunny import IBunnyStorage
 from ....core.base import BaseCommandHandler
 from ....core.config import Settings
 from ....core.cache import ICacheStore, CacheKey
-from ....models.base import ExtendedAttributeType
-from ....models.user import (
+from ....data.models.base import ExtendedAttributeType
+from ....data.models.user import (
     UserExtendedAttribute,
     UserPoliticalPartyTemplateConfig,
     PosterTemplateConfigJsonModel,
@@ -34,11 +32,8 @@ from ....models.user import (
     User,
     UserPoliticalParty,
 )
-from ....models.iconicleader import IconicLeader
-from ....models.poster import PosterTemplate
-from ....models.countrystate import CountryState, CountryDistrict, CountryStateParty
-from ....models.politicalparty import PoliticalPartyTemplate, PoliticalParty
-from ....models.language import Language
+from ....data.models.countrystate import CountryState, CountryDistrict, CountryStateParty
+from ....data.models.language import Language
 from ....helpers.mixpanel import IMixpanelClient
 from .mixpanel_tasks import set_user_party_detail
 from .responses import ProfileImageBGRemoveResponse, UploadProfileDpResponse
@@ -432,13 +427,11 @@ class ChangePartyCommandHandler(BaseCommandHandler):
         cache_store: ICacheStore,
         state_repo: Repository[CountryState],
         user_party_repo: Repository[UserPoliticalParty],
-        party_service: IPartyService,
         request_ctx: RequestContext,
     ) -> None:
         self._cache_store = cache_store
         self._state_repo = state_repo
         self._user_party_repo = user_party_repo
-        self._party_service = party_service
         self._request_ctx = request_ctx
 
     @property
@@ -495,7 +488,6 @@ class ChangePartyCommandHandler(BaseCommandHandler):
                             },
                             {
                                 "$lookup": {
-                                    "from": PoliticalParty.__collection__,
                                     "let": {
                                         "partyId": f"${CountryStateParty.Fields.PARTY_ID}"
                                     },
@@ -638,11 +630,9 @@ class ChangeLeaderCommandHandler(BaseCommandHandler):
         self,
         cache_store: ICacheStore,
         user_party_repo: Repository[UserPoliticalParty],
-        leader_repo: Repository[IconicLeader],
     ) -> None:
         self._cache_store = cache_store
         self._user_party_repo = user_party_repo
-        self._leader_repo = leader_repo
 
     async def handle(self, command: ChangeLeaderCommand) -> Result:
         try:
@@ -722,14 +712,10 @@ class ChangeTemplateCommandHandler(BaseCommandHandler):
     def __init__(
         self,
         cache_store: ICacheStore,
-        poster_template_repo: Repository[PosterTemplate],
-        party_template_repo: Repository[PoliticalPartyTemplate],
         user_party_repo: Repository[UserPoliticalParty],
         user_attribute_repo: Repository[UserExtendedAttribute],
     ) -> None:
         self._cache_store = cache_store
-        self._poster_template_repo = poster_template_repo
-        self._party_template_repo = party_template_repo
         self._user_party_repo = user_party_repo
         self._user_attribute_repo = user_attribute_repo
 
@@ -767,7 +753,7 @@ class ChangeTemplateCommandHandler(BaseCommandHandler):
                 party_templates = await self._party_template_repo.get_all_async(
                     func=lambda x: {
                         **x,
-                        PoliticalPartyTemplate.Fields.IS_ACTIVE: True,
+                        #PoliticalPartyTemplate.Fields.IS_ACTIVE: True,
                         PoliticalPartyTemplate.Fields.PARTY_ID: command.political.party_id,  # type: ignore
                     },
                     include_deleted=False,
@@ -1173,7 +1159,7 @@ class UploadProfileDpCommandHandler(BaseCommandHandler):
 
     async def handle(
         self, command: UploadProfileDpCommand
-    ) -> GenericResult[UploadProfileDpResponse]:
+    , rembg_img=None) -> GenericResult[UploadProfileDpResponse]:
         try:
             image_bytes = BytesIO(command.decoded_base64)
             success, webp_bytes = convert_image_to_webp(image_bytes)
@@ -1242,7 +1228,6 @@ class UploadProfileDpCommandHandler(BaseCommandHandler):
             if not command.remove_bg:
                 return GenericResult(succeeded=True, data=response)
 
-            success, rembg_img = remove_image_bg(image_bytes)
             if not success or not isinstance(rembg_img, BytesIO):
                 response.removebg_error = str(rembg_img)
                 return GenericResult(succeeded=True, data=response)
@@ -1352,6 +1337,10 @@ class RemoveProfileDpCommandHandler(BaseCommandHandler):
                     str(e),
                 ]
             )
+
+
+def remove_image_bg(image_bytes):
+    pass
 
 
 class ProfileImageBGRemoveCommandHandler(BaseCommandHandler):

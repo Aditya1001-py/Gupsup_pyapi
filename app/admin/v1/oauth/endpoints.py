@@ -7,8 +7,8 @@ from starlette.status import (
     HTTP_500_INTERNAL_SERVER_ERROR,
     HTTP_422_UNPROCESSABLE_CONTENT,
 )
-from ....dependencies.fastapi import get_container
-from ....dependencies.container import resolve, Container
+from ....container import get_container
+from ....container import resolve, Container
 from ....schemas.responses import MediaTypes, ApiErrorResponses
 from .commands_handler import (
     VerifyPhoneCommand,

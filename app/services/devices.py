@@ -1,12 +1,21 @@
 from bson import ObjectId
 from abc import ABC, abstractmethod
 from datetime import datetime, timezone
-from ..db.repository import Repository
-from ..models.base import RemoteEnvironment
-from ..models.device import Device, DeviceType
-from ..dtos.common import GenericResult
-from ..dtos.contexts import RequestContext
+from typing import List, Optional, Union
+from logging import getLogger
 
+from pymongo import UpdateMany, UpdateOne
+
+from ..core.base import UniqueId
+from ..core.utils import datetime_now
+from ..data.repository import Repository
+from ..data.models.base import RemoteEnvironment
+from ..data.models.device import Device, DeviceType
+#from ..dtos.common import GenericResult
+from ..schemas.context import RequestContext, UserContext
+from ..data.models.base import CampaignTrackingModel
+
+_LOGGER = getLogger(__name__)
 
 class IDeviceService(ABC):
     """
@@ -15,22 +24,44 @@ class IDeviceService(ABC):
     """
 
     @abstractmethod
-    async def add_async(self, device: Device) -> GenericResult[Device]:
+    async def add_async(
+            type: DeviceType,
+            identifier: str,
+            user_id: Optional[UniqueId] = None,
+            login_id: Optional[UniqueId] = None,
+            brand: Optional[str] = None,
+            model: Optional[str] = None,
+            advertising_id: Optional[str] = None,
+            campaign: Optional[CampaignTrackingModel] = None,
+    ) -> UniqueId:
         """
-        Register a new device into the system.
+               Register a new device into the system with hierarchy support.
 
-        Args:
-          device (Device): The device to be added.
+               Args:
+                   type: The device type (Android, iOS, etc.)
+                   identifier: Unique hardware/software identifier for the device
+                   user_id: Optional user ID to associate with the device
+                   login_id: Optional login session ID
+                   brand: Optional device manufacturer brand
+                   model: Optional device model name
+                   advertising_id: Optional platform-specific advertising ID
+                   campaign: Optional campaign tracking information
 
-        Returns:
-          GenericResult containing the added Device.
-        """
+               Returns:
+                   UniqueId: The ID of the registered device (parent or new device)
+
+               Raises:
+                   Exception: If device registration fails
+               """
         raise NotImplementedError()
 
     @abstractmethod
     async def update_fcm_token_async(
-        self, device_id: str, fcm_token: str
-    ) -> GenericResult[Device]:
+        self,
+        device_id: UniqueId,
+        fcm_token: Optional[str] = None,
+        campaign: Optional[CampaignTrackingModel] = None,
+    ) -> None:
         """
         Update the FCM token for a registered device.
 
@@ -44,7 +75,7 @@ class IDeviceService(ABC):
         raise NotImplementedError()
 
     @abstractmethod
-    async def remove_device_async(self, device_id: str) -> GenericResult[Device]:
+    async def remove_device_async(self, device_id: str) -> None:
         """
         Remove a registered device from the system.
 
@@ -57,142 +88,324 @@ class IDeviceService(ABC):
         raise NotImplementedError()
 
 
+
 class DeviceService(IDeviceService):
     def __init__(
-        self, request_ctx: RequestContext, device_repo: Repository[Device]
+        self,
+        user_ctx: UserContext,
+        request_ctx: RequestContext,
+        device_repo: Repository[Device]
     ) -> None:
+        self._user_ctx = user_ctx
         self._request_ctx = request_ctx
         self._device_repo = device_repo
 
     # region Methods
 
-    async def add_async(self, device: Device) -> GenericResult[Device]:
-        try:
-            device_collection = self._device_repo.get_async_collection()
-            # Fetch the parent device
-            parent_result = await device_collection.find_one(
+    async def add_async(
+            self,
+            type: DeviceType,
+            identifier: str,
+            user_id: Optional[UniqueId] = None,
+            login_id: Optional[UniqueId] = None,
+            brand: Optional[str] = None,
+            model: Optional[str] = None,
+            advertising_id: Optional[str] = None,
+            campaign: Optional[CampaignTrackingModel] = None,
+    ) -> UniqueId:
+        """
+        Register a new device with hierarchy support and campaign tracking.
+
+        If a parent device exists and no user/login context provided, reactivates parent.
+        Otherwise creates new device with optional parent-child relationship.
+        """
+        _LOGGER.debug(
+            f"Registering device - Type: {type}, Identifier: {identifier[:8]}..."
+        )
+
+        now = datetime_now()
+        user_ctx_identity = (
+            ObjectId(self._user_ctx.identity)
+            if self._user_ctx.is_authenticated
+            else ObjectId(UserContext.guest_context().identity)
+        )
+        campaign_tracking = CampaignTrackingModel.from_model(campaign)
+        collection = self._device_repo.get_async_collection()
+
+        # Check for existing parent device
+        parent_doc = await collection.find_one(
+            {
+                Device.F.IDENTIFIER: identifier,
+                Device.F.PARENT_ID: None,
+                Device.F.DELETED: False,
+            },
+            {Device.F.ID: 1},
+        )
+        parent_id = ObjectId(parent_doc[Device.F.ID]) if parent_doc else None
+
+        # Reactivate existing parent device if no user context provided
+        if parent_id and not user_id and not login_id:
+            _LOGGER.debug(f"Reactivating existing parent device: {parent_id}")
+            updates = {
+                Device.F.IS_ACTIVE: True,
+                Device.F.UPDATED_AT: now,
+                Device.F.UPDATED_BY: user_ctx_identity,
+            }
+            if campaign_tracking:
+                key = f"{Device.F.EXTRAS}.Campaign{now.strftime('%Y%m%d')}"
+                updates[key] = campaign_tracking.model_dump()
+
+            await collection.update_one(
+                {Device.F.ID: parent_id},
                 {
-                    Device.Fields.IDENTIFIER: device.identifier,
-                    Device.Fields.PARENT_ID: None,
-                    Device.Fields.DELETED: False,
-                }
-            )
-            parent_device = (
-                self._device_repo.to_entity(parent_result) if parent_result else None
-            )
-
-            # If parent exists and no user/login info is provided, update parent directly
-            if parent_device and not device.user_id and not device.login_id:
-                parent_device.is_active = True
-                parent_device.modified_at = datetime.now(timezone.utc)
-                parent_device.fcm_token = device.fcm_token
-                await self._device_repo.update_async(parent_device)
-                return GenericResult(succeeded=True, data=parent_device)
-
-            # Create a new device entry
-            device.id = str(ObjectId())
-            device.parent_id = parent_device.id if parent_device else None
-            device.remote_environment = RemoteEnvironment.from_context(
-                self._request_ctx
-            )
-            if device.type_id == DeviceType.UNKNOWN:
-                device.type_id = DeviceType.ANDROID.value
-
-            await self._device_repo.insert_async(device)
-
-            # Deactivate the parent device if applicable
-            if parent_device and device.user_id and device.login_id:
-                await device_collection.update_one(
-                    {Device.Fields.ID: parent_device.id},
-                    {
-                        "$set": {
-                            Device.Fields.IS_ACTIVE: False,
-                            Device.Fields.MODIFIED_AT: datetime.now(timezone.utc),
-                        }
+                    "$set": {
+                        Device.F.IS_ACTIVE: True,
+                        Device.F.UPDATED_AT: now,
+                        Device.F.UPDATED_BY: user_ctx_identity,
                     },
-                )
-
-            return GenericResult(succeeded=True, data=device)
-
-        except Exception as e:
-            return GenericResult(
-                succeeded=False,
-                messages=[f"An error occurred while adding device: {str(e)}"],
-            )
-
-    async def update_fcm_token_async(
-        self, device_id: str, fcm_token: str
-    ) -> GenericResult[Device]:
-        try:
-            # Fetch the device
-            device = await self._device_repo.get_by_id_async(device_id, False)
-            if not device:
-                return GenericResult(
-                    succeeded=False,
-                    messages=[f"No device found for this ID: {device_id}"],
-                )
-
-            device.fcm_token = fcm_token
-            device.modified_at = datetime.now(timezone.utc)
-
-            # Update the FCM token for all documents with the same identifier
-            await self._device_repo.get_async_collection().update_many(
-                {
-                    Device.Fields.IDENTIFIER: device.identifier,
-                    Device.Fields.DELETED: False,
+                    "$push": {Device.F.APP_INSTALL_TIMESTAMPS: now},
                 },
+            )
+            return parent_id
+
+        # Create new device with user/login context
+        _LOGGER.debug(f"Creating new device with parent: {parent_id}")
+        device = Device(
+            _id=UniqueId,
+            type_id=type.value,
+            parent_id=parent_id,
+            identifier=identifier,
+            user_id=ObjectId(user_id) if user_id else None,
+            login_id=ObjectId(login_id) if login_id else None,
+            brand=brand,
+            model=model,
+            created_at=now,
+        )
+
+        # Set platform-specific advertising ID
+        if advertising_id and type == DeviceType.ANDROID:
+            device.android_advertising_id = advertising_id
+        elif advertising_id and type == DeviceType.IOS:
+            device.ios_advertising_id = advertising_id
+
+        device.campaign = CampaignTrackingModel.from_model(campaign)
+        device.remote_environment = RemoteEnvironment.from_context(self._request_ctx)
+        await self._device_repo.insert_async(device)
+
+        # Deactivate the parent device if applicable
+        if parent_id and (user_id or login_id):
+            _LOGGER.debug(f"Deactivating parent device: {parent_id}")
+            await collection.update_one(
+                {Device.F.ID: parent_id},
                 {
                     "$set": {
-                        Device.Fields.FCM_TOKEN: device.fcm_token,
-                        Device.Fields.NOTIFICATION_BLOCKED: False,
-                        Device.Fields.FAILED_NOTIFICATION_COUNT: 0,
-                        Device.Fields.MODIFIED_AT: device.modified_at,
-                        Device.Fields.TOKEN_MODIFIED_AT: device.modified_at,
+                        Device.F.IS_ACTIVE: False,
+                        Device.F.UPDATED_AT: now,
+                        Device.F.UPDATED_BY: user_ctx_identity,
                     }
                 },
             )
 
-            return GenericResult(succeeded=True, data=device)
+        return device.id
+    async def update_async(
+            self,
+            id: UniqueId,
+            fcm_token: Optional[str] = None,
+            advertising_id: Optional[str] = None,
+            campaign: Optional[CampaignTrackingModel] = None,
+    ) -> None:
+        """
+        Update device information with hierarchy propagation.
 
-        except Exception as e:
-            return GenericResult(
-                succeeded=False,
-                messages=[f"An error occurred while updating FCM token: {str(e)}"],
+        Updates target device and propagates changes to parent and related devices
+        with the same identifier for consistent state across device hierarchy.
+        """
+        if not (fcm_token or advertising_id ):
+            _LOGGER.debug(f"No updates provided for device ID: {id}")
+            return
+
+        _LOGGER.debug(f"Updating device ID: {id}")
+
+        device_id = ObjectId(id)
+        collection = self._device_repo.get_async_collection()
+        device_doc = await collection.find_one(
+            {
+                Device.F.ID: device_id,
+                Device.F.DELETED: False,
+            },
+            {
+                Device.F.ID: 1,
+                Device.F.TYPE_ID: 1,
+                Device.F.IDENTIFIER: 1,
+                Device.F.PARENT_ID: 1,
+                Device.F.CAMPAIGN: 1,
+            },
+        )
+
+        if not device_doc or not isinstance(device_doc, dict):
+            _LOGGER.debug(f"No device found for ID: {id}")
+            return
+
+        if not (identifier := str(device_doc.get(Device.F.IDENTIFIER))):
+            _LOGGER.debug(f"No identifier found for device ID: {id}")
+            raise ValueError(f"No identifier found for device ID: {id}")
+
+        now = datetime_now()
+        user_ctx_identity = (
+            ObjectId(self._user_ctx.identity)
+            if self._user_ctx.is_authenticated
+            else ObjectId(UserContext.guest_context().identity)
+        )
+
+        update_fields = {
+            Device.F.UPDATED_AT: now,
+            Device.F.UPDATED_BY: user_ctx_identity,
+        }
+        push_fields = {}
+        if fcm_token:
+            _LOGGER.debug(f"Updating FCM token for device ID: {id}")
+            update_fields[Device.F.FCM_TOKEN] = fcm_token
+            push_fields[Device.F.TOKEN_UPDATE_TIMESTAMPS] = now
+
+        if advertising_id:
+            type_id = device_doc.get(Device.F.TYPE_ID)
+            _LOGGER.debug(
+                f"Updating advertising ID for device ID: {id} | Type ID: {type_id}"
+            )
+            if type_id == DeviceType.ANDROID.value:
+                update_fields[Device.F.ANDROID_ADVERTISING_ID] = advertising_id
+            elif type_id == DeviceType.IOS.value:
+                update_fields[Device.F.IOS_ADVERTISING_ID] = advertising_id
+
+        updates = {"$set": update_fields}
+        if push_fields:
+            updates["$push"] = push_fields
+
+        updates_copy = updates.copy()
+        operations: List[Union[UpdateMany, UpdateOne]] = []
+
+        parent_device_id = device_doc.get(Device.F.PARENT_ID)
+        parent_device_id = ObjectId(parent_device_id) if parent_device_id else None
+        if parent_device_id:
+            operations.append(
+                UpdateOne(
+                    {
+                        Device.F.ID: parent_device_id,
+                        Device.F.DELETED: False,
+                    },
+                    updates_copy,
+                )
             )
 
-    async def remove_device_async(self, device_id: str) -> GenericResult[Device]:
-        try:
-            # Fetch the device
-            device = await self._device_repo.get_by_id_async(device_id, False)
-            if not device:
-                return GenericResult(
-                    succeeded=False,
-                    messages=[f"No device found for this ID: {device_id}"],
+        operations.append(
+            UpdateMany(
+                {
+                    Device.F.DELETED: False,
+                    Device.F.PARENT_ID: None,
+                    Device.F.IS_ACTIVE: True,
+                    Device.F.IDENTIFIER: identifier,
+                    Device.F.ID: {"$ne": device_id},
+                },
+                updates_copy,
+            )
+        )
+
+        if campaign_tracking := CampaignTrackingModel.from_model(campaign):
+            _LOGGER.debug(f"Updating campaign tracking for device ID: {id}")
+            campaign_data = campaign_tracking.model_dump()
+            if parent_device_id:
+                operations.append(
+                    UpdateOne(
+                        {
+                            Device.F.ID: parent_device_id,
+                            Device.F.CAMPAIGN: {"$exists": False},
+                        },
+                        {
+                            "$set": {
+                                Device.F.CAMPAIGN: campaign_data,
+                                Device.F.UPDATED_AT: now,
+                                Device.F.UPDATED_BY: user_ctx_identity,
+                            }
+                        },
+                    )
                 )
 
-            # If the device has no parent, return it directly
-            if not device.parent_id:
-                return GenericResult(succeeded=True, data=device)
+            campaign_key = (
+                f"{Device.F.EXTRAS}.Campaign{now.strftime('%Y%m%d')}"
+                if campaign_tracking and device_doc.get(Device.F.CAMPAIGN)
+                else Device.F.CAMPAIGN
+            )
+            updates["$set"][campaign_key] = campaign_data
 
-            await self._device_repo.delete_async(device)
-            result = await self._device_repo.get_async_collection().find_one_and_update(
-                filter={Device.Fields.ID: device.parent_id},
-                update={
+        operations.append(
+            UpdateOne(
+                {Device.F.ID: device_id},
+                updates,
+            )
+        )
+        _LOGGER.debug(f"Executing {len(operations)} bulk operations for device update")
+        await collection.bulk_write(operations)
+
+
+    async def remove_device_async(self, device_id: UniqueId) -> None:
+        _LOGGER.debug(f"Removing device ID: {id}")
+
+        device_id = ObjectId(id)
+        collection = self._device_repo.get_async_collection()
+        device_doc = await collection.find_one(
+            {
+                Device.F.ID: device_id,
+                Device.F.DELETED: False,
+            },
+            {Device.F.ID: 1, Device.F.PARENT_ID: 1},
+        )
+
+        if not device_doc or not isinstance(device_doc, dict):
+            _LOGGER.debug(f"No device found for ID: {id}")
+            raise ValueError(f"No device found for ID: {id}")
+
+        parent_device_id = device_doc.get(Device.F.PARENT_ID)
+        parent_device_id = ObjectId(parent_device_id) if parent_device_id else None
+        if not parent_device_id:
+            _LOGGER.debug(f"No parent device to reactivate for device ID: {id}")
+            return device_id
+
+        _LOGGER.debug(
+            f"Deactivating device {id} and reactivating parent {parent_device_id}"
+        )
+
+        now = datetime_now()
+        user_ctx_identity = (
+            ObjectId(self._user_ctx.identity)
+            if self._user_ctx.is_authenticated
+            else ObjectId(UserContext.guest_context().identity)
+        )
+        operations: List[UpdateOne] = [
+            UpdateOne(
+                {Device.F.ID: device_id},
+                {
                     "$set": {
-                        Device.Fields.IS_ACTIVE: True,
-                        Device.Fields.MODIFIED_AT: datetime.now(timezone.utc),
+                        Device.F.IS_ACTIVE: False,
+                        Device.F.UPDATED_AT: now,
+                        Device.F.UPDATED_BY: user_ctx_identity,
                     }
                 },
-                return_document=True,
-            )
-            device = self._device_repo.to_entity(result)
+            ),
+            UpdateOne(
+                {
+                    Device.F.ID: parent_device_id,
+                },
+                {
+                    "$set": {
+                        Device.F.IS_ACTIVE: True,
+                        Device.F.UPDATED_AT: now,
+                        Device.F.UPDATED_BY: user_ctx_identity,
+                    }
+                },
+            ),
+        ]
 
-            return GenericResult(succeeded=True, data=device)
+        await collection.bulk_write(operations)
+        return parent_device_id
 
-        except Exception as e:
-            return GenericResult(
-                succeeded=False,
-                messages=[f"An error occurred while removing the device: {str(e)}"],
-            )
-
-    # endregion
+# endregion

@@ -2,21 +2,22 @@ from bson import ObjectId
 from json import loads as json_loads
 from datetime import timedelta
 
-from .....db.repository import Repository
-from .....models.gateway import RazorpayWebhook
-from .....models.enrollment import Enrollment, EnrollmentStatus, EnrollmentNote
-from .....models.subscription import Subscription, SubscriptionNote, SubscriptionStatus
-from .....models.user import UserExtendedAttribute
-from .....models.product import Product, ProductPlan
+from .....core.base import UniqueId
+from .....data.repository import Repository
+from .....data.models.gateway import RazorpayWebhook
+from .....data.models.enrollment import Enrollment, EnrollmentStatus, EnrollmentNote
+from .....data.models.subscription import Subscription, SubscriptionNote, SubscriptionStatus
+from .....data.models.user import UserExtendedAttribute
+from .....data.models.product import Product, ProductPlan
 from .....helpers.razorpay import IRazorpay
 from .....helpers.mixpanel import IMixpanelClient, MixpanelEvents
 from .....helpers.schemas.razorpay import RazorpaySubscriptionNote
 from .....core.logging import get_logger
 from .....core.utils import datetime_now, sleep_random_async
 from .....services.locker import ILockerService, LOCK_KEY_PREFIXES
-from .....enums.common import Visibility
-from .....dtos.contexts import UserContext
-from .....dependencies.container import initialize_container, resolve
+from .....schemas.enums import Visibility
+from .....schemas.context import UserContext
+from .....container import initialize_container, resolve
 
 _LOGGER = get_logger(__name__)
 
@@ -36,7 +37,7 @@ async def handle_subscription_activated(webhook_id: str):
             verified, payment_gateway = await razorpay.verify_webhook_signature(
                 payload=webhook.payload,
                 signature=webhook.signature,
-                gateway=webhook.gateway_id,
+                gateway=str(webhook.gateway_id),
             )
             if not verified or not payment_gateway:
                 raise RuntimeError("Webhook signature verification failed.")

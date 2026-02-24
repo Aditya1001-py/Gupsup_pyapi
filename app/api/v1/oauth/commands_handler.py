@@ -4,16 +4,16 @@ from google.oauth2 import id_token as google_token
 from google.auth.transport import requests as google_requests
 from google.auth.exceptions import GoogleAuthError
 from ....core.logging import get_logger
-from ....core.base import BaseCommandHandler
+from ....core.base import BaseCommandHandler, UniqueId
 from ....services.oauth import IOAuthService
 from ....services.schemas.oauth import JwtPayload
-from ....services.language import ILanguageService
-from ....models.authtoken import AuthToken
-from ....models.user import UserExtendedAttribute, UserPoliticalParty
-from ....models.language import Language
-from ....dtos.common import GenericResult
-from ....enums.common import AuthProvider
-from ....db.repository import Repository
+#from ....services.language import ILanguageService
+from ....data.models.authtoken import AuthToken
+from ....data.models.user import UserExtendedAttribute, UserPoliticalParty
+#from ....models.language import Language
+from ....core.utils import GenericResult
+from ....schemas.enums import AuthProvider
+from ....data.repository import Repository
 from ....helpers.mixpanel import IMixpanelClient, MixpanelEvents
 from ....schemas.responses import LanguageModelResponse
 from .commands import GoogleOAuthCommand, RefreshTokenCommand
@@ -29,13 +29,11 @@ class GoogleOAuthCommandHandler(BaseCommandHandler):
         oauth_service: IOAuthService,
         user_attribute_repo: Repository[UserExtendedAttribute],
         user_party_repo: Repository[UserPoliticalParty],
-        language: ILanguageService,
         mixpanel: IMixpanelClient,
     ) -> None:
         self._oauth_service = oauth_service
         self._user_attribute_repo = user_attribute_repo
         self._user_party_repo = user_party_repo
-        self._language = language
         self._mixpanel = mixpanel
 
     async def handle(
@@ -274,7 +272,7 @@ class RefreshTokenCommandHandler(BaseCommandHandler):
             )
 
             token_result = await self._oauth_service.create_authtoken_async(
-                user_id=token_payload.user_id,
+                user_id=UniqueId(token_payload.user_id),
                 login_id=authtoken.login_id,
                 parent_id=authtoken.id,
             )

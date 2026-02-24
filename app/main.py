@@ -2,14 +2,12 @@ from fastapi import FastAPI, Depends
 from contextlib import asynccontextmanager
 from .core.cache import ICacheStore
 from .schemas.responses import MessageResponse
-from .dependencies.container import Container, resolve
-from .dependencies.fastapi import skip_etag, get_container
+from .container import Container, resolve, skip_etag, get_container
 from .application import AppBuilder
 
 
 from .api.main import (
-    android_app_v1,
-    android_app_v2,
+    android_app_v1
 )
 from .admin.main import admin_v1
 
@@ -24,7 +22,6 @@ async def lifespan(app: FastAPI):
 
 app = AppBuilder(title="Drawfix RestApi").build()
 app.mount(path="/v1", app=android_app_v1)
-app.mount(path="/v2", app=android_app_v2)
 app.mount(path="/admin/v1", app=admin_v1)
 
 

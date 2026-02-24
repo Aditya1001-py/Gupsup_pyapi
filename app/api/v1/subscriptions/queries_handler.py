@@ -1,8 +1,8 @@
 from typing import List
 from fastapi import HTTPException
 from starlette.status import HTTP_500_INTERNAL_SERVER_ERROR
-from ....db.repository import Repository
-from ....models.product import ProductExtendedAttribute, CancelReasonModel
+from ....data.repository import Repository
+from ....data.models.product import ProductExtendedAttribute, CancelReasonModel
 from ....core.cache import ICacheStore
 from ....core.base import BaseQueryHandler
 from ....core.utils import json_to_type

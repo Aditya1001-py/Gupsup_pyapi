@@ -1,27 +1,29 @@
 from abc import ABC, abstractmethod
 from bson import ObjectId
+from google.api.auth_pb2 import AuthProvider
 from jose import jwt, ExpiredSignatureError, JWTError
 from typing import List, Optional, Tuple, Union
 from datetime import datetime, timezone, timedelta
-from ..db.repository import Repository
-from ..models.base import RemoteEnvironment, ExtendedAttributeType
-from ..models.user import (
+
+from ..core.base import UniqueId
+from ..data.repository import Repository
+from ..data.models.base import RemoteEnvironment, ExtendedAttributeType
+from ..data.models.user import (
     User,
     UserClaim,
-    AuthProvider,
     UserLogin,
     UserRole,
     UserExtendedAttribute,
 )
-from ..models.appsetting import AppSetting, AppSettingKeys
-from ..models.claim import Claim
-from ..models.authtoken import AuthToken
-from ..models.role import Role, RoleClaim
+from ..data.models.appsetting import AppSetting, AppSettingKeys
+from ..data.models.claim import Claim
+from ..data.models.authtoken import AuthToken
+from ..data.models.role import Role, RoleClaim
 from ..core.logging import get_logger
-from ..core.config import JWTSettings, Settings
+from ..core.config import JWTConfig, Settings
 from ..core.utils import generate_str, ensure_valid_id
-from ..dtos.common import GenericResult
-from ..dtos.contexts import RequestContext, UserContext
+from ..core.utils import GenericResult
+from ..schemas.context import RequestContext, UserContext
 from ..core.constants import SUBSCRIBER_ROLE_ID
 from ..core.cache import CacheKey, ICacheStore
 from .locker import ILockerService, LOCK_KEY_PREFIXES
@@ -90,7 +92,7 @@ class IOAuthService(ABC):
 
     @abstractmethod
     async def create_authtoken_async(
-        self, user_id: str, login_id: str, parent_id: Optional[str] = None
+        self, user_id: UniqueId, login_id: UniqueId, parent_id: Optional[UniqueId] = None
     ) -> GenericResult[Tuple[AuthToken, str]]:
         """
         Generate an auth token and refresh token for a user.
@@ -107,7 +109,7 @@ class IOAuthService(ABC):
 
     @abstractmethod
     async def login_async(
-        self, login_id: str, user_id: str
+        self, login_id: UniqueId, user_id: UniqueId
     ) -> GenericResult[LoginResult]:
         """
         Perform login using existing login ID and user ID.
@@ -169,7 +171,7 @@ class IOAuthService(ABC):
         raise NotImplementedError()
 
     @abstractmethod
-    async def get_claims_async(self, user_id: str) -> GenericResult[List[str]]:
+    async def get_claims_async(self, user_id: UniqueId) -> GenericResult[List[str]]:
         """
         Retrieve all claims/permissions assigned to a user.
 
@@ -187,7 +189,7 @@ class OAuthService(IOAuthService):
     def __init__(
         self,
         settings: Settings,
-        jwt_settings: JWTSettings,
+        jwt_config: JWTConfig,
         request_ctx: RequestContext,
         lock_service: ILockerService,
         cache_store: ICacheStore,
@@ -200,7 +202,7 @@ class OAuthService(IOAuthService):
     ) -> None:
 
         self._settings = settings
-        self._jwt_settings = jwt_settings
+        self._jwt_config = jwt_config
         self._request_ctx = request_ctx
         self._lock_service = lock_service
         self._cache_store = cache_store
@@ -238,12 +240,12 @@ class OAuthService(IOAuthService):
         """
         return jwt.encode(
             claims=payload.to_dict(),
-            key=self._jwt_settings.secret,
-            algorithm=self._jwt_settings.algorithm,
+            key=self._jwt_config.secret,
+            algorithm=self._jwt_config.algorithm,
         )
 
     async def _get_current_user(
-        self, user_id: str, login_id: str
+        self, user_id: UniqueId, login_id: UniqueId
     ) -> GenericResult[UserContext]:
         """Retrieves the current user from cache or database based on the provided user ID."""
         if not user_id:
@@ -336,8 +338,8 @@ class OAuthService(IOAuthService):
         try:
             decoded_payload = jwt.decode(
                 token=token,
-                key=self._jwt_settings.secret,
-                algorithms=[self._jwt_settings.algorithm],
+                key=self._jwt_config.secret,
+                algorithms=[self._jwt_config.algorithm],
                 options={"verify_exp": verify_exp},
             )
             payload = JwtPayload.from_dict(decoded_payload)

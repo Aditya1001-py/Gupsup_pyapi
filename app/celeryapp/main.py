@@ -2,12 +2,12 @@ from pathlib import Path
 from celery import Celery
 from kombu import Exchange, Queue
 from importlib import import_module
-from ..core.config import get_celery_settings
+from ..core.config import get_celery_config
 from ..core.logging import get_logger
 from .tasks.base import REGISTERED_TASKS
 
 _LOGGER = get_logger(__name__)
-_settings = get_celery_settings()
+_settings = get_celery_config()
 
 # Exchange Configuration
 _PREFIX = _settings.rabbitmq_prefix.lower()

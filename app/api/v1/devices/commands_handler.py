@@ -1,5 +1,5 @@
-from ....models.device import Device
-from ....dtos.common import GenericResult
+from ....data.models.device import Device
+from ....core.utils import GenericResult
 from ....services.devices import IDeviceService
 from ....schemas.responses import MessageResponse
 from ....schemas.commands import ByIdCommand

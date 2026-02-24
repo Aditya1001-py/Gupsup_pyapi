@@ -1,5 +1,5 @@
 from ....schemas.queries import ByIdFilter, PaginatedFilter
-from ....models.user import User
+from ....data.models.user import User
 
 
 class UserMeQuery(ByIdFilter):

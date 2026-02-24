@@ -3,6 +3,7 @@ from typing import Optional, Dict
 from uuid import uuid4
 from mixpanel import Mixpanel
 
+from ..core.base import UniqueId
 from ..core.logging import get_logger
 from ..core.config import Settings
 
@@ -41,7 +42,7 @@ class IMixpanelClient(ABC):
         raise NotImplementedError()
 
     @abstractmethod
-    def initialize(self, device_id: Optional[str] = None) -> None:
+    def initialize(self, device_id: Optional[UniqueId] = None) -> None:
         """
         Initialize the client with a device ID. If no device ID is provided, a new UUID should be generated.
 
@@ -51,7 +52,7 @@ class IMixpanelClient(ABC):
         raise NotImplementedError()
 
     @abstractmethod
-    def identify(self, user_id: str) -> None:
+    def identify(self, user_id: UniqueId) -> None:
         """
         Set the user ID to associate future events with a specific user.
 
@@ -73,7 +74,7 @@ class IMixpanelClient(ABC):
         raise NotImplementedError()
 
     @abstractmethod
-    def set_user_profile(self, user_id: str, properties: Dict) -> None:
+    def set_user_profile(self, user_id: UniqueId, properties: Dict) -> None:
         """
         Set or update properties for a user profile in Mixpanel.
 
@@ -85,7 +86,7 @@ class IMixpanelClient(ABC):
 
     @abstractmethod
     def add_transaction(
-        self, user_id: str, amount: float, properties: Optional[Dict] = None
+        self, user_id: UniqueId, amount: float, properties: Optional[Dict] = None
     ) -> None:
         raise NotImplementedError()
 
@@ -93,8 +94,8 @@ class IMixpanelClient(ABC):
 class MixpanelClient(IMixpanelClient):
     def __init__(self, settings: Settings):
         self.client = Mixpanel(settings.mixpanel_token)
-        self.device_id: Optional[str] = None
-        self.user_id: Optional[str] = None
+        self.device_id: Optional[UniqueId] = None
+        self.user_id: Optional[UniqueId] = None
         self._enabled = settings.mixpanel_enabled
 
     @property
@@ -104,7 +105,7 @@ class MixpanelClient(IMixpanelClient):
     def get_client(self):
         return self.client
 
-    def initialize(self, device_id: Optional[str] = None) -> None:
+    def initialize(self, device_id: Optional[UniqueId] = None) -> None:
         if not self.enabled:
             return
 
@@ -143,7 +144,7 @@ class MixpanelClient(IMixpanelClient):
         )
         self.client.track(distinct_id, event, props)
 
-    def set_user_profile(self, user_id: str, properties: Dict) -> None:
+    def set_user_profile(self, user_id: UniqueId, properties: Dict) -> None:
         if not self.enabled or not properties or not user_id:
             return
 

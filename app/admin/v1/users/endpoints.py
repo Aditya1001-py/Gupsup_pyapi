@@ -5,10 +5,10 @@ from starlette.status import (
     HTTP_401_UNAUTHORIZED,
     HTTP_500_INTERNAL_SERVER_ERROR,
 )
-from ....dependencies.container import Container, resolve
-from ....dependencies.fastapi import authorize, get_container, get_permissions
+from ....container import Container, resolve
+from ....container import authorize, get_container, get_permissions
 from ....schemas.responses import ApiErrorResponses
-from ....dtos.contexts import UserContext
+from ....schemas.context import UserContext
 from ....core.permissions import Permissions
 
 from .queries.me import MeQuery, MeResponse, MeQueryHandler
@@ -18,16 +18,12 @@ router = APIRouter(prefix="/users", tags=["Users"])
 
 @router.get(
     path="/permissions",
-    responses={
-        HTTP_400_BAD_REQUEST: ApiErrorResponses.BAD_REQUEST,
-        HTTP_401_UNAUTHORIZED: ApiErrorResponses.UNAUTHORIZED,
-        HTTP_500_INTERNAL_SERVER_ERROR: ApiErrorResponses.INTERNAL_SERVER_ERROR,
-    },
-    dependencies=[Depends(authorize(Permissions.ADMIN_ACCESS))],
+    response_model=None
 )
 async def permissions_async(
-    permissions: List[str] = Depends(get_permissions),
-) -> List[str]:
+    _ = Depends(authorize(Permissions.ADMIN_ACCESS)),
+    permissions = Depends(get_permissions),
+):
     """
     Retrieves the authenticated user's permission scopes.
 
@@ -51,16 +47,12 @@ async def permissions_async(
 
 @router.get(
     path="/me",
-    responses={
-        HTTP_400_BAD_REQUEST: ApiErrorResponses.BAD_REQUEST,
-        HTTP_401_UNAUTHORIZED: ApiErrorResponses.UNAUTHORIZED,
-        HTTP_500_INTERNAL_SERVER_ERROR: ApiErrorResponses.INTERNAL_SERVER_ERROR,
-    },
-    dependencies=[Depends(authorize(Permissions.ADMIN_ACCESS))],
+    response_model=None
 )
 async def me_async(
-    container: Container = Depends(get_container),
-) -> MeResponse:
+    _ = Depends(authorize(Permissions.ADMIN_ACCESS)),
+    container = Depends(get_container),
+):
     """
     Retrieves the authenticated user's profile information.
 

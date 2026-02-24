@@ -1,10 +1,12 @@
 from typing import List
 from pprint import pformat
 from abc import ABC, abstractmethod
-from ..db.repository import Repository
-from ..dtos.common import GenericResult
-from ..models.product import Product, ProductTax
-from ..models.tax import Tax, TaxGroup
+
+from ..core.base import UniqueId
+from ..data.repository import Repository
+from ..core.utils import GenericResult
+from ..data.models.product import Product, ProductTax
+from ..data.models.tax import Tax, TaxGroup
 from ..core.logging import get_logger
 from ..core.cache import CacheKey, ICacheStore
 from .schemas.products import ProductTaxItem
@@ -45,7 +47,10 @@ class ProductService(IProductService):
         self._product_tax_repo = product_tax_repo
 
     async def get_taxes(
-        self, product_id: str, country_id: str, bypass_cache: bool = False
+        self,
+        product_ids: List[UniqueId],
+        country_id: UniqueId,
+        bypass_cache: bool = False
     ) -> GenericResult[List[ProductTaxItem]]:
 
         try:
@@ -53,7 +58,7 @@ class ProductService(IProductService):
                 "Initiating tax lookup for product. Filters: %s",
                 pformat(
                     {
-                        "ProductId": product_id,
+                        "ProductIds": product_ids,
                         "CountryId": country_id,
                         "BypassCache": bypass_cache,
                     }
@@ -69,21 +74,32 @@ class ProductService(IProductService):
                         f"{Product.__name__}:byid:{{0}}:taxes:",
                     ],
                 ),
-                product_id,
+                product_ids,
                 country_id,
             )
 
             if not bypass_cache:
-                if _taxes := await self._cache_store.get_async(cache_key):
-                    _LOGGER.debug("Tax data loaded from cache. [Key: %s]", cache_key)
-                    return GenericResult(succeeded=True, data=_taxes)
+                tax_maps = await self._cache_store.get_async(cache_key)
+                if tax_maps is not None:
+                    _LOGGER.debug(
+                        "Cache hit for taxes. Product count: %d | Country: %s",
+                        len(product_ids),
+                        country_id,
+                    )
+                    return tax_maps
 
+            _LOGGER.debug(
+                "Fetching tax details for %d products in countryId '%s' (BypassCache=%s)",
+                len(product_ids),
+                country_id,
+                bypass_cache,
+            )
             pipeline = [
                 {
                     "$match": {
                         ProductTax.Fields.DELETED: False,
                         ProductTax.Fields.IS_ACTIVE: True,
-                        ProductTax.Fields.PRODUCT_ID: product_id,
+                        ProductTax.Fields.PRODUCT_ID: product_ids,
                         ProductTax.Fields.COUNTRY_ID: country_id,
                     }
                 },
@@ -212,7 +228,7 @@ class ProductService(IProductService):
                 "Unexpected error while fetching taxes. Filters: %s",
                 pformat(
                     {
-                        "ProductId": product_id,
+                        "ProductIds": product_ids,
                         "CountryId": country_id,
                         "BypassCache": bypass_cache,
                     }

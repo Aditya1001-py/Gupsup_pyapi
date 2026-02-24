@@ -4,18 +4,18 @@ from json import loads as json_loads
 from typing import List
 from datetime import datetime, timedelta, timezone
 
-from .....db.repository import Repository
-from .....models.product import Product, ProductPlan, ProductPrice
-from .....models.gateway import RazorpayWebhook
-from .....models.enrollment import (
+from .....data.repository import Repository
+from .....data.models.product import Product, ProductPlan, ProductPrice
+from .....data.models.gateway import RazorpayWebhook
+from .....data.models.enrollment import (
     Enrollment,
     EnrollmentStatus,
     EnrollmentNote,
     EnrollmentMode,
 )
-from .....models.subscription import Subscription, SubscriptionNote, SubscriptionStatus
-from .....models.order import Order, OrderItem, OrderNote, OrderStatus, OrderItemStatus
-from .....models.payment import (
+from .....data.models.subscription import Subscription, SubscriptionNote, SubscriptionStatus
+from .....data.models.order import Order, OrderItem, OrderNote, OrderStatus, OrderItemStatus
+from .....data.models.payment import (
     Payment,
     PaymentMethod,
     PaymentNote,
@@ -24,7 +24,7 @@ from .....models.payment import (
     PaymentCardDetail,
     PaymentUpiDetail,
 )
-from .....models.user import UserExtendedAttribute
+from .....data.models.user import UserExtendedAttribute
 from .....helpers.razorpay import IRazorpay
 from .....helpers.mixpanel import IMixpanelClient, MixpanelEvents
 from .....helpers.schemas.razorpay import (
@@ -39,10 +39,10 @@ from .....core.utils import (
     sleep_random_async,
 )
 from .....services.locker import ILockerService, LOCK_KEY_PREFIXES
-from .....enums.common import Visibility
-from .....enums.payment import ModeOfPayment, TaxType
-from .....dtos.contexts import UserContext
-from .....dependencies.container import initialize_container, resolve
+from .....schemas.enums import ModeOfPayment, TaxType
+from .....schemas.enums import Visibility
+from .....schemas.context import UserContext
+from .....container import initialize_container, resolve
 
 _LOGGER = get_logger(__name__)
 
