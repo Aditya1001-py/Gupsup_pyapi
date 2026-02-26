@@ -1,14 +1,25 @@
+from logging import getLogger
 from urllib.parse import quote
 from abc import ABC, abstractmethod
 from typing import List, Optional
 from httpx import Client, AsyncClient, Response
-
 from ..core.config import SmsConfig
-from ..core.logging import get_logger
-from ..core.utils import GenericResult, GenericResult
+
+_LOGGER = getLogger(__name__)
 
 
-_LOGGER = get_logger(__name__)
+class MessagingError(Exception):
+    """Custom exception for messaging operations."""
+
+    def __init__(self, message: str, details: Optional[str] = None):
+        self.message = message
+        self.details = details
+        super().__init__(self.message)
+
+    def __str__(self):
+        if self.details:
+            return f"{self.message} Details: {self.details}"
+        return self.message
 
 
 class IMessagingClient(ABC):
@@ -16,7 +27,7 @@ class IMessagingClient(ABC):
     @abstractmethod
     def send_text_message(
         self, template: str, phone_numbers: List[str], **kwargs: str
-    ) -> GenericResult[str]:
+    ) -> str:
         """
         Sends a text message using the given template to one or more phone numbers.
 
@@ -26,14 +37,17 @@ class IMessagingClient(ABC):
           **kwargs: Key-value pairs to fill in the template placeholders.
 
         Returns:
-          A GenericResult containing the message ID or error.
+          str: Message ID of the sent SMS.
+
+        Raises:
+          MessagingError: If message sending fails.
         """
         raise NotImplementedError()
 
     @abstractmethod
     async def send_text_message_async(
         self, template: str, phone_numbers: List[str], **kwargs: str
-    ) -> GenericResult[str]:
+    ) -> str:
         """
         Asynchronously sends a text message using the given template to one or more phone numbers.
 
@@ -43,7 +57,10 @@ class IMessagingClient(ABC):
           **kwargs: Key-value pairs to fill in the template placeholders.
 
         Returns:
-          A GenericResult containing the message ID or error.
+          str: Message ID of the sent SMS.
+
+        Raises:
+          MessagingError: If message sending fails.
         """
         raise NotImplementedError()
 
@@ -57,7 +74,7 @@ class MessagingClient(IMessagingClient):
         self._async_client = async_client
         self._sms_settings = sms_settings
 
-    def _build_send_url(self, template: str, numbers: List[str], **kwargs: str) -> str:
+    def __build_send_url(self, template: str, numbers: List[str], **kwargs: str) -> str:
         message = SmsConfig.Templates.render(template, **kwargs)
         encoded_message = quote(message)
         encoded_numbers = quote(",".join(numbers))
@@ -75,7 +92,7 @@ class MessagingClient(IMessagingClient):
         _LOGGER.debug("SMS send build URL: %s", final_url)
         return final_url
 
-    def _handle_send_response(self, response: Response) -> GenericResult[str]:
+    def __handle_send_response(self, response: Response) -> str:
         msgid: Optional[str] = None
         invalid_numbers: Optional[str] = None
 
@@ -87,41 +104,39 @@ class MessagingClient(IMessagingClient):
                 elif "invalidnumber" in item:
                     invalid_numbers = item["invalidnumber"]
         except Exception as e:
-            return GenericResult.fail(["Invalid response format", str(e)])
+            raise MessagingError("Invalid response format", str(e)) from e
 
         if msgid:
-            message = "Message sent successfully."
             if invalid_numbers:
-                message += (
-                    f" However, the following numbers were invalid: {invalid_numbers}"
+                _LOGGER.warning(
+                    "Message sent successfully but some numbers were invalid: %s",
+                    invalid_numbers,
                 )
-            return GenericResult(succeeded=True, messages=[message], data=msgid)
+            return msgid
 
-        message = "Message sending failed. No valid message ID returned."
+        error_message = "Message sending failed. No valid message ID returned."
         if invalid_numbers:
-            message += f" Invalid numbers: {invalid_numbers}"
-        return GenericResult.fail([message])
+            error_message += f" Invalid numbers: {invalid_numbers}"
+        raise MessagingError(error_message)
 
     def send_text_message(
         self, template: str, phone_numbers: List[str], **kwargs: str
-    ) -> GenericResult[str]:
+    ) -> str:
         try:
-            url = self._build_send_url(template, phone_numbers, **kwargs)
+            url = self.__build_send_url(template, phone_numbers, **kwargs)
             response = self._client.get(url)
             response.raise_for_status()
-            return self._handle_send_response(response)
+            return self.__handle_send_response(response)
         except Exception as exc:
-            _LOGGER.exception("Failed to send SMS.")
-            return GenericResult.fail(["Failed to send SMS.", str(exc)])
+            raise MessagingError("Failed to send SMS", str(exc)) from exc
 
     async def send_text_message_async(
         self, template: str, phone_numbers: List[str], **kwargs: str
-    ) -> GenericResult[str]:
+    ) -> str:
         try:
-            url = self._build_send_url(template, phone_numbers, **kwargs)
+            url = self.__build_send_url(template, phone_numbers, **kwargs)
             response = await self._async_client.get(url)
             response.raise_for_status()
-            return self._handle_send_response(response)
+            return self.__handle_send_response(response)
         except Exception as exc:
-            _LOGGER.exception("Failed to send SMS.")
-            return GenericResult.fail(["Failed to send SMS.", str(exc)])
+            raise MessagingError("Failed to send SMS", str(exc)) from exc

@@ -1,17 +1,24 @@
-from fastapi import APIRouter, Depends, HTTPException, Path
+from fastapi import APIRouter, Depends, Path
 from starlette.status import (
     HTTP_400_BAD_REQUEST,
     HTTP_422_UNPROCESSABLE_CONTENT,
     HTTP_500_INTERNAL_SERVER_ERROR,
 )
+
+from ....core.base import UniqueId
+from ....container import Container, get_container, resolve
 from ....schemas.responses import ApiErrorResponses
-from ....container import get_container
-from ....container import resolve, Container
-from .queries_handler import (
+from .subscription_plans import (
     SubscriptionPlansQuery,
-    SubscriptionPlanResponse,
     SubscriptionPlansQueryHandler,
+    SubscriptionPlansResponse,
 )
+from .wallet_recharges import (
+    WalletRechargesQuery,
+    WalletRechargesQueryHandler,
+    WalletRechargesResponse,
+)
+
 
 router = APIRouter(prefix="/products", tags=["Products"])
 
@@ -24,42 +31,69 @@ router = APIRouter(prefix="/products", tags=["Products"])
         HTTP_500_INTERNAL_SERVER_ERROR: ApiErrorResponses.INTERNAL_SERVER_ERROR,
     },
 )
-async def get_subscription_plans_async(
+async def subscription_plans_async(
+    id: UniqueId = Path(
+        ...,
+        description="Unique identifier of the product.",
+    ),
     filters: SubscriptionPlansQuery = Depends(),
     container: Container = Depends(get_container),
-    id: str = Path(
-        ...,
-        min_length=24,
-        max_length=24,
-        description="Unique identifier of the item to be retrieved.",
-    ),
-) -> SubscriptionPlanResponse:
+) -> SubscriptionPlansResponse:
     """
-    Retrieve subscription plans for a given product ID.
+    Retrieve authentication configuration settings.
 
-    This endpoint fetches a list of available subscription plans for a specific product or item.
-    The response is determined by provided query parameters such as `country_id` and `poster_type_id`.
-
-    Path Parameters:
-      - id (str): Unique identifier of the product (must be 24 characters long).
+    This endpoint provides configuration data required for login and registration flows,
+    such as supported OAuth providers, registration flags, password policies, or client behavior
+    toggles.
 
     Query Parameters:
-      - countryId (str, optional): ID of the country to filter plans. Defaults to '64d6c9118312cbbe140a8daf'.
-      - posterTypeId (int, optional): Numeric ID representing the poster type (e.g., 100 for NORMAL, 200 for PREMIUM).
-      - bypassCache (bool, optional): If true, bypasses the cache and returns fresh data.
-      - stateId (str, optional): Used for tenant- or region-specific filtering.
+        - Defined in `SubscriptionPlansQuery`, such as product ID, country ID, and filtering options.
 
     Responses:
-      - 200 OK: Subscription plans fetched successfully.
-      - 400 Bad Request: Invalid ID or query parameters.
-      - 422 Unprocessable Entity: Validation error in the query fields.
-      - 500 Internal Server Error: Unexpected server error.
+        - 200 OK: Configuration successfully retrieved.
+        - 400 Bad Request: Request was malformed or invalid.
+        - 422 Unprocessable Entity: Validation failed for input parameters.
+        - 500 Internal Server Error: Unexpected error occurred during processing.
     """
-    filters.id = id
+
+    filters.id = UniqueId(id)
     handler = resolve(SubscriptionPlansQueryHandler, container)
-    result = await handler.handle(filters)
+    return await handler.handle(filters)
 
-    if not result.succeeded or result.data is None:
-        raise HTTPException(status_code=HTTP_400_BAD_REQUEST, detail=result.messages)
 
-    return result.data
+@router.get(
+    path="/wallet-recharges",
+    responses={
+        HTTP_400_BAD_REQUEST: ApiErrorResponses.BAD_REQUEST,
+        HTTP_422_UNPROCESSABLE_CONTENT: ApiErrorResponses.VALIDATION_ERROR,
+        HTTP_500_INTERNAL_SERVER_ERROR: ApiErrorResponses.INTERNAL_SERVER_ERROR,
+    },
+)
+async def wallet_recharges_async(
+    filters: WalletRechargesQuery = Depends(),
+    container: Container = Depends(get_container),
+) -> WalletRechargesResponse:
+    """
+    Retrieve wallet recharge products with pricing and tax details.
+
+    This endpoint provides a list of available wallet recharge products filtered by
+    country. Each product includes coin amounts, pricing information with discounts,
+    applicable taxes, and associated tags. The response is cached for improved
+    performance and updated based on product availability.
+
+    Query Parameters:
+      - Defined in WalletRechargesQuery, including country_id, conversation_id,
+        and optional bypass_cache flag.
+
+    Responses:
+      - 200 OK: Wallet recharge products successfully retrieved.
+      - 400 Bad Request: Request was malformed or invalid.
+      - 422 Unprocessable Entity: Validation failed for input parameters.
+      - 500 Internal Server Error: Unexpected error occurred during processing.
+
+    Dependencies:
+      - No authentication required for this endpoint.
+    """
+
+    handler = resolve(WalletRechargesQueryHandler, container)
+    return await handler.handle(filters)

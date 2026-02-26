@@ -1,30 +1,22 @@
 from enum import Enum
-from contextvars import ContextVar
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from typing import (
     Any,
     Dict,
     List,
     Optional,
     Type,
-    TypeVar,
     Generic,
+    TypeVar,
     Union,
+    cast,
 )
+from random import shuffle as list_shuffle
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, AliasGenerator, Field
-from pydantic.alias_generators import to_camel, to_snake, to_pascal
-from packaging.version import Version
-from ..core.utils import GenericResult
+from pydantic.alias_generators import to_camel, to_snake
+from ..core.utils import T
 from ..core.base import TokenCodec
-
-
-T = TypeVar("T")
-CLIENT_VERSION_CTX: ContextVar[str] = ContextVar("CLIENT_VERSION_CTX", default="1.1.2")
-LANGUAGE_ID_CTX: ContextVar[Optional[str]] = ContextVar("LANGUAGE_ID_CTX", default=None)
-REQUEST_PATH_CTX: ContextVar[Optional[str]] = ContextVar(
-    "REQUEST_PATH_CTX", default=None
-)
 
 
 def _datetime_converter(dt: Optional[datetime]) -> Optional[Union[int, str]]:
@@ -36,13 +28,7 @@ def _datetime_converter(dt: Optional[datetime]) -> Optional[Union[int, str]]:
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
 
-    request_path = REQUEST_PATH_CTX.get()
-    if request_path and request_path.startswith("/admin"):
-        return dt.isoformat()
-
-    ist_offset = timedelta(hours=5, minutes=30)
-    ist_time = dt.astimezone(timezone(ist_offset))
-    return int(ist_time.timestamp())
+    return dt.isoformat()
 
 
 def _enum_converter(en: Optional[Enum]) -> Optional[str]:
@@ -51,13 +37,11 @@ def _enum_converter(en: Optional[Enum]) -> Optional[str]:
     if en is None:
         return None
     elif isinstance(en, Enum):
-        if Version(CLIENT_VERSION_CTX.get("1.1.2")) < Version("1.1.2"):
-            return to_pascal(en.name)
-        return en.name
+        return en.name.upper()
     return en
 
 
-def _remove_none_values(data: Dict[str, Any]) -> list[dict[str, Any]] | dict[str, dict[str, Any]] | dict[str, Any]:
+def _remove_none_values(data: Dict[str, Any]) -> Dict[str, Any]:
     """Recursively remove None values from a dictionary or list."""
 
     if isinstance(data, dict):
@@ -95,12 +79,6 @@ class MessageResponse(BaseResponse):
     """A simple response model containing a list of messages."""
 
     messages: List[str] = Field(default_factory=list, description="Response messages.")
-
-    @staticmethod
-    def from_result(result: GenericResult) -> "MessageResponse":
-        """Builds a response from a Result, returning its messages or an empty list."""
-        messages = (result.messages or []) if result else []
-        return MessageResponse(messages=messages)
 
 
 class ErrorResponseDetail(BaseResponse):
@@ -219,6 +197,9 @@ class PaginatedTokenPageInfo(BaseResponse):
         return TokenCodec().encode_token(value)
 
 
+TPageInfo = TypeVar("TPageInfo", PaginatedPageInfo, PaginatedTokenPageInfo)
+
+
 class PaginatedResponse(BaseResponse, Generic[T]):
     """A generic paginated response containing pagination info and a list of items."""
 
@@ -247,6 +228,41 @@ class PaginatedResponse(BaseResponse, Generic[T]):
         page_info = info_type(**kwargs)
         return PaginatedResponse(page_info=page_info, items=items)
 
+    def shuffle(self) -> None:
+        """Randomly shuffles the items in the paginated response."""
+        list_shuffle(self.items)
+
+
+class PaginatedTokenResponse(BaseResponse, Generic[T]):
+    """A generic paginated response containing pagination info and a list of items."""
+
+    page_info: PaginatedTokenPageInfo = Field(
+        ..., description="Information about the pagination."
+    )
+    items: List[T] = Field(
+        default_factory=list, description="The list of items on the current page."
+    )
+
+    @staticmethod
+    def empty() -> "PaginatedTokenResponse":
+        """Creates an empty paginated response with the given page info type."""
+        return PaginatedTokenResponse(
+            page_info=PaginatedTokenPageInfo(),
+            items=[],
+        )
+
+    @staticmethod
+    def success(
+        items: List[T], page_info: PaginatedTokenPageInfo
+    ) -> "PaginatedResponse":
+        """Creates a paginated response with items and pagination info."""
+
+        return PaginatedTokenResponse(page_info=page_info, items=items)
+
+    def shuffle(self) -> None:
+        """Randomly shuffles the items in the paginated response."""
+        list_shuffle(self.items)
+
 
 class MediaTypes:
     JSON = "application/json"
@@ -266,12 +282,10 @@ class ApiErrorResponses:
         "description": "Too Many Requests",
     }  # 429
     LOCKED = {"model": ErrorResponse, "description": "Resource Locked"}  # 423
-
     VALIDATION_ERROR = {
         "model": ValidationErrorResponse,
         "description": "Validation Error",  # 422
     }
-
     INTERNAL_SERVER_ERROR = {
         "model": ErrorResponse,
         "description": "Internal Server Error",  # 500
@@ -286,17 +300,23 @@ class ApiErrorResponses:
     }
 
 
-class LanguageModelResponse(BaseResponse):
-    id: str = Field(
-        ...,
-        description="Unique identifier for the language.",
+class CountryPhoneModel(BaseResponse):
+    """Model representing a phone country."""
+
+    id: str = Field(..., description="Unique identifier for the country.")
+    name: str = Field(..., description="Name of the country.")
+    iso_code: str = Field(..., description="ISO code for the country (e.g., 'US').")
+    dialcode: str = Field(..., description="Dial code for the country (e.g., '+1').")
+    flag_url: Optional[str] = Field(
+        default=None, description="URL of the country's flag image."
     )
-    code: str = Field(
-        ...,
-        description="Standard language code.",
-    )
-    title: str = Field(..., description="Full name of the language.")
-    alt_title: Optional[str] = Field(
-        default=None,
-        description="Alternative or localized name of the language, if available.",
-    )
+
+    @classmethod
+    def default(cls) -> "CountryPhoneModel":
+        return cls(
+            id="64d6c9118312cbbe140a8daf",
+            name="India",
+            iso_code="IN",
+            dialcode="+91",
+            flag_url="https://drawfixpub.b-cdn.net/images/in.png",
+        )

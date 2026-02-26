@@ -2,20 +2,33 @@ from enum import Enum
 from pydantic import Field
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
-from .base import EntityBaseModel, SoftDeletedEntity
-from ...schemas.enums import Visibility
-from ...schemas.enums import PaymentMethod
+from .base import (
+    EntityBaseModel,
+    SoftDeletedEntity,
+    AuditableEntity,
+    BaseExtendedAttribute,
+)
+from ...schemas.enums import Visibility, PaymentMethod
 from ...core.base import UniqueId
 
 
 class PaymentStatus(Enum):
-    """Represents the various statuses of a payment."""
+    """
+    Enum representing the various statuses of a payment.
 
-    CREATED = 100  # Payment created, no action yet
-    AUTHORIZED = 101  # Payment authorized, awaiting capture
-    FAILED = 102  # Payment failed or declined
-    REFUNDED = 103  # Payment refunded after capture
-    CAPTURED = 104  # Payment captured and completed
+    Attributes:
+        CREATED (int): Payment created, no action yet (value=100).
+        AUTHORIZED (int): Payment authorized, awaiting capture (value=101).
+        FAILED (int): Payment failed or declined (value=102).
+        REFUNDED (int): Payment refunded after capture (value=103).
+        CAPTURED (int): Payment captured and completed (value=104).
+    """
+
+    CREATED = 100
+    AUTHORIZED = 101
+    FAILED = 102
+    REFUNDED = 103
+    CAPTURED = 104
 
     def to_rzp(self) -> str:
         return {
@@ -40,11 +53,18 @@ class PaymentStatus(Enum):
 
 
 class PaymentRefundStatus(Enum):
-    """Represents the various refund statuses of a payment."""
+    """
+    Enum representing the various refund statuses of a payment.
 
-    NONE = 0  # No refund initiated
-    PARTIAL = 100  # Partial refund issued
-    FULL = 101  # Full refund issued
+    Attributes:
+        NONE (int): No refund initiated (value=0).
+        PARTIAL (int): Partial refund issued (value=100).
+        FULL (int): Full refund issued (value=101).
+    """
+
+    NONE = 0
+    PARTIAL = 100
+    FULL = 101
 
     def to_rzp(self) -> str:
         return {
@@ -96,7 +116,7 @@ class PaymentUpiDetail(EntityBaseModel):
     )
 
 
-class Payment(SoftDeletedEntity):
+class Payment(SoftDeletedEntity, AuditableEntity):
     """Represents a payment transaction with its details and metadata."""
 
     __collection__ = "payments"
@@ -104,7 +124,9 @@ class Payment(SoftDeletedEntity):
     order_ids: List[UniqueId] = Field(
         default_factory=list, description="Unique identifier of the associated order."
     )
-    gateway_id: UniqueId = Field(..., description="Identifier of the payment gateway used.")
+    gateway_id: UniqueId = Field(
+        ..., description="Identifier of the payment gateway used."
+    )
     country_id: UniqueId = Field(..., description="Country where the payment was made.")
     user_id: Optional[UniqueId] = Field(
         default=None, description="Identifier of the user placing the order."
@@ -157,22 +179,9 @@ class Payment(SoftDeletedEntity):
     error_details: Optional[Dict[str, Any]] = Field(
         default=None, description="Details of any payment errors, if occurred."
     )
-    extras: Optional[Dict[str, Any]] = Field(
-        default=None, description="Additional metadata or context for the payment."
-    )
-    created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp when the payment was created.",
-    )
-    created_by: str = Field(
-        ..., description="Identifier of the user who created the payment."
-    )
-    modified_at: Optional[datetime] = Field(
-        default=None, description="Timestamp when the payment was last modified."
-    )
-    modified_by: Optional[str] = Field(
-        default=None,
-        description="Identifier of the user who last modified the payment.",
+    metadata: Optional[Dict[str, Any]] = Field(
+        default_factory=dict,
+        description="Additional metadata or context for the payment.",
     )
 
     @property
@@ -205,12 +214,13 @@ class Payment(SoftDeletedEntity):
         """Sets the refund status using a PaymentRefundStatus enum."""
         self.refund_status_id = _status.value
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
         """Field constants for database mapping and reference in the Payment class."""
 
         ORDER_IDS = "OrderIds"
         GATEWAY_ID = "GatewayId"
         COUNTRY_ID = "CountryId"
+        USER_ID = "UserId"
         CURRENCY = "Currency"
         AMOUNT = "Amount"
         STATUS_ID = "StatusId"
@@ -225,60 +235,81 @@ class Payment(SoftDeletedEntity):
         WALLET = "Wallet"
         ACQUIRER_DATA = "AcquirerData"
         ERROR_DETAILS = "ErrorDetails"
-        EXTRAS = "Extras"
-        CREATED_AT = "CreatedAt"
-        CREATED_BY = "CreatedBy"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
+        METADATA = "Metadata"
 
 
-class PaymentNote(SoftDeletedEntity):
-    """Represents a note associated with a payment, including its status, visibility, and metadata."""
+class PaymentEventType(Enum):
+    """
+    Enum representing different types of payment-related events.
 
-    __collection__ = "paymentnotes"
+    Attributes:
+        PAYMENT_CREATED (int): Payment created in the system (value=100).
+        PAYMENT_AUTHORIZED (int): Payment authorized by the gateway (value=101).
+        PAYMENT_CAPTURED (int): Payment successfully captured (value=102).
+        PAYMENT_FAILED (int): Payment failed or declined (value=103).
+        PAYMENT_REFUNDED (int): Payment refunded (value=104).
+        CHARGEBACK_RECEIVED (int): Chargeback received from bank (value=400).
+        CHARGEBACK_DISPUTED (int): Chargeback disputed by merchant (value=401).
+        SETTLEMENT_COMPLETED (int): Payment settlement completed (value=500).
+    """
 
-    order_id: Optional[UniqueId] = Field(
-        default=None, description="Unique identifier of the associated order."
+    # Payment-Level Events (100+)
+    PAYMENT_CREATED = 100
+    PAYMENT_AUTHORIZED = 101
+    PAYMENT_CAPTURED = 102
+    PAYMENT_FAILED = 103
+    PAYMENT_REFUNDED = 104
+
+    # Dispute Events (400+)
+    CHARGEBACK_RECEIVED = 400
+    CHARGEBACK_DISPUTED = 401
+
+    # Settlement Events (500+)
+    SETTLEMENT_COMPLETED = 500
+
+
+class PaymentEvent(SoftDeletedEntity):
+    """Represents an event associated with a payment, including its type, description, visibility, and metadata."""
+
+    __collection__ = "paymentevents"
+
+    type_id: int = Field(
+        ..., description="Type of the event as defined in PaymentEventType."
     )
     payment_id: UniqueId = Field(
         ..., description="Unique identifier of the associated payment."
     )
-    payment_status_id: int = Field(
-        ..., description="Status ID of the payment when the note was created."
+    order_id: Optional[UniqueId] = Field(
+        default=None, description="Unique identifier of the associated order, if any."
     )
-    title: str = Field(..., description="Title of the payment note.")
     description: Optional[str] = Field(
-        default=None, description="Detailed description of the payment note."
+        default=None, description="Short description or message describing the event."
     )
     visibility_id: int = Field(
-        default=Visibility.DRAFT.value,
-        description="Visibility ID of the note (e.g., Draft, Public).",
+        default=Visibility.PUBLIC.value,
+        description="Visibility of the event (e.g., Internal, Public).",
     )
-    comments: Optional[List[str]] = Field(
-        default_factory=list, description="Remarks about the payment note."
-    )
-    extras: Optional[Dict[str, Any]] = Field(
+    metadata: Optional[Dict[str, Any]] = Field(
         default_factory=dict,
-        description="Additional metadata or context for the payment note.",
+        description="Additional metadata or context for the event.",
     )
     created_at: datetime = Field(
         default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp when the payment note was created.",
+        description="Timestamp when the event was created.",
     )
     created_by: UniqueId = Field(
-        ..., description="Identifier of the user who created the note."
+        ..., description="Identifier of the user or system that created the event."
     )
-    is_active: bool = Field(default=True, description="Whether the note is active.")
 
     @property
-    def payment_status(self) -> PaymentStatus:
-        """Gets the current payment status as a PaymentStatus enum."""
-        return PaymentStatus(self.payment_status_id)
+    def type(self) -> PaymentEventType:
+        """Gets the current event type as a PaymentEventType enum."""
+        return PaymentEventType(self.type_id)
 
-    @payment_status.setter
-    def payment_status(self, _status: PaymentStatus):
-        """Sets the payment status using a PaymentStatus enum."""
-        self.payment_status_id = _status.value
+    @type.setter
+    def type(self, _type: PaymentEventType):
+        """Sets the event type using a PaymentEventType enum."""
+        self.type_id = _type.value
 
     @property
     def visibility(self) -> Visibility:
@@ -290,17 +321,25 @@ class PaymentNote(SoftDeletedEntity):
         """Sets the visibility status using a Visibility enum."""
         self.visibility_id = _visibility.value
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F):
         """Field constants for database operations or references."""
 
-        ORDER_ID = "OrderId"
         PAYMENT_ID = "PaymentId"
-        PAYMENT_STATUS_ID = "PaymentStatusId"
-        TITLE = "Title"
+        ORDER_ID = "OrderId"
+        TYPE_ID = "TypeId"
         DESCRIPTION = "Description"
         VISIBILITY_ID = "VisibilityId"
-        COMMENTS = "Comments"
-        EXTRAS = "Extras"
+        METADATA = "Metadata"
         CREATED_AT = "CreatedAt"
         CREATED_BY = "CreatedBy"
-        IS_ACTIVE = "IsActive"
+
+
+class PaymentExtendedAttribute(BaseExtendedAttribute):
+    """Model representing extended attributes for a payment."""
+
+    __collection__ = "paymentextendedattributes"
+
+    class Keys:
+        """Predefined keys for payment extended attributes."""
+
+        pass

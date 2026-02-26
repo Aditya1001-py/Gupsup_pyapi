@@ -9,17 +9,16 @@ from abc import ABC, abstractmethod
 from hashlib import new as new_hashlib
 from dataclasses import dataclass, field
 from pydantic import BaseModel
+from logging import getLogger
 from redis import Redis as SyncRedis
 from redis.asyncio import Redis as AsyncRedis
 from typing import Any, Callable, Iterable, List, Optional, Union, cast
 from pickle import dumps as pickle_dumps, loads as pickle_loads, HIGHEST_PROTOCOL
 from msgpack import packb as msgpack_packb
-from ..core.config import CacheConfig, get_cache_config
-from .logging import get_logger
+from .config import CacheConfig, get_cache_config
 
-_LOGGER = get_logger(__name__)
+_LOGGER = getLogger(__name__)
 DEFAULT_CACHE_TIME = get_cache_config().default_ttl
-ADMIN_PREFIX = "admin:"
 
 
 @dataclass
@@ -116,7 +115,7 @@ class CacheKey:
         Returns:
           str: The string with placeholders removed.
         """
-        return re_sub(r"\{[^}]+}", "", template)
+        return re_sub(r"\{[^\}]+\}", "", template)
 
     def __eq__(self, other: Any) -> bool:
         """Compare cache keys based on case-insensitive key string."""
@@ -390,8 +389,7 @@ def _get_disk_cache(dir, size_limit) -> Cache:
 
 
 class DiskCacheStore(CacheKeyService, ICacheStore):
-    def __init__(self, config: CacheConfig, settings: CacheConfig):
-        super().__init__(settings)
+    def __init__(self, config: CacheConfig):
         try:
             self._cache = _get_disk_cache(
                 config.diskcache_directory, config.diskcache_size_limit
@@ -476,18 +474,19 @@ def _get_redis(sync: bool, url: str, db=0, **kwargs) -> Union[SyncRedis, AsyncRe
 
 
 class RedisCacheStore(CacheKeyService, ICacheStore):
-    def __init__(self, setting: CacheConfig, settings: CacheConfig):
-        super().__init__(settings)
+    def __init__(self, setting: CacheConfig):
         try:
-            if not setting.redis_url:
+            if not setting.redis or not setting.redis.url:
                 raise ValueError(
-                    "Redis URL is required but not provided in cache settings."
+                    "Redis configuration is required but not provided in cache settings."
                 )
 
-            db = setting.redis_db or 0
-            self._redis = _get_redis(True, setting.redis_url, db)
-            self._redis_async = _get_redis(False, setting.redis_url, db)
-        except Exception as e:
+            _LOGGER.debug("RedisUrl: %s", setting.redis.url)
+            self._redis = _get_redis(True, str(setting.redis.url), setting.redis.db)
+            self._redis_async = _get_redis(
+                False, str(setting.redis.url), setting.redis.db
+            )
+        except Exception:
             _LOGGER.exception("Failed to initialize Redis connections.")
 
     def _preprocess(self, obj: Any) -> Any:

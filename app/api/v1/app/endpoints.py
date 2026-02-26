@@ -1,16 +1,17 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from starlette.status import (
     HTTP_400_BAD_REQUEST,
     HTTP_422_UNPROCESSABLE_CONTENT,
     HTTP_500_INTERNAL_SERVER_ERROR,
 )
-from ....schemas.responses import ApiErrorResponses
-from .queries import ConfigurationQuery
-from .responses import ConfigurationResponse
-from .queries_handler import ConfigurationQueryHandler
 
-from ....container import get_container
-from ....container import resolve, Container
+from ....container import Container, get_container, resolve
+from ....schemas.responses import ApiErrorResponses
+from .configurations import (
+    ConfigurationQuery,
+    ConfigurationResponse,
+    ConfigurationQueryHandler,
+)
 
 router = APIRouter(prefix="/app", tags=["App"])
 
@@ -28,25 +29,24 @@ async def configurations_async(
     container: Container = Depends(get_container),
 ) -> ConfigurationResponse:
     """
-    Retrieves configuration settings based on provided query parameters.
+    Retrieve application configuration settings.
 
-    This endpoint returns configuration data filtered by optional query parameters.
-    It is commonly used to fetch system or application-level configurations relevant
-    to the client context.
+    This endpoint provides essential configuration data required by the mobile/web application,
+    including feature flags, app behavior settings, environment-specific configurations,
+    API endpoints, supported features, and client-side display preferences.
+
+    Query Parameters:
+      - Defined in `ConfigurationQuery`, including platform type, app version, and environment.
 
     Responses:
-      - 200: Successfully returns the configuration data.
-      - 400: Failed to retrieve configurations due to business logic or invalid state.
-      - 422: Validation error in the provided query parameters.
-      - 500: An unexpected internal server error occurred.
+      - 200 OK: Application configuration successfully retrieved.
+      - 400 Bad Request: Request was malformed or invalid.
+      - 422 Unprocessable Entity: Validation failed for input parameters.
+      - 500 Internal Server Error: Unexpected error occurred during processing.
 
     Dependencies:
-      - Accepts query parameters via `ConfigurationQuery`.
+      - No authentication required for this endpoint.
     """
+
     handler = resolve(ConfigurationQueryHandler, container)
-    result = await handler.handle(filters)
-
-    if not result.succeeded or result.data is None:
-        raise HTTPException(status_code=HTTP_400_BAD_REQUEST, detail=result.messages)
-
-    return result.data
+    return await handler.handle(filters)

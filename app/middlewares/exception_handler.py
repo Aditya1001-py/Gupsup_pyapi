@@ -1,7 +1,8 @@
 from pydantic import ValidationError
 from starlette.responses import Response
-from fastapi import Request, HTTPException
+from fastapi import Request, HTTPException, WebSocket, WebSocketDisconnect
 from typing import Awaitable, Callable
+from logging import getLogger
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from ..core.exceptions import (
@@ -9,7 +10,13 @@ from ..core.exceptions import (
     validation_exception_handler,
     value_error_exception_handler,
     unhandled_exception_handler,
+    websocket_disconnect_handler,
+    websocket_validation_exception_handler,
+    websocket_value_error_exception_handler,
+    websocket_unhandled_exception_handler,
 )
+
+_LOGGER = getLogger(__name__)
 
 
 class ExceptionHandlerMiddleware(BaseHTTPMiddleware):
@@ -46,3 +53,36 @@ class ExceptionHandlerMiddleware(BaseHTTPMiddleware):
 
         except Exception as exc:
             return unhandled_exception_handler(req=request, exc=exc)
+
+
+class WebSocketExceptionMiddleware:
+    """
+    ASGI Middleware for handling WebSocket exceptions.
+
+    Catches all exceptions in WebSocket connections and routes them
+    to appropriate handlers, maintaining the same error structure as HTTP.
+    """
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+       
+        if scope["type"] != "websocket":
+            await self.app(scope, receive, send)
+            return
+
+        _LOGGER.debug("WebSocketExceptionMiddleware: New connection")
+        websocket = WebSocket(scope, receive=receive, send=send)
+
+        try:
+            await self.app(scope, receive, send)
+            _LOGGER.debug("WebSocketExceptionMiddleware: Connection closed normally")
+        except WebSocketDisconnect as exc:
+            await websocket_disconnect_handler(websocket, exc)
+        except ValidationError as exc:
+            await websocket_validation_exception_handler(socket=websocket, exception=exc)
+        except ValueError as exc:
+            await websocket_value_error_exception_handler(websocket=websocket, exception=exc)
+        except Exception as exc:
+            await websocket_unhandled_exception_handler(websocket=websocket, exception=exc)

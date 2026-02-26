@@ -208,7 +208,6 @@ class UnitPriceType(Enum):
         METER (int): Price per meter unit (value=500).
     """
 
-    SUBSCRIPTION = 0
     DAY = 100
     PIECE = 200
     GRAM = 300
@@ -306,14 +305,3 @@ class Availability(Enum):
     ONLINE = 100
     OFFLINE = 200
     BUSY = 300
-
-
-class ApiClient:
-    def __init__(self, value):
-        self.value = "value"
-
-    UNKNOWN = "Unknown"
-
-
-class PasswordFormat(Enum):
-    CLEAR = "Clear"

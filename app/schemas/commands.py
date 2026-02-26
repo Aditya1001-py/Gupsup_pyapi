@@ -1,12 +1,10 @@
 from base64 import b64decode
-from typing import Optional, Self
-
+from typing import Any, Optional, Self
 from pydantic import (
     Field,
     PrivateAttr,
     model_validator,
 )
-
 from .base import (
     BaseRequestModel,
     PaginatedModel,
@@ -26,7 +24,8 @@ class BaseCommand(BaseRequestModel):
     Inherits all configuration from `BaseRequestModel`.
     """
 
-    pass
+    def model_post_init(self, context: Any) -> None:
+        super().model_post_init(context)
 
 
 class BaseImageUploadCommand(BaseCommand):
@@ -39,11 +38,11 @@ class BaseImageUploadCommand(BaseCommand):
       - The decoded image size does not exceed 2 MB.
 
     Attributes:
-      mime_type (str): The MIME type of the image (e.g., 'image/jpeg').
-      base64_image (str): The Base64-encoded string of the image.
+        mime_type (str): The MIME type of the image (e.g., 'image/jpeg').
+        base64_image (str): The Base64-encoded string of the image.
 
     Raises:
-      ValueError: If MIME type is invalid, Base64 is malformed, or size exceeds 2MB.
+        ValueError: If MIME type is invalid, Base64 is malformed, or size exceeds 2MB.
     """
 
     _MAX_SIZE_BYTES: int = 2 * 1024 * 1024  # 2 MB
@@ -103,7 +102,8 @@ class ByIdCommand(BaseCommand, ByIdModel):
       - Useful for commands that must operate on a single entity.
     """
 
-    pass
+    def model_post_init(self, context: Any) -> None:
+        super().model_post_init(context)
 
 
 class ByIdCacheableCommand(BaseCommand, ByIdCacheableModel):
@@ -119,7 +119,8 @@ class ByIdCacheableCommand(BaseCommand, ByIdCacheableModel):
       - Optimized for frequently repeated commands that benefit from cache lookups.
     """
 
-    pass
+    def model_post_init(self, context: Any) -> None:
+        super().model_post_init(context)
 
 
 class PaginatedCommand(BaseCommand, PaginatedModel):
@@ -131,10 +132,11 @@ class PaginatedCommand(BaseCommand, PaginatedModel):
       - PaginatedModel: Adds pagination fields (`page_index`, `page_size`) and the `skip` property.
 
     Usage:
-      Suitable for commands that must retrieve or process results in pages.
+        Suitable for commands that must retrieve or process results in pages.
     """
 
-    pass
+    def model_post_init(self, context: Any) -> None:
+        super().model_post_init(context)
 
 
 class PaginatedTokenCommand(BaseCommand, PaginatedTokenModel):
@@ -146,7 +148,8 @@ class PaginatedTokenCommand(BaseCommand, PaginatedTokenModel):
       - PaginatedTokenModel: Encapsulates encrypted pagination token logic.
     """
 
-    pass
+    def model_post_init(self, context: Any) -> None:
+        super().model_post_init(context)
 
 
 class ByLanguageIdCommand(BaseCommand, ByLanguageIdModel):
@@ -159,7 +162,8 @@ class ByLanguageIdCommand(BaseCommand, ByLanguageIdModel):
       - Ensures consistency when executing commands in a language-specific context.
     """
 
-    pass
+    def model_post_init(self, context: Any) -> None:
+        super().model_post_init(context)
 
 
 class ByLanguageIdCacheableCommand(BaseCommand, ByLanguageIdCacheableModel):
@@ -174,4 +178,5 @@ class ByLanguageIdCacheableCommand(BaseCommand, ByLanguageIdCacheableModel):
       - Cache key patterns include the `language_id` for efficient language-specific caching.
     """
 
-    pass
+    def model_post_init(self, context: Any) -> None:
+        super().model_post_init(context)

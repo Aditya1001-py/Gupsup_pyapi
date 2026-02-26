@@ -1,53 +1,60 @@
-import sys
 import logging
+from os import getenv
+from logging.handlers import RotatingFileHandler
 from functools import wraps
 from time import perf_counter_ns
 from inspect import iscoroutinefunction
-from logging.handlers import RotatingFileHandler
+from pathlib import Path
 from .config import get_log_config
 
-_settings = get_log_config()
+_SETTINGS = get_log_config()
 
 
-class LevelSwitchFormatter(logging.Formatter):
-    debug_fmt = "%(levelname)s: %(asctime)s - %(name)s:%(lineno)d — %(message)s"
-    normal_fmt = "%(levelname)s: %(asctime)s - %(name)s — %(message)s"
-
-    def format(self, record):
-        orig_fmt = self._style._fmt
-        self._style._fmt = (
-            self.debug_fmt if record.levelno == logging.DEBUG else self.normal_fmt
-        )
-        result = super().format(record)
-        self._style._fmt = orig_fmt
-        return result
-
-
-def get_logger(name: str) -> logging.Logger:
+def setup_logging():
     """
-    Configures and returns a logger instance with settings from LogSettings.
-    Supports both file-based and stdout logging.
+    Simple logging setup - file logging locally, stdout for Docker.
     """
-    logger = logging.getLogger(name)
-    logger.setLevel(_settings.level.upper())
-    logger.handlers.clear()
+    # Simple environment detection
+    log_level = getenv("LOG_LEVEL", "INFO")
 
-    if _settings.file_log and _settings.file_path:
-        file_handler = RotatingFileHandler(
-            filename=_settings.file_path,
-            maxBytes=25 * 1024 * 1024,  # 5 MB
-            backupCount=5,
-        )
-        file_handler.setFormatter(LevelSwitchFormatter())
-        file_handler.setLevel(getattr(logging, _settings.level.upper(), logging.INFO))
-        logger.addHandler(file_handler)
-    else:
-        stream_handler = logging.StreamHandler(sys.stdout)
-        stream_handler.setFormatter(LevelSwitchFormatter())
-        stream_handler.setLevel(getattr(logging, _settings.level.upper(), logging.INFO))
-        logger.addHandler(stream_handler)
+    # Use appropriate format based on log level
+    format_string = (
+        _SETTINGS.debug_format
+        if log_level.upper() == "DEBUG"
+        else _SETTINGS.normal_format
+    )
 
-    return logger
+    formatter = logging.Formatter(format_string)
+
+    # Create root logger for the app
+    logger = logging.getLogger("app")
+    logger.setLevel(log_level)
+    logger.handlers.clear()  # Clear any existing handlers
+
+    # Console handler (always present)
+    console_handler = logging.StreamHandler()
+    console_handler.setFormatter(formatter)
+    logger.addHandler(console_handler)
+
+    # File handler (only if enabled in settings and file path is provided)
+    if _SETTINGS.file_log and _SETTINGS.file_path:
+        try:
+            # Ensure directory exists
+            file_path = Path(_SETTINGS.file_path)
+            file_path.parent.mkdir(parents=True, exist_ok=True)
+
+            file_handler = RotatingFileHandler(
+                file_path, maxBytes=25 * 1024 * 1024, backupCount=5  # 25MB
+            )
+            file_handler.setFormatter(formatter)
+            logger.addHandler(file_handler)
+
+        except (PermissionError, OSError):
+            # Can't write files - continue with console logging only
+            pass
+
+    # Prevent duplicate logs
+    logger.propagate = False
 
 
 def _format_duration_ns(duration_ns: int) -> str:

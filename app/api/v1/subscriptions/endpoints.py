@@ -5,16 +5,18 @@ from starlette.status import (
     HTTP_422_UNPROCESSABLE_CONTENT,
     HTTP_500_INTERNAL_SERVER_ERROR,
 )
-from ....container import get_container, authorize
-from ....container import resolve, Container
-from ....schemas.responses import MessageResponse, MediaTypes, ApiErrorResponses
-from .commands_handler import (
-    CancelSubscriptionCommand,
-    CancelSubscriptionCommandHandler,
-)
-from .queries_handler import (
+
+from ....core.base import UniqueId
+from ....container import Container, get_container, resolve, authorize
+from ....schemas.responses import ApiErrorResponses, MediaTypes
+from .cancel_reasons import (
     CancelReasonQuery,
     CancelReasonQueryHandler,
+)
+from .cancel import (
+    CancelSubscriptionCommand,
+    CancelSubscriptionCommandHandler,
+    CancelSubscriptionResponse,
 )
 
 
@@ -62,15 +64,13 @@ async def get_cancel_reasons_async(
     dependencies=[Depends(authorize())],
 )
 async def cancel_async(
-    id: str = Path(
+    id: UniqueId = Path(
         ...,
-        min_length=24,
-        max_length=24,
         description="Unique identifier for the subscription to be canceled",
     ),
     command: CancelSubscriptionCommand = Body(..., media_type=MediaTypes.JSON),
     container: Container = Depends(get_container),
-) -> MessageResponse:
+) -> CancelSubscriptionResponse:
     """
     Cancels a subscription by its unique identifier.
 

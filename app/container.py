@@ -32,7 +32,7 @@ from .core.config import (
     get_app_config,
     get_log_config,
     get_celery_config,
-    get_cache_config, Settings,
+    get_cache_config,
 )
 from .core.constants import (
     LOCALHOST_IPS,
@@ -82,7 +82,6 @@ def initialize_container(is_tasks: bool = False) -> Container:
         CeleryConfig, instance=get_celery_config(), scope=Scope.singleton
     )
     container.register(SmsConfig, instance=SmsConfig(), scope=Scope.singleton)
-    container.register(Settings, instance=Settings(), scope=Scope.singleton)
 
     cache_config = get_cache_config()
     container.register(CacheConfig, instance=cache_config, scope=Scope.singleton)
@@ -348,8 +347,8 @@ def get_websocket_container(socket: WebSocket) -> Container:
     container = getattr(socket.state, REQUEST_STATE_CONTAINER, None)
     if container is None:
         raise WebSocketException(
-            "Dependency injection container not found in WebSocket state. "
-            "Make sure WebSocket middleware is properly configured."
+            int("Dependency injection container not found in WebSocket state. "
+            "Make sure WebSocket middleware is properly configured.")
         )
 
     return container
@@ -402,12 +401,12 @@ def get_permissions(request):
 
 
 def validate_object_id(
-    description: UniqueId = "Unique identifier for the resource.",
+    description: str = "Unique identifier for the resource.",
     error_message: str = "Invalid or malformed ID in path parameter.",
 ):
     """Factory that returns a path validator for MongoDB ObjectId with dynamic description and error message."""
 
-    async def _validator(id: UniqueId = Path(..., description=description)) -> UniqueId:
+    async def _validator(id: str = Path(..., description=description)) -> str:
         if not ObjectId.is_valid(id):
             raise HTTPException(status_code=HTTP_400_BAD_REQUEST, detail=error_message)
         return id

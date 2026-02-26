@@ -1,9 +1,24 @@
+from os import getenv
 from ..application import AppBuilder
-from .v1.oauth.endpoints import router as oauth_router
-from .v1.users.endpoints import router as users_router
+from ..middlewares.validate_client import ValidateClientMiddleware
+from ..core.config import get_app_config
+from . import __version__
 
-_v1_builder = AppBuilder(version="1.1.0", title="DrawFix Admin RestApi")
 
-_v1_builder.add_router(oauth_router)
-_v1_builder.add_router(users_router)
-admin_v1 = _v1_builder.build(True)
+
+_VERSION_RESTRICT_MESSAGE = getenv(
+    "VERSION_RESTRICT_MESSAGE",
+    "Please reload page for the latest version of the application.",
+)
+_CONFIG = get_app_config()
+
+v1_builder = AppBuilder(version=__version__, title=f"{_CONFIG.project_name} Admin API v1")
+
+v1_builder.add_middleware(
+    ValidateClientMiddleware,
+    order=400,
+    # min_version="1.1.7",
+    allowed_clients=[],
+    restrict_message=_VERSION_RESTRICT_MESSAGE,
+)
+admin_v1 = v1_builder.build(True)

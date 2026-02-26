@@ -20,10 +20,11 @@ class MongoDb:
         """Initialize the MongoDB clients for synchronous and asynchronous operations."""
         self.settings = settings
         self._mongo_clients = {}
-        self._mongo_clients[MongoClient.__name__] = MongoClient(str(settings.mongo.url), tz_aware=True)
+        self._mongo_clients[MongoClient.__name__] = MongoClient(
+            str(settings.mongo.url), tz_aware=True
+        )
         self._mongo_clients[AsyncIOMotorClient.__name__] = AsyncIOMotorClient(
-            str(settings.mongo.url),
-            tz_aware=True
+            str(settings.mongo.url), tz_aware=True
         )
         self._codec_options = CodecOptions(tz_aware=True)
 

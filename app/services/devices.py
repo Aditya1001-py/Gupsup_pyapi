@@ -1,21 +1,19 @@
-from bson import ObjectId
-from abc import ABC, abstractmethod
-from datetime import datetime, timezone
 from typing import List, Optional, Union
+from bson import ObjectId
 from logging import getLogger
-
+from abc import ABC, abstractmethod
 from pymongo import UpdateMany, UpdateOne
-
-from ..core.base import UniqueId
-from ..core.utils import datetime_now
 from ..data.repository import Repository
-from ..data.models.base import RemoteEnvironment
+from ..data.models.base import RequestEnvironment, CampaignTracking
 from ..data.models.device import Device, DeviceType
-#from ..dtos.common import GenericResult
 from ..schemas.context import RequestContext, UserContext
-from ..data.models.base import CampaignTrackingModel
+from ..schemas.base import CampaignTrackingModel
+from ..core.utils import datetime_now
+from ..core.base import UniqueId
+
 
 _LOGGER = getLogger(__name__)
+
 
 class IDeviceService(ABC):
     """
@@ -25,76 +23,93 @@ class IDeviceService(ABC):
 
     @abstractmethod
     async def add_async(
-            type: DeviceType,
-            identifier: str,
-            user_id: Optional[UniqueId] = None,
-            login_id: Optional[UniqueId] = None,
-            brand: Optional[str] = None,
-            model: Optional[str] = None,
-            advertising_id: Optional[str] = None,
-            campaign: Optional[CampaignTrackingModel] = None,
+        self,
+        type: DeviceType,
+        identifier: str,
+        user_id: Optional[UniqueId] = None,
+        login_id: Optional[UniqueId] = None,
+        brand: Optional[str] = None,
+        model: Optional[str] = None,
+        advertising_id: Optional[str] = None,
+        campaign: Optional[CampaignTrackingModel] = None,
     ) -> UniqueId:
         """
-               Register a new device into the system with hierarchy support.
+        Register a new device into the system with hierarchy support.
 
-               Args:
-                   type: The device type (Android, iOS, etc.)
-                   identifier: Unique hardware/software identifier for the device
-                   user_id: Optional user ID to associate with the device
-                   login_id: Optional login session ID
-                   brand: Optional device manufacturer brand
-                   model: Optional device model name
-                   advertising_id: Optional platform-specific advertising ID
-                   campaign: Optional campaign tracking information
+        Args:
+            type: The device type (Android, iOS, etc.)
+            identifier: Unique hardware/software identifier for the device
+            user_id: Optional user ID to associate with the device
+            login_id: Optional login session ID
+            brand: Optional device manufacturer brand
+            model: Optional device model name
+            advertising_id: Optional platform-specific advertising ID
+            campaign: Optional campaign tracking information
 
-               Returns:
-                   UniqueId: The ID of the registered device (parent or new device)
+        Returns:
+            UniqueId: The ID of the registered device (parent or new device)
 
-               Raises:
-                   Exception: If device registration fails
-               """
+        Raises:
+            Exception: If device registration fails
+        """
         raise NotImplementedError()
 
     @abstractmethod
-    async def update_fcm_token_async(
+    async def update_async(
         self,
-        device_id: UniqueId,
+        id: UniqueId,
         fcm_token: Optional[str] = None,
+        advertising_id: Optional[str] = None,
         campaign: Optional[CampaignTrackingModel] = None,
     ) -> None:
         """
-        Update the FCM token for a registered device.
+        Update device information including FCM token, advertising ID, and campaign data.
 
         Args:
-          device_id (str): The unique ID of the device.
-          fcm_token (str): The new FCM token to be associated.
+            id: The unique ID of the device to update
+            fcm_token: Optional new FCM token for push notifications
+            advertising_id: Optional platform-specific advertising ID
+            campaign: Optional campaign tracking information
 
         Returns:
-          GenericResult containing the updated Device.
+            None
+
+        Raises:
+            ValueError: If device not found or invalid data provided
         """
         raise NotImplementedError()
 
     @abstractmethod
-    async def remove_device_async(self, device_id: str) -> None:
+    async def remove_async(self, id: UniqueId) -> UniqueId:
         """
-        Remove a registered device from the system.
+        Deactivate a device and reactivate its parent device if applicable.
 
         Args:
-          device_id (str): The unique ID of the device to be removed.
+            id: The unique ID of the device to remove/deactivate
 
         Returns:
-          GenericResult containing the removed Device.
+            UniqueId: The ID of the reactivated parent device or original device ID
+
+        Raises:
+            ValueError: If device not found
         """
         raise NotImplementedError()
 
 
-
 class DeviceService(IDeviceService):
+    """
+    Service for managing device lifecycle with hierarchical support.
+
+    Handles device registration, updates, and removal with parent-child
+    relationships for managing device state across user sessions and
+    campaign tracking for marketing attribution.
+    """
+
     def __init__(
         self,
         user_ctx: UserContext,
         request_ctx: RequestContext,
-        device_repo: Repository[Device]
+        device_repo: Repository[Device],
     ) -> None:
         self._user_ctx = user_ctx
         self._request_ctx = request_ctx
@@ -103,15 +118,15 @@ class DeviceService(IDeviceService):
     # region Methods
 
     async def add_async(
-            self,
-            type: DeviceType,
-            identifier: str,
-            user_id: Optional[UniqueId] = None,
-            login_id: Optional[UniqueId] = None,
-            brand: Optional[str] = None,
-            model: Optional[str] = None,
-            advertising_id: Optional[str] = None,
-            campaign: Optional[CampaignTrackingModel] = None,
+        self,
+        type: DeviceType,
+        identifier: str,
+        user_id: Optional[UniqueId] = None,
+        login_id: Optional[UniqueId] = None,
+        brand: Optional[str] = None,
+        model: Optional[str] = None,
+        advertising_id: Optional[str] = None,
+        campaign: Optional[CampaignTrackingModel] = None,
     ) -> UniqueId:
         """
         Register a new device with hierarchy support and campaign tracking.
@@ -129,7 +144,7 @@ class DeviceService(IDeviceService):
             if self._user_ctx.is_authenticated
             else ObjectId(UserContext.guest_context().identity)
         )
-        campaign_tracking = CampaignTrackingModel.from_model(campaign)
+        campaign_tracking = CampaignTracking.from_model(campaign)
         collection = self._device_repo.get_async_collection()
 
         # Check for existing parent device
@@ -171,7 +186,7 @@ class DeviceService(IDeviceService):
         # Create new device with user/login context
         _LOGGER.debug(f"Creating new device with parent: {parent_id}")
         device = Device(
-            _id=UniqueId,
+            _id=ObjectId(),
             type_id=type.value,
             parent_id=parent_id,
             identifier=identifier,
@@ -180,6 +195,7 @@ class DeviceService(IDeviceService):
             brand=brand,
             model=model,
             created_at=now,
+            created_by=user_ctx_identity,
         )
 
         # Set platform-specific advertising ID
@@ -188,8 +204,8 @@ class DeviceService(IDeviceService):
         elif advertising_id and type == DeviceType.IOS:
             device.ios_advertising_id = advertising_id
 
-        device.campaign = CampaignTrackingModel.from_model(campaign)
-        device.remote_environment = RemoteEnvironment.from_context(self._request_ctx)
+        device.campaign = CampaignTracking.from_model(campaign)
+        device.request_environment = RequestEnvironment.from_context(self._request_ctx)
         await self._device_repo.insert_async(device)
 
         # Deactivate the parent device if applicable
@@ -207,12 +223,13 @@ class DeviceService(IDeviceService):
             )
 
         return device.id
+
     async def update_async(
-            self,
-            id: UniqueId,
-            fcm_token: Optional[str] = None,
-            advertising_id: Optional[str] = None,
-            campaign: Optional[CampaignTrackingModel] = None,
+        self,
+        id: UniqueId,
+        fcm_token: Optional[str] = None,
+        advertising_id: Optional[str] = None,
+        campaign: Optional[CampaignTrackingModel] = None,
     ) -> None:
         """
         Update device information with hierarchy propagation.
@@ -220,7 +237,7 @@ class DeviceService(IDeviceService):
         Updates target device and propagates changes to parent and related devices
         with the same identifier for consistent state across device hierarchy.
         """
-        if not (fcm_token or advertising_id ):
+        if not (fcm_token or advertising_id or campaign):
             _LOGGER.debug(f"No updates provided for device ID: {id}")
             return
 
@@ -310,7 +327,7 @@ class DeviceService(IDeviceService):
             )
         )
 
-        if campaign_tracking := CampaignTrackingModel.from_model(campaign):
+        if campaign_tracking := CampaignTracking.from_model(campaign):
             _LOGGER.debug(f"Updating campaign tracking for device ID: {id}")
             campaign_data = campaign_tracking.model_dump()
             if parent_device_id:
@@ -346,8 +363,13 @@ class DeviceService(IDeviceService):
         _LOGGER.debug(f"Executing {len(operations)} bulk operations for device update")
         await collection.bulk_write(operations)
 
+    async def remove_async(self, id: UniqueId) -> UniqueId:
+        """
+        Deactivate device and reactivate parent in hierarchy.
 
-    async def remove_device_async(self, device_id: UniqueId) -> None:
+        Deactivates the target device and reactivates its parent device
+        to maintain proper device hierarchy state.
+        """
         _LOGGER.debug(f"Removing device ID: {id}")
 
         device_id = ObjectId(id)
@@ -408,4 +430,4 @@ class DeviceService(IDeviceService):
         await collection.bulk_write(operations)
         return parent_device_id
 
-# endregion
+    # endregion

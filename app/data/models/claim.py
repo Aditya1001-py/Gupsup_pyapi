@@ -1,7 +1,8 @@
 from enum import Enum
+from datetime import datetime
 from pydantic import Field
-from datetime import datetime, timezone
 from .base import SoftDeletedEntity
+from ...core.utils import datetime_now
 
 
 class ClaimType(Enum):
@@ -18,15 +19,15 @@ class Claim(SoftDeletedEntity):
 
     type_id: int = Field(
         default=ClaimType.UNKNOWN.value,
-        description="List of types associated with the claim",
+        description="Type of the claim (e.g., PERMISSION, UNKNOWN)",
     )
     value: str = Field(..., description="Value associated with the claim")
-    created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp when the claim was created",
-    )
     is_active: bool = Field(
         default=True, description="Indicates if the claim is active"
+    )
+    created_at: datetime = Field(
+        default_factory=datetime_now,
+        description="Timestamp when the claim was created",
     )
 
     @property
@@ -37,8 +38,8 @@ class Claim(SoftDeletedEntity):
     def claim_type(self, _type: ClaimType):
         self.type_id = _type.value
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F):
         TYPE_ID = "TypeId"
         VALUE = "Value"
-        CREATED_AT = "CreatedAt"
         IS_ACTIVE = "IsActive"
+        CREATED_AT = "CreatedAt"

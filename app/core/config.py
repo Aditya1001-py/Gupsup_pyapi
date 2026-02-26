@@ -1,13 +1,11 @@
 from os import getenv
 from pathlib import Path
+from datetime import timedelta
 from dotenv import load_dotenv
 from functools import lru_cache
-from pydantic import Field, BaseModel, AnyUrl
-from typing import Any, List, Optional
-from random import choice as random_choice
-from datetime import datetime, timedelta, timezone
+from pydantic import AnyUrl, Field, BaseModel
+from typing import List, Optional, Union
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
 
 env = getenv("ENV", "local")
 if env == "local":
@@ -32,7 +30,7 @@ class _BunnyStorageConfig(BaseModel):
 
 class _BunnyCDNConfig(BaseModel):
     authkey: Optional[str] = Field(
-        ..., description="The authentication key for accessing Bunny.net CDN"
+        default=None, description="The authentication key for accessing Bunny.net CDN"
     )
     endpoint: str = Field(
         ..., description="The CDN endpoint base URL for serving content"
@@ -44,19 +42,24 @@ class _BunnyCDNConfig(BaseModel):
 
 
 class BunnyConfig(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="BUNNY_")
+    model_config = SettingsConfigDict(env_nested_delimiter="__", env_prefix="BUNNY_")
 
-    name : Optional[str] = None
-    password : Optional[str] = None
-
-
-    pvt_storage: Optional[_BunnyStorageConfig] = None
-
-    pvt_cdn: Optional[_BunnyCDNConfig] = None
-
-    storage: Optional[_BunnyStorageConfig] = None
-
-    cdn: Optional[_BunnyCDNConfig] = None
+    pvt_storage: _BunnyStorageConfig = Field(
+        default_factory=_BunnyStorageConfig,
+        description="Private storage configuration for internal use",
+    )
+    pvt_cdn: _BunnyCDNConfig = Field(
+        default_factory=_BunnyCDNConfig,
+        description="Private CDN configuration for internal secure delivery",
+    )
+    storage: _BunnyStorageConfig = Field(
+        default_factory=_BunnyStorageConfig,
+        description="Public storage configuration for general use",
+    )
+    cdn: _BunnyCDNConfig = Field(
+        default_factory=_BunnyCDNConfig,
+        description="Public CDN configuration for general content delivery",
+    )
 
 
 class JWTConfig(BaseSettings):
@@ -67,7 +70,7 @@ class JWTConfig(BaseSettings):
         description="Algorithm used to sign the JWT tokens (e.g., HS256, RS256)",
     )
     secret: str = Field(
-        default="66f3c25dac08200a04cb6ce6",
+        default="68ef94d39c810aba137c9b07",
         description="Secret key used to sign JWT tokens",
     )
     expire_days: int = Field(
@@ -99,40 +102,118 @@ class JWTConfig(BaseSettings):
 
 
 class _MongoConfig(BaseModel):
-    url: AnyUrl = Field(..., description="MongoDB connection URI")
+    """Configuration for MongoDB connection."""
 
-    db: str = Field(..., description="MongoDB database name")
+    url: AnyUrl = Field(
+        ...,
+        description="MongoDB connection URI. ",
+    )
+    db: str = Field(
+        ...,
+        description="Name of the MongoDB database to connect to. ",
+    )
+
+    @property
+    def connection_string(self) -> str:
+        """Return the full MongoDB connection URI including database name."""
+        base_url = str(self.url).rstrip("/")
+        return f"{base_url}/{self.db}"
+
+
+class _RedisConfig(BaseModel):
+    """Configuration for Redis connection."""
+
+    url: AnyUrl = Field(
+        ...,
+        description="Redis connection URL without database index. ",
+    )
+    db: int = Field(
+        default=0,
+        ge=0,
+        le=15,
+        description="Redis logical database index (0-15 by default).",
+    )
+
+    @property
+    def connection_string(self) -> str:
+        """Return the full Redis connection URI including database index."""
+        base_url = str(self.url).rstrip("/")
+        return f"{base_url}/{self.db}"
+
+
+class _RabbitMQConfig(BaseModel):
+    """Configuration for RabbitMQ connection and resource naming."""
+
+    url: AnyUrl = Field(
+        ...,
+        description="AMQP connection URL without virtual host. ",
+    )
+    vhost: str = Field(
+        default="/",
+        description="RabbitMQ virtual host (vhost) name.",
+    )
+    prefix: str = Field(
+        default="",
+        description="Optional prefix applied to all RabbitMQ resources — ",
+    )
+
+    @property
+    def amqp_url(self) -> str:
+        """Return full AMQP connection URL including virtual host."""
+        vhost_part = f"/{self.vhost.lstrip('/')}" if self.vhost else "/"
+        return f"{self.url}{vhost_part}"
 
 
 class DatabaseConfig(BaseSettings):
     model_config = SettingsConfigDict(env_nested_delimiter="__", env_nested_max_split=1)
 
-    mongo: Optional[_MongoConfig] = None
+    mongo: _MongoConfig = Field(
+        default_factory=_MongoConfig,  # type: ignore
+        description="MongoDB configuration for application data storage",
+    )
 
 
 class CeleryConfig(BaseSettings):
-    model_config = SettingsConfigDict(
-        env_prefix="CELERY_",
+    """Celery configuration supporting MongoDB, Redis, or RabbitMQ backends/brokers."""
+
+    model_config = SettingsConfigDict(env_prefix="CELERY_", env_nested_delimiter="__")
+    enabled: bool = Field(
+        default=False, description="Flag to enable or disable Celery integration."
+    )
+    backend: Optional[Union[_MongoConfig, _RedisConfig]] = Field(
+        default=None,
+        description="Celery result backend configuration (Redis or MongoDB).",
+    )
+    broker: Optional[Union[_RabbitMQConfig, _RedisConfig]] = Field(
+        default=None,
+        description="Celery message broker configuration (RabbitMQ or Redis).",
     )
 
-    mongo_url: str = Field(
-        ..., description="MongoDB connection URI for the Celery backend"
-    )
-    mongo_db: str = Field(
-        ..., description="MongoDB database name for the Celery backend"
-    )
-    rabbitmq_url: str = Field(
-        ..., description="RabbitMQ broker connection URL for Celery"
-    )
-    rabbitmq_prefix: str = Field(
-        "celery.", description="Prefix for RabbitMQ queue names"
-    )
+    @property
+    def is_rabbitmq_broker(self) -> bool:
+        """Check if the configured broker is RabbitMQ."""
+        return isinstance(self.broker, _RabbitMQConfig)
+
+    @property
+    def is_redis_broker(self) -> bool:
+        """Check if the configured broker is Redis."""
+        return isinstance(self.broker, _RedisConfig)
+
+    @property
+    def is_mongo_backend(self) -> bool:
+        """Check if the configured backend is MongoDB."""
+        return isinstance(self.backend, _MongoConfig)
+
+    @property
+    def is_redis_backend(self) -> bool:
+        """Check if the configured backend is Redis."""
+        return isinstance(self.backend, _RedisConfig)
 
 
 @lru_cache()
 def get_celery_config() -> CeleryConfig:
-    """eturns cached Celery settings loaded from environment variables."""
-    return CeleryConfig()
+    """Returns cached Celery config loaded from environment variables."""
+    return CeleryConfig()  # type: ignore
 
 
 class LogConfig(BaseSettings):
@@ -150,51 +231,60 @@ class LogConfig(BaseSettings):
         default=None,
         description="Path to the log file if file_log is enabled (e.g., logs/app.log)",
     )
+    debug_format: str = Field(
+        default="%(levelname)s: %(asctime)s - %(name)s:%(lineno)d — %(message)s",
+        description="Log format string used for DEBUG level messages, includes line numbers",
+    )
+    normal_format: str = Field(
+        default="%(levelname)s: %(asctime)s - %(name)s — %(message)s",
+        description="Log format string used for all non-DEBUG level messages",
+    )
 
 
 @lru_cache()
 def get_log_config() -> LogConfig:
-    """Returns cached log settings loaded from environment variables."""
+    """Returns cached log config loaded from environment variables."""
     return LogConfig()
 
 
 class CacheConfig(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="CACHE_")
+    """Application cache configuration supporting Redis and DiskCache."""
+
+    model_config = SettingsConfigDict(
+        env_prefix="CACHE_",
+        env_nested_delimiter="__",
+    )
 
     default_ttl: int = Field(
-        default=86400,  # 60 Min
+        default=86400,  # 24 hours
         description="Default time-to-live (TTL) for cached items in seconds.",
     )
+
     redis_enabled: bool = Field(
         default=False,
         description="Indicates whether Redis caching is enabled for the application.",
     )
-    redis_url: Optional[str] = Field(
-        default=None, description="Redis connection URL (e.g., redis://localhost:6379)"
+    redis: Optional[_RedisConfig] = Field(
+        default=None,
+        description="Redis configuration including URL and DB index.",
     )
-    redis_db: Optional[int] = Field(
-        default=None, description="Redis database number to use (e.g., 0)"
-    )
+
     diskcache_directory: str = Field(
         default=".cache",
-        description="Directory path for storing DiskCache data (e.g., .cache)",
+        description="Directory path for storing DiskCache data (e.g., .cache).",
     )
     diskcache_size_limit: int = Field(
-        default=209715200,  # 200 MB
-        description="Maximum size limit (in bytes) for DiskCache storage",
+        default=209_715_200,  # 200 MB
+        description="Maximum size limit (in bytes) for DiskCache storage.",
     )
 
     def model_post_init(self, __context) -> None:
         super().model_post_init(__context)
 
-        # Assign default redis_db if URL is given but DB not set
-        if self.redis_url and self.redis_db is None:
-            self.redis_db = 0
-
-        # Disable redis if enabled but no redis_url is set
-        if self.redis_enabled and not self.redis_url:
+        # Disable Redis if enabled but redis config is missing
+        if self.redis_enabled and not self.redis:
             print(
-                "Redis disabled: 'redis_enabled' was True but no 'redis_url' was provided."
+                "Redis disabled: 'redis_enabled' was True but no Redis configuration was provided."
             )
             self.redis_enabled = False
 
@@ -202,9 +292,9 @@ class CacheConfig(BaseSettings):
 @lru_cache()
 def get_cache_config() -> CacheConfig:
     """
-    Load and return cache settings from environment variables.
+    Load and return cache config from environment variables.
 
-    This function is cached to ensure settings are only loaded once
+    This function is cached to ensure config are only loaded once
     during the application's lifecycle.
     """
     return CacheConfig()
@@ -271,89 +361,6 @@ class SmsConfig(BaseSettings):
                 raise ValueError(f"Missing placeholder value for: {e.args[0]}")
 
 
-class Settings(BaseSettings):
-    def __init__(self, *args, **kwargs) -> None:
-        super().__init__(*args, **kwargs)
-        self._default_greeting_template = (None, None)
-
-    env: str = Field(
-        default="development",
-        description="App environment: development, staging, or production.",
-    )
-
-    cors_origins: List[str] = Field(
-        default_factory=list, description="Allowed CORS origins (comma-separated)."
-    )
-    cors_headers: List[str] = Field(default_factory=list, description="")
-
-    project_name: str = Field("DrawFix RestApi", description="Name of project")
-
-    default_language_id: str = Field(
-        default="685bb410cf767c743191b2c1",
-        description="Default language ID used for fallback localization",
-    )
-
-    mixpanel_enabled: bool = Field(
-        default=False, description="Indicates whether Mixpanel integration is enabled."
-    )
-    mixpanel_token: Optional[str] = Field(
-        default=None, description="API token used to authenticate with Mixpanel."
-    )
-
-    @property
-    def is_production(self) -> bool:
-        if self.env == "production":
-            return True
-        return False
-
-    @property
-    def default_greeting_template(self) -> Optional[Any]:
-        _expire, _dict = self._default_greeting_template
-        if not _expire or datetime.now(timezone.utc) > _expire:
-            return None
-        return _dict
-
-    def set_default_greeting_template(self, value: Any) -> None:
-        if not value:
-            raise ValueError("Value must be a non-empty dictionary.")
-        dtnow = datetime.now(timezone.utc)
-        self._default_greeting_template = (dtnow + timedelta(days=1), value)
-
-    @property
-    def remove_bgcolors(self) -> List[str]:
-        return [
-            "#FFFFFF",  # White
-            "#F0F0F0",  # Light Gray
-            "#333333",  # Dark Gray
-            "#000000",  # Black
-            "#E3F2FD",  # Pale Blue
-            "#E0F7FA",  # Mint Green
-            "#EDE7F6",  # Lavender
-            "#FFF3E0",  # Peach
-            "#FFEB3B",  # Bright Yellow
-            "#00BCD4",  # Cyan
-            "#E91E63",  # Magenta
-            "#FF5722",  # Orange
-        ]
-
-    def get_removebg_color(self, index: Optional[int] = None) -> str:
-        if not index or len(self.remove_bgcolors) < (index - 1):
-            return random_choice(self.remove_bgcolors)
-
-        return self.remove_bgcolors[index]
-
-
-@lru_cache()
-def get_settings() -> Settings:
-    """
-    Load and return application settings from environment variables.
-
-    This function is cached to ensure that the settings are initialized
-    only once during the application's lifecycle, improving performance
-    and ensuring consistent configuration access.
-    """
-    return Settings()
-
 class AppConfig(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="")
 
@@ -366,18 +373,13 @@ class AppConfig(BaseSettings):
         description="App environment: development, staging, or production.",
     )
 
-    deployment: str = Field(
-        default="fastapi,websocket",
-        description="Deployment mode: 'all' (API + WebSocket), 'fastapi' (API only), 'websocket' (WebSocket only)",
-    )
-
     cors_origins: List[str] = Field(
         default_factory=list, description="Allowed CORS origins (comma-separated)."
     )
 
     project_name: str = Field("Python API Starter", description="Name of project")
     email_domain: str = Field(
-        default="mitroclub.in", description="Default email domain for the application."
+        default="babylearn.in", description="Default email domain for the application."
     )
 
     mixpanel_enabled: bool = Field(
@@ -393,36 +395,6 @@ class AppConfig(BaseSettings):
             return True
         return False
 
-    @property
-    def deployments(self) -> List[str]:
-        """Returns a list of deployment modes from the deployment string."""
-        return [mode.strip().lower() for mode in self.deployment.split(",")]
-
-    @property
-    def is_websocket_listener_enabled(self) -> bool:
-        """Check if WebSocket listener should be started based on deployment mode."""
-        return "websocket" in self.deployments
-
-    @property
-    def is_fastapi_enabled(self) -> bool:
-        """Check if FastAPI routes should be mounted based on deployment mode."""
-        return "fastapi" in self.deployments
-
-    @property
-    def is_celery_enabled(self) -> bool:
-        """Check if Celery should be enabled based on deployment mode."""
-        return "celery" in self.deployments
-
-    @property
-    def is_celery_beat_enabled(self) -> bool:
-        """Check if Celery Beat should be enabled based on deployment mode."""
-        return "celerybeat" in self.deployments
-
-    @property
-    def is_celery_flower_enabled(self) -> bool:
-        """Check if Celery Flower should be enabled based on deployment mode."""
-        return "celeryflower" in self.deployments
-
 
 @lru_cache()
 def get_app_config() -> AppConfig:
@@ -434,3 +406,84 @@ def get_app_config() -> AppConfig:
     and ensuring consistent configuration access.
     """
     return AppConfig()
+
+
+class ZegoCloudConfig(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="ZEGO_")
+
+    app_id: str = Field(
+        ...,
+        description="Zego Cloud application ID used for authentication and API access.",
+    )
+    app_sign: str = Field(
+        ...,
+        description="Zego Cloud application sign key used for secure communication.",
+    )
+    server_secret: str = Field(
+        ...,
+        description="Zego Cloud server secret key used for secure communication.",
+    )
+
+
+class PubSubConfig(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="PUBSUB_", env_nested_delimiter="__")
+
+    redis: Optional[_RedisConfig] = Field(
+        default=None,
+        description="Redis configuration for pub/sub messaging.",
+    )
+    max_restarts_limit: int = Field(
+        default=10,
+        description="Maximum number of restarts for the pub/sub listener on failure.",
+    )
+
+
+class FirebaseConfig(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="FCM_")
+
+    service_json_path: str = Field(
+        ...,
+        description="Path to the Firebase service account JSON file.",
+    )
+    project_id: str = Field(
+        ...,
+        description="Firebase project ID associated with the service account.",
+    )
+    batch_size: int = Field(
+        default=500,
+        description="Number of messages to send in a single batch to FCM.",
+    )
+
+
+class WalletConfig(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="WALLET_")
+
+    payout_threshold_enabled: bool = Field(
+        default=True,
+        description="Flag to enable or disable payout threshold for users.",
+    )
+    payout_threshold_amount: float = Field(
+        default=1000.0,
+        description="Minimum amount required in wallet to initiate a payout.",
+    )
+    earning_coin_exchange_rate: float = Field(
+        default=45.0,
+        description="Exchange rate for converting earnings to currency.",
+    )
+
+
+class ExpertConfig(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="EXPERT_")
+
+    call_rate_per_minute: int = Field(
+        default=60,
+        description="Default call rate per minute for experts in coins.",
+    )
+    earning_rate_per_minute: int = Field(
+        default=45,
+        description="Default earning rate per minute for experts in coins.",
+    )
+    outgoing_seconds_limit: int = Field(
+        default=300,
+        description="Maximum duration for outgoing calls in seconds.",
+    )

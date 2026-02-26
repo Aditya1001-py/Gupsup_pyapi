@@ -1,25 +1,32 @@
-from fastapi import APIRouter, Body, Depends, HTTPException, Path
+from fastapi import APIRouter, Body, Depends, Path
 from starlette.status import (
     HTTP_400_BAD_REQUEST,
     HTTP_422_UNPROCESSABLE_CONTENT,
     HTTP_500_INTERNAL_SERVER_ERROR,
 )
-from ....container import get_container
-from ....container import resolve, Container
-from ....schemas.responses import MessageResponse, MediaTypes, ApiErrorResponses
-from .commands import AddDeviceCommand, ModifyDeviceCommand, ByIdCommand
-from .responses import AddDeviceResponse, RemoveDeviceResponse
-from .commands_handler import (
+
+from ....core.base import UniqueId
+from ....container import Container, get_container, resolve
+from ....schemas.responses import ApiErrorResponses, MediaTypes
+from .add import (
+    AddDeviceCommand,
+    AddDeviceResponse,
     AddDeviceCommandHandler,
+)
+from .update import (
+    ModifyDeviceCommand,
+    ModifyDeviceResponse,
     ModifyDeviceCommandHandler,
+)
+from .remove import (
+    RemoveDeviceCommand,
+    RemoveDeviceResponse,
     RemoveDeviceCommandHandler,
 )
-
 
 router = APIRouter(prefix="/devices", tags=["Devices"])
 
 
-@router.post("/", deprecated=True)
 @router.post(
     path="",
     responses={
@@ -28,32 +35,32 @@ router = APIRouter(prefix="/devices", tags=["Devices"])
         HTTP_500_INTERNAL_SERVER_ERROR: ApiErrorResponses.INTERNAL_SERVER_ERROR,
     },
 )
-async def add_device_async(
+async def add_async(
     command: AddDeviceCommand = Body(..., media_type=MediaTypes.JSON),
     container: Container = Depends(get_container),
 ) -> AddDeviceResponse:
     """
-    Adds a new device entry.
+    Register a new device for the authenticated user.
 
-    This endpoint registers a new device using the information provided in the request body.
-    It validates the input and returns a response containing device-specific information upon success.
+    This endpoint registers a new device with device details, platform information, and optional
+    campaign tracking data. It supports hierarchical device management and links the device
+    to the current user session.
+
+    Request Body:
+      - Defined in `AddDeviceCommand`, including device identifier, brand, model, advertising ID, and campaign data.
 
     Responses:
-      - 200: Device added successfully.
-      - 400: Failed to add device due to business logic errors or invalid request.
-      - 422: Validation error in the input data.
-      - 500: An unexpected internal server error occurred.
+      - 200 OK: Device successfully registered with unique device ID.
+      - 400 Bad Request: Request was malformed or invalid.
+      - 422 Unprocessable Entity: Validation failed for input parameters.
+      - 500 Internal Server Error: Unexpected error occurred during processing.
 
     Dependencies:
-      - Accepts a JSON payload containing device details.
+      - No authentication required for this endpoint.
     """
+
     handler = resolve(AddDeviceCommandHandler, container)
-    result = await handler.handle(command)
-
-    if not result.succeeded or result.data is None:
-        raise HTTPException(status_code=HTTP_400_BAD_REQUEST, detail=result.messages)
-
-    return result.data
+    return await handler.handle(command)
 
 
 @router.patch(
@@ -64,45 +71,40 @@ async def add_device_async(
         HTTP_500_INTERNAL_SERVER_ERROR: ApiErrorResponses.INTERNAL_SERVER_ERROR,
     },
 )
-async def modify_device_async(
-    id: str = Path(
+async def modify_async(
+    id: UniqueId = Path(
         ...,
-        min_length=24,
-        max_length=24,
         description="Unique identifier for the device to be modified",
     ),
     command: ModifyDeviceCommand = Body(..., media_type=MediaTypes.JSON),
     container: Container = Depends(get_container),
-) -> MessageResponse:
+) -> ModifyDeviceResponse:
     """
-    Modifies an existing device by its unique identifier.
+    Update an existing device's details and tracking information.
 
-    This endpoint updates the details of an existing device using the provided ID and request body.
-    It supports partial or full updates depending on the schema definition. The device ID must be
-    exactly 24 characters long.
+    This endpoint allows modification of device properties such as FCM token for push notifications,
+    advertising ID for campaign tracking, and campaign attribution data. Updates are applied to the
+    specified device while maintaining hierarchical relationships.
 
     Path Parameters:
-      - id (str): The unique identifier of the device to be modified (24 characters).
+      - id (str): 24-character MongoDB ObjectId of the device to modify.
+
+    Request Body:
+      - Defined in `ModifyDeviceCommand`, including optional FCM token, advertising ID, and campaign data.
 
     Responses:
-      - 200: Device was successfully updated.
-      - 400: Failed to update the device due to invalid input or business logic error.
-      - 422: Validation failed for input data or path parameters.
-      - 500: An unexpected internal server error occurred.
+      - 200 OK: Device successfully updated with confirmation message.
+      - 400 Bad Request: Request was malformed or invalid.
+      - 422 Unprocessable Entity: Validation failed for input parameters.
+      - 500 Internal Server Error: Unexpected error occurred during processing.
 
     Dependencies:
-      - Device ID is required in the path.
-      - Accepts a JSON payload for the updated device data.
+      - No authentication required for this endpoint.
     """
 
-    command.id = id
+    command.id = UniqueId(id)
     handler = resolve(ModifyDeviceCommandHandler, container)
-    result = await handler.handle(command)
-
-    if not result.succeeded or result.data is None:
-        raise HTTPException(status_code=HTTP_400_BAD_REQUEST, detail=result.messages)
-
-    return result.data
+    return await handler.handle(command)
 
 
 @router.post(
@@ -113,41 +115,33 @@ async def modify_device_async(
         HTTP_500_INTERNAL_SERVER_ERROR: ApiErrorResponses.INTERNAL_SERVER_ERROR,
     },
 )
-async def remove_device_async(
-    id: str = Path(
+async def remove_async(
+    id: UniqueId = Path(
         ...,
-        min_length=24,
-        max_length=24,
-        description="Unique identifier for the device to be modified",
+        description="Unique identifier for the device to be removed.",
     ),
+    command: RemoveDeviceCommand = Depends(),
     container: Container = Depends(get_container),
 ) -> RemoveDeviceResponse:
     """
-    Removes a device by its unique identifier.
+    Remove a registered device from the user's account.
 
-    This endpoint deletes or deactivates a device using the provided device ID.
-    The device ID must be exactly 24 characters long. It returns a confirmation response
-    upon successful removal.
+    This endpoint deregisters a device from the system, removing it from the user's device list
+    and clearing associated tokens and tracking data. The operation maintains hierarchical
+    consistency by properly handling parent-child device relationships.
 
     Path Parameters:
-      - id (str): The unique identifier of the device to be removed (24 characters).
+      - id (str): 24-character MongoDB ObjectId of the device to remove.
 
     Responses:
-      - 200: Device was successfully removed.
-      - 400: Failed to remove the device due to invalid request or logical error.
-      - 422: Validation failed for the path parameter.
-      - 500: An unexpected internal server error occurred.
+      - 200 OK: Device successfully removed with device ID confirmation.
+      - 400 Bad Request: Request was malformed or invalid.
+      - 422 Unprocessable Entity: Validation failed for input parameters.
+      - 500 Internal Server Error: Unexpected error occurred during processing.
 
     Dependencies:
-      - Device ID is required in the path.
+      - No authentication required for this endpoint.
     """
-
-    command = ByIdCommand()
-    command.id = id
+    command.id = UniqueId(id)
     handler = resolve(RemoveDeviceCommandHandler, container)
-    result = await handler.handle(command)
-
-    if not result.succeeded or result.data is None:
-        raise HTTPException(status_code=HTTP_400_BAD_REQUEST, detail=result.messages)
-
-    return result.data
+    return await handler.handle(command)

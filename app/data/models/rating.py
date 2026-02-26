@@ -26,7 +26,7 @@ class RatingEntityType(SoftDeletedEntity, AuditableEntity):
         description="Whether this entity type is active and can receive ratings.",
     )
 
-    class Fields(SoftDeletedEntity.Fields, AuditableEntity.F):
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
         """Database field names for RatingEntityType model."""
 
         CODE = "Code"
@@ -62,7 +62,7 @@ class RatingTag(SoftDeletedEntity, AuditableEntity):
         description="Weight factor for calculating overall rating (1-10 scale).",
     )
 
-    class Fields(SoftDeletedEntity.Fields, AuditableEntity.F):
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
         ENTITY_TYPE_ID = "EntityTypeId"
         CODE = "Code"
         DISPLAY_NAME = "DisplayName"
@@ -91,7 +91,7 @@ class RatingContextType(SoftDeletedEntity, AuditableEntity):
         description="Whether this context type is active and can be used for ratings.",
     )
 
-    class Fields(SoftDeletedEntity.Fields, AuditableEntity.F):
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
         """Database field names for RatingContextType model."""
 
         CODE = "Code"
@@ -120,7 +120,7 @@ class Rating(SoftDeletedEntity, AuditableEntity):
 
     __collection__ = "ratings"
 
-    unique_key: UniqueId = Field(
+    unique_key: str = Field(
         ...,
         description="Composite unique key format: targetTypeId:targetId:ratedByTypeId:ratedById:contextTypeId:contextId",
     )
@@ -171,7 +171,7 @@ class Rating(SoftDeletedEntity, AuditableEntity):
         description="Whether rater's identity should be hidden when displaying this rating.",
     )
 
-    class Fields(SoftDeletedEntity.Fields, AuditableEntity.F):
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
         """Database field names for Rating model."""
 
         UNIQUE_KEY = "UniqueKey"
@@ -224,7 +224,7 @@ class RatingAggregate(SoftDeletedEntity):
             return round(self.rating_sum / self.rating_count, 2)
         return 0.0
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F):
         """Database field names for RatingAggregate model."""
 
         TARGET_TYPE_ID = "TargetTypeId"
@@ -272,7 +272,7 @@ class RatingTagAggregate(SoftDeletedEntity):
             return round(self.rating_sum / self.rating_count, 2)
         return 0.0
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F):
         """Database field names for RatingTagAggregate model."""
 
         TARGET_TYPE_ID = "TargetTypeId"

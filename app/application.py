@@ -1,15 +1,16 @@
 from typing import Callable, Dict, List, Tuple, Type
 
-from fastapi import APIRouter, FastAPI
+from fastapi import APIRouter, FastAPI, Depends
 from fastapi.exceptions import RequestValidationError, ResponseValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.security import HTTPBearer, HTTPBasic
 from starlette.middleware import Middleware
 from starlette.middleware.authentication import AuthenticationMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
 
-from .container import initialize_container, resolve
-from .core.config import Settings
+from .container import initialize_container, resolve, get_default_headers
+from .core.config import AppConfig
 from .core.exceptions import (
     http_exception_handler,
     validation_exception_handler,
@@ -17,7 +18,7 @@ from .core.exceptions import (
     unhandled_exception_handler,
     HTTPException,
 )
-from .core.logging import get_logger
+from logging import getLogger
 from .core.security import JwtAuthenticationBackend, authentication_error_handler
 # from .dependencies.fastapi import bearer_security, get_default_headers
 from .middlewares.exception_handler import ExceptionHandlerMiddleware
@@ -25,7 +26,7 @@ from .middlewares.request_context import RequestContextMiddleware
 from .middlewares.response_etag import ResponseETagMiddleware
 from .schemas.responses import ApiJSONResponse
 
-_LOGGER = get_logger(__name__)
+_LOGGER = getLogger(__name__)
 _MAIN_APP_MIDDLEWARE = {RequestContextMiddleware.__name__, ExceptionHandlerMiddleware.__name__}
 
 
@@ -46,6 +47,24 @@ class AppBuilder:
         self._exception_handlers: Dict[Type[Exception], Callable] = {}
         self._container = initialize_container()
 
+    @staticmethod
+    def get_depends() -> List[Depends]:
+        """
+        Returns the list of mandatory dependencies for the application.
+
+        These dependencies include HTTP Bearer and Basic authentication,
+        as well as default headers. This method can be used to retrieve
+        the standard dependencies for inclusion in FastAPI app configurations.
+
+        Returns:
+          List[Depends]: A list of FastAPI Depends instances for mandatory dependencies.
+        """
+        return [
+            Depends(HTTPBearer(auto_error=False)),
+            Depends(HTTPBasic(auto_error=False)),
+            Depends(get_default_headers),
+        ]
+
     def _organize_middlewares(self) -> None:
         """
         Organizes and sets up middleware for the application.
@@ -61,7 +80,7 @@ class AppBuilder:
         Final middleware order is preserved based on specified priority values.
         """
 
-        settings = resolve(Settings, self._container)
+        settings = resolve(AppConfig, self._container)
         cors_origins = (
             [origin.strip() for origin in settings.cors_origins]
             if settings.cors_origins
@@ -226,3 +245,5 @@ class AppBuilder:
             app.add_exception_handler(exc_class, handler)
 
         return app
+
+

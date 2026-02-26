@@ -1,17 +1,27 @@
-from abc import ABC
 from decimal import Decimal
 from enum import Enum
 from io import BytesIO
 from hashlib import sha1
 from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-from logging import Logger
+from logging import Logger, getLogger
 from PIL import Image as PilImage
 from mimetypes import guess_extension
 from asyncio import sleep as asyncio_sleep
 from datetime import date, datetime, time, timedelta, timezone
 from random import choice as random_choice, uniform as random_uniform
-from typing import Any, Callable, Dict, List, Optional, Tuple, Type, TypeVar, Union
+from typing import (
+    Any,
+    Awaitable,
+    Callable,
+    Dict,
+    List,
+    Optional,
+    Tuple,
+    Type,
+    TypeVar,
+    Union,
+)
 from bson import ObjectId
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
@@ -22,6 +32,7 @@ from dataclasses_json import config as dataclasses_json_property_config
 from pymongo import ASCENDING, DESCENDING
 from zlib import compress, decompress
 
+_LOGGER = getLogger(__name__)
 
 T = TypeVar("T")
 TENUM = TypeVar("TENUM", bound=Enum)
@@ -31,14 +42,14 @@ ASCII_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 
 
 def parse_enum(
-    enum_cls: Type[TENUM], val: str | int, fallback: Optional[TENUM] = None
+    enum_cls: Type[TENUM], val: str | int | TENUM, fallback: Optional[TENUM] = None
 ) -> TENUM:
     """
-    Generic function to get an Enum member from a string or integer value, case insensitive.
+    Generic function to get an Enum member from a string, integer, or enum value, case insensitive.
 
     Args:
       enum_cls (Type[TENUM]): The Enum class to parse.
-      val (str | int): The string or integer value to match against the Enum.
+      val (str | int | TENUM): The string, integer, or enum value to match against the Enum.
       fallback (Optional[TENUM]): An optional fallback Enum value to return if no match is found.
 
     Returns:
@@ -47,19 +58,43 @@ def parse_enum(
     Raises:
       ValueError: If the value does not match any Enum member and no fallback is provided.
     """
+    if val is None:
+        return fallback
 
-    def parse_enum(enum_cls, val):
-        if val is None:
-            return None
+    # Handle direct enum instances
+    if isinstance(val, enum_cls):
+        return val
 
-        if isinstance(val, enum_cls):
-            return val
+    # Handle enum instances of the same type but different class
+    if isinstance(val, Enum):
+        # Check if it's the same enum by comparing name and value
+        try:
+            for member in enum_cls:
+                if member.name == val.name and member.value == val.value:
+                    return member
+        except Exception:
+            pass
+        # If not found, try to parse the string representation
+        val = val.name
 
+    try:
+        # Handle by value (integer or string representation of integer)
         for member in enum_cls:
-            if member.value == val:
+            if member.value == val or str(member.value).lower() == str(val).lower():
                 return member
 
-        return enum_cls.UNKNOWN
+        # Handle by name (string, case insensitive)
+        for member in enum_cls:
+            if member.name.lower() == str(val).lower():
+                return member
+    except Exception:
+        pass
+
+    if fallback is not None:
+        return fallback
+
+    raise ValueError(f"Invalid value '{val}' for enum {enum_cls.__name__}")
+
 
 def parse_bool(val: Any, fallback: Optional[bool] = None) -> bool:
     if isinstance(val, bool):
@@ -209,22 +244,6 @@ def type_to_json(instance: object) -> str:
     return instance.to_json()  # type: ignore
 
 
-def ensure_valid_id(identifier: str, field_name: str = "Id") -> bool:
-    """
-    Validates if the given identifier is valid.
-    Args:
-        identifier (str): The ID to validate.
-        field_name (str): The name of the field being validated for better error messages.
-    Returns:
-        bool: True if the identifier is valid.
-    Raises:
-        ValueError: If the identifier is invalid.
-    """
-    if not identifier or len(identifier) != 24:
-        raise ValueError(f"Please provide a valid {field_name}.")
-    return True
-
-
 def hash_string(input: str) -> str:
     if not input.strip():
         return input
@@ -233,7 +252,7 @@ def hash_string(input: str) -> str:
     return sh.hexdigest()
 
 
-def generate_key(password: str) -> bytes:
+def generate_key(password: str, salt: Optional[bytes] = None) -> bytes:
     """
     Derives a cryptographic key from a password.
     Args:
@@ -241,7 +260,7 @@ def generate_key(password: str) -> bytes:
     Returns:
       bytes: A 32-byte encryption key.
     """
-    salt = b"static_salt_value"  # Use a constant salt value for simplicity
+    salt = salt or b"68c808e6c5b49f263a36f3f2"
     kdf = PBKDF2HMAC(
         algorithm=hashes.SHA256(),
         length=32,
@@ -267,7 +286,6 @@ def encrypt_message(message: str, password: str) -> str:
     key = generate_key(password)
     fernet = Fernet(key)
     encrypted_message = fernet.encrypt(message.encode())
-    # return urlsafe_b64encode(encrypted_message).decode()
     return encrypted_message.decode()
 
 
@@ -285,7 +303,6 @@ def decrypt_message(encrypted_message: str, password: str) -> str:
 
     key = generate_key(password)
     fernet = Fernet(key)
-    # encrypted_bytes = urlsafe_b64decode(encrypted_message)
     return fernet.decrypt(encrypted_message).decode()
 
 
@@ -479,6 +496,14 @@ def enum_dataclass_json_config(enum_type: Type[TENUM]):
     )
 
 
+def objectid_dataclass_json_config():
+    """Reusable config for ObjectId fields in dataclasses-json"""
+    return dataclasses_json_property_config(
+        encoder=lambda x: str(x) if x is not None else None,
+        decoder=lambda x: ObjectId(x) if x is not None else None,
+    )
+
+
 def datetime_now(tz: timezone = timezone.utc) -> datetime:
     return datetime.now(tz=tz)
 
@@ -498,16 +523,16 @@ def run_catching(
 
 
 async def run_catching_async(
-    fn: Callable, *args, logger: Optional[Logger] = None, **kwargs
+    fn: Callable[..., Awaitable[Any]], *args, logger: Optional[Logger] = None, **kwargs
 ) -> Optional[Any]:
     try:
         return await fn(*args, **kwargs)
-    except Exception as e:
-        if logger:
-            logger.exception(
-                f"An error occurred while executing '{fn.__name__}'",
-                extra={"args": args, "kwargs": kwargs},
-            )
+    except Exception:
+        _log = logger or _LOGGER
+        _log.exception(
+            f"An error occurred while executing '{fn.__name__}'",
+            extra={"args": args, "kwargs": kwargs},
+        )
         return None
 
 
@@ -601,37 +626,38 @@ def get_short_id(value: Optional[Union[UUID, ObjectId]] = None) -> str:
 
 def build_cursor_paging(
     direction: str,  # "next" or "prev"
-    sort_spec: List[Tuple[str, int]],
-    tie_breakers: List[Tuple[str, int]],
+    sort_keys: List[Tuple[str, int]],
     cursor: Optional[Dict[str, Any]] = None,
 ) -> Tuple[Dict[str, Any], List[Tuple[str, int]]]:
     """
-    Build MongoDB filter and sort for cursor-based pagination with arbitrary sort keys
-    and deterministic tie-breakers.
+    Build MongoDB filter and sort spec for cursor-based pagination.
 
-    Args:
-      direction: "next" to move forward in canonical order, "prev" to move backward.
-      sort_spec: Canonical ordering definition, e.g. [("created", DESCENDING)].
-      tie_breakers: Additional fields to ensure deterministic ordering, e.g. [("_id", DESCENDING)].
-      cursor: Dict containing the fields used in sort_spec and tie_breakers, from last item of previous page.
-
-    Returns:
-      (filter_dict, sort_order):
-        filter_dict: MongoDB filter to apply cursor boundary.
-        sort_order: MongoDB sort order for query. For "prev", you must reverse
-                    the fetched results to restore canonical order.
+    Rules:
+    - sort_keys must be in canonical order
+    - last key MUST be unique (e.g. _id)
+    - cursor must contain all sort_keys
     """
+
     if direction not in ("next", "prev"):
         raise ValueError("direction must be 'next' or 'prev'")
 
-    full_keys = sort_spec + tie_breakers
-    base_filter: Dict[str, Any] = {}
+    seen = set()
+    for key, _ in sort_keys:
+        if key in seen:
+            raise ValueError(f"Duplicate sort key detected: {key}")
+        seen.add(key)
 
+    base_filter: Dict[str, Any] = {}
     if cursor:
         or_conds = []
-        for i in range(len(full_keys)):
-            prefix_eq = {full_keys[j][0]: cursor[full_keys[j][0]] for j in range(i)}
-            key, order = full_keys[i]
+
+        for i in range(len(sort_keys)):
+            prefix_eq = {sort_keys[j][0]: cursor.get(sort_keys[j][0]) for j in range(i)}
+
+            key, order = sort_keys[i]
+            if key not in cursor:
+                raise ValueError(f"Cursor missing required key '{key}'")
+
             val = cursor[key]
 
             if direction == "next":
@@ -639,16 +665,20 @@ def build_cursor_paging(
             else:  # prev
                 op = "$lt" if order == ASCENDING else "$gt"
 
-            cond = {**prefix_eq, key: {op: val}}
-            or_conds.append(cond)
+            or_conds.append(
+                {
+                    **prefix_eq,
+                    key: {op: val},
+                }
+            )
 
         base_filter = {"$or": or_conds}
 
     if direction == "next":
-        sort_order = full_keys
+        sort_order = sort_keys
     else:
         reverse_dir = lambda d: ASCENDING if d == DESCENDING else DESCENDING
-        sort_order = [(k, reverse_dir(d)) for k, d in full_keys]
+        sort_order = [(k, reverse_dir(d)) for k, d in sort_keys]
 
     return base_filter, sort_order
 
@@ -679,6 +709,7 @@ async def sleep_random_async(max_seconds: int = 10):
 
 
 def validate_object_id(v: Union[ObjectId, str]) -> ObjectId:
+    """Validate and convert string to ObjectId, or return existing ObjectId."""
     if isinstance(v, ObjectId):
         return v
     if isinstance(v, str) and ObjectId.is_valid(v):
@@ -687,12 +718,21 @@ def validate_object_id(v: Union[ObjectId, str]) -> ObjectId:
     raise ValueError(f"Invalid ObjectId type: {type(v)}")
 
 
-
-class Result:
-    @classmethod
-    def fail(cls, param):
-        pass
-
-
-class GenericResult:
-    pass
+def validate_timestamp(v) -> datetime:
+    """
+    Converts various timestamp formats to datetime objects for Pydantic validation.
+    Supports datetime objects, Unix timestamps (int), and ISO 8601 strings.
+    """
+    if isinstance(v, datetime):
+        return v
+    if isinstance(v, int):
+        if v < 0:
+            raise ValueError("Timestamp must be non-negative.")
+        return datetime.fromtimestamp(v)
+    if isinstance(v, str):
+        try:
+            # Support ISO 8601 strings, including "Z"
+            return datetime.fromisoformat(v.replace("Z", "+00:00"))
+        except Exception:
+            raise TypeError("Invalid ISO datetime string.")
+    raise TypeError("Timestamp must be an int, str, or datetime.")

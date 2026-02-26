@@ -4,24 +4,35 @@ from .core.cache import ICacheStore
 from .schemas.responses import MessageResponse
 from .container import Container, resolve, skip_etag, get_container
 from .application import AppBuilder
-
-
-from .api.main import (
-    android_app_v1
-)
+from logging import getLogger
+from .api.main import api_v1
 from .admin.main import admin_v1
+from .celeryapp.main import app as celeryapp
+from .websocket import WebSocketConnectionManager
 
-# from .celeryapp.main import app as celeryapp
-
+_LOGGER = getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    yield
-    # celeryapp.close()
+    """Lifespan context manager for FastAPI app."""
+    _LOGGER.info("Starting up...")
+    # Verify Celery is ready for scheduling tasks
+    if celeryapp:
+        _LOGGER.info("Celery app is available for task scheduling")
 
+    _WS_MANAGER = WebSocketConnectionManager.get_instance()
+    _WS_MANAGER.start_pubsub_listener()
+    _LOGGER.info("WebSocket pub/sub listener started")
+
+    yield
+
+    # Stop WebSocket pub/sub listener
+    _WS_MANAGER.stop_pubsub_listener()
+    _LOGGER.info("WebSocket pub/sub listener stopped")
+    _LOGGER.info("Shutting down...")
 
 app = AppBuilder(title="Drawfix RestApi").build()
-app.mount(path="/v1", app=android_app_v1)
+app.mount(path="/v1", app=api_v1)
 app.mount(path="/admin/v1", app=admin_v1)
 
 

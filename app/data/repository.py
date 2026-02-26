@@ -1,25 +1,23 @@
 from typing import (
     Any,
-    Callable,
     Dict,
     Generic,
     List,
     Mapping,
     Optional,
+    Tuple,
     Type,
-    TypeVar, )
-
+    TypeVar,
+)
 from bson import ObjectId
 from motor.motor_asyncio import AsyncIOMotorCollection, AsyncIOMotorCursor
 from pymongo import UpdateOne, DeleteOne, ReplaceOne
 from pymongo.collection import Collection
 from pymongo.cursor import Cursor
+from .models.base import BaseEntity, SoftDeletedEntity
+from .session import MongoDb
+from ..core.base import UniqueId
 
-from app.core.base import UniqueId
-from ..data.models.base import BaseEntity, SoftDeletedEntity
-# from ..db.session import AppDb
-# from ..dtos.common import PagedList
-from ..data.session import MongoDb
 
 ENTITY = TypeVar("ENTITY", bound=BaseEntity)
 
@@ -29,15 +27,49 @@ class Repository(Generic[ENTITY]):
     def __init__(self, entity_type: Type[ENTITY], db: MongoDb):
         self.entity_type = entity_type
         self.db = db
+        self._collection: Optional[Collection] = None
+        self._async_collection: Optional[AsyncIOMotorCollection] = None
+        self._collection_name: Optional[str] = None
+        self._is_soft_delete: Optional[bool] = None
 
     # region Utilities
 
-    def _add_deleted_filter(self, query: dict, include_deleted: bool) -> dict:
+    def _add_deleted_filter(
+        self, filters: Dict[str, Any], include_deleted: bool
+    ) -> Dict[str, Any]:
         """Add a filter to exclude deleted entities if applicable."""
         if include_deleted or not issubclass(self.entity_type, SoftDeletedEntity):
-            return query
-        query[f"{SoftDeletedEntity.Fields.DELETED}"] = False
-        return query
+            return filters.copy()
+
+        # Create a new dict to avoid mutating input
+        result = filters.copy()
+        result[SoftDeletedEntity.F.DELETED] = False
+        return result
+
+    def _validate_id(self, entity_id: UniqueId) -> ObjectId:
+        """Validate and convert to MongoDB ObjectId."""
+        if not entity_id:
+            raise ValueError("Invalid entity ID: ID cannot be null or empty")
+
+        if isinstance(entity_id, ObjectId):
+            return entity_id
+
+        if isinstance(entity_id, str):
+            entity_id = entity_id.strip()
+            if ObjectId.is_valid(entity_id):
+                return ObjectId(entity_id)
+
+        raise ValueError("Invalid entity ID: Must be string or ObjectId")
+
+    def _validate_entity(self, entity: ENTITY) -> None:
+        """Lightweight entity validation."""
+        if not entity:
+            raise ValueError("Entity cannot be null or empty")
+
+    def _validate_entities(self, entities: List[ENTITY]) -> None:
+        """Lightweight entities validation."""
+        if not entities:
+            raise ValueError("Entities list cannot be empty")
 
     # endregion
 
@@ -46,9 +78,21 @@ class Repository(Generic[ENTITY]):
     @property
     def collection_name(self) -> str:
         """Get the collection name from the entity class."""
-        if hasattr(self.entity_type, "__collection__"):
-            return self.entity_type.__collection__
-        raise ValueError("Entity class must define a '__collection__' attribute.")
+        if self._collection_name is not None:
+            return self._collection_name
+
+        if not hasattr(self.entity_type, "__collection__"):
+            raise ValueError("Entity class must define a '__collection__' attribute.")
+
+        self._collection_name = self.entity_type.__collection__
+        return self._collection_name
+
+    @property
+    def is_soft_delete(self) -> bool:
+        """Check if entity supports soft delete."""
+        if self._is_soft_delete is None:
+            self._is_soft_delete = issubclass(self.entity_type, SoftDeletedEntity)
+        return self._is_soft_delete
 
     # endregion
 
@@ -64,7 +108,6 @@ class Repository(Generic[ENTITY]):
 
     def to_entities(self, cursor: Cursor) -> List[ENTITY]:
         """Convert MongoDB documents to a list of entities."""
-        global entity
         return [
             entity
             for doc in cursor.to_list()
@@ -82,415 +125,501 @@ class Repository(Generic[ENTITY]):
         ]
 
     def get_collection(self) -> Collection:
-        """
-        Returns the synchronous MongoDB collection instance.
-
-        Args:
-            sync (bool): Ignored in this method. Always returns a synchronous `Collection`.
-
-        Returns:
-            Collection: A PyMongo collection instance for synchronous operations.
-
-        Raises:
-            AssertionError: If the resolved collection is not of type `Collection`.
-        """
-        collection = self.db.get_mongo_collection(sync=True, name=self.collection_name)
-        assert isinstance(collection, Collection)
-        return collection
+        """Returns the cached synchronous MongoDB collection instance."""
+        if self._collection is None:
+            collection = self.db.get_mongo_collection(
+                sync=True, name=self.collection_name
+            )
+            if not isinstance(collection, Collection):
+                raise TypeError(
+                    f"Expected Collection but got {type(collection).__name__} "
+                    f"for collection '{self.collection_name}'"
+                )
+            self._collection = collection
+        return self._collection
 
     def get_async_collection(self) -> AsyncIOMotorCollection:
-        """
-        Returns the asynchronous MongoDB collection instance.
+        """Returns the cached asynchronous MongoDB collection instance."""
+        if self._async_collection is None:
+            collection = self.db.get_mongo_collection(
+                sync=False, name=self.collection_name
+            )
+            if not isinstance(collection, AsyncIOMotorCollection):
+                raise TypeError(
+                    f"Expected AsyncIOMotorCollection but got {type(collection).__name__} "
+                    f"for collection '{self.collection_name}'"
+                )
+            self._async_collection = collection
+        return self._async_collection
 
-        Args:
-            sync (bool): Ignored in this method. Always returns an asynchronous `AsyncIOMotorCollection`.
-
-        Returns:
-            AsyncIOMotorCollection: A Motor async collection instance for async operations.
-
-        Raises:
-            AssertionError: If the resolved collection is not of type `AsyncIOMotorCollection`.
-        """
-        collection = self.db.get_mongo_collection(sync=False, name=self.collection_name)
-        assert isinstance(collection, AsyncIOMotorCollection)
-        return collection
-
-    def get_by_id(self, id: str, include_deleted: bool = True) -> Optional[ENTITY]:
-        """Synchronously get a document by ID."""
+    def get_by_id(self, id: UniqueId, include_deleted: bool = True) -> Optional[ENTITY]:
+        """Get a document by ID synchronously."""
+        validated_id = self._validate_id(id)
         query = self._add_deleted_filter(
-            {f"{BaseEntity.Fields.ID}": id}, include_deleted
+            {BaseEntity.F.ID: validated_id}, include_deleted
         )
-        collection = self.get_collection()
-        return self.to_entity(collection.find_one(query))
+        return self.to_entity(self.get_collection().find_one(query))
 
     async def get_by_id_async(
-        self, id: str, include_deleted: bool = True
+        self, id: UniqueId, include_deleted: bool = True
     ) -> Optional[ENTITY]:
-        """Asynchronously get a document by ID."""
+        """Get a document by ID asynchronously."""
+        validated_id = self._validate_id(id)
         query = self._add_deleted_filter(
-            {f"{BaseEntity.Fields.ID}": id}, include_deleted
+            {BaseEntity.F.ID: validated_id}, include_deleted
         )
-        collection = self.get_async_collection()
-        return self.to_entity(await collection.find_one(query))
+        return self.to_entity(await self.get_async_collection().find_one(query))
 
     def get_all(
         self,
-        func: Optional[Callable[[dict], dict]] = None,
+        filters: Optional[Dict[str, Any]] = None,
         include_deleted: bool = True,
+        limit: Optional[int] = None,
+        skip: int = 0,
+        sort: Optional[List[Tuple[str, int]]] = None,
     ) -> List[ENTITY]:
         """
-        Retrieve all entities synchronously, with an optional filter modification.
+        Retrieve entities synchronously with optional filters, pagination, and sorting.
+
+        Args:
+            filters: Query filters to apply
+            include_deleted: Whether to include soft-deleted entities
+            limit: Maximum number of documents to return
+            skip: Number of documents to skip (for pagination)
+            sort: List of (field, direction) tuples for sorting (1=asc, -1=desc)
         """
         query = self._add_deleted_filter({}, include_deleted)
-        query = func(query) if func else query
-        collection = self.get_collection()
-        documents = collection.find(query)
-        return self.to_entities(documents)
+        query.update(filters or {})
+
+        cursor = self.get_collection().find(query)
+
+        if sort:
+            cursor.sort(sort)
+        if skip > 0:
+            cursor.skip(skip)
+        if limit:
+            cursor.limit(limit)
+
+        return self.to_entities(cursor)
 
     async def get_all_async(
         self,
-        func: Optional[Callable[[dict], dict]] = None,
+        filters: Optional[Dict[str, Any]] = None,
         include_deleted: bool = True,
+        limit: Optional[int] = None,
+        skip: int = 0,
+        sort: Optional[List[Tuple[str, int]]] = None,
     ) -> List[ENTITY]:
         """
-        Retrieve all entities asynchronously, with an optional filter modification.
+        Retrieve entities asynchronously with optional filters, pagination, and sorting.
+
+        Args:
+            filters: Query filters to apply
+            include_deleted: Whether to include soft-deleted entities
+            limit: Maximum number of documents to return
+            skip: Number of documents to skip (for pagination)
+            sort: List of (field, direction) tuples for sorting (1=asc, -1=desc)
         """
         query = self._add_deleted_filter({}, include_deleted)
-        query = func(query) if func else query
-        collection = self.get_async_collection()
-        cursor = collection.find(query)
+        query.update(filters or {})
+
+        cursor = self.get_async_collection().find(query)
+
+        if sort:
+            cursor.sort(sort)
+        if skip > 0:
+            cursor.skip(skip)
+        if limit:
+            cursor.limit(limit)
+
         return await self.to_entities_async(cursor)
 
+    def get_by_ids(
+        self, ids: List[UniqueId], include_deleted: bool = True
+    ) -> List[ENTITY]:
+        """Retrieve entities by their IDs with an optional filter for deleted entities."""
+        if not ids:
+            return []
 
-    def get_by_ids(self, ids: List[str], include_deleted: bool = True) -> List[ENTITY]:
-        """
-        Retrieve all entities by their IDs synchronously, with an optional filter for deleted entities.
-        """
+        valid_ids = [self._validate_id(id_) for id_ in ids if id_]
         query = self._add_deleted_filter(
-            {f"{BaseEntity.Fields.ID}": {"$in": ids}}, include_deleted
+            {BaseEntity.F.ID: {"$in": valid_ids}}, include_deleted
         )
-        collection = self.get_collection()
-        documents = collection.find(query)
-        return self.to_entities(documents)
+        return self.to_entities(self.get_collection().find(query))
 
     async def get_by_ids_async(
-        self, ids: List[str], include_deleted: bool = True
+        self, ids: List[UniqueId], include_deleted: bool = True
     ) -> List[ENTITY]:
-        """
-        Retrieve all entities by their IDs asynchronously, with an optional filter for deleted entities.
-        """
+        """Retrieve entities by their IDs asynchronously with an optional filter for deleted entities."""
+        if not ids:
+            return []
+
+        valid_ids = [self._validate_id(id_) for id_ in ids if id_]
         query = self._add_deleted_filter(
-            {f"{BaseEntity.Fields.ID}": {"$in": ids}}, include_deleted
+            {BaseEntity.F.ID: {"$in": valid_ids}}, include_deleted
         )
-        collection = self.get_async_collection()
-        cursor = collection.find(query)
-        return await self.to_entities_async(cursor)
+        return await self.to_entities_async(self.get_async_collection().find(query))
 
-    def insert(self, entity: ENTITY) -> UniqueId | None:
-        """
-        Insert a new entity synchronously into the collection and return its ID.
-        """
-        if not entity:
-            raise ValueError("Entity can't be null or empty.")
+    def find_one(
+        self, filters: Dict[str, Any], include_deleted: bool = True
+    ) -> Optional[ENTITY]:
+        """Synchronously find a document by query."""
+        query = self._add_deleted_filter({}, include_deleted)
+        query.update(filters)
+        return self.to_entity(self.get_collection().find_one(query))
 
-        entity.id = entity.id or str(ObjectId())
+    async def find_one_async(
+        self, filters: Dict[str, Any], include_deleted: bool = True
+    ) -> Optional[ENTITY]:
+        """Asynchronously find a document by query."""
+        query = self._add_deleted_filter({}, include_deleted)
+        query.update(filters)
+        return self.to_entity(await self.get_async_collection().find_one(query))
+
+    def find(
+        self, filters: Dict[str, Any], include_deleted: bool = True
+    ) -> List[ENTITY]:
+        """Synchronously find multiple documents by query."""
+        query = self._add_deleted_filter({}, include_deleted)
+        query.update(filters)
+        return self.to_entities(self.get_collection().find(query))
+
+    async def find_async(
+        self, filters: Dict[str, Any], include_deleted: bool = True
+    ) -> List[ENTITY]:
+        """Asynchronously find multiple documents by query."""
+        query = self._add_deleted_filter({}, include_deleted)
+        query.update(filters)
+        return await self.to_entities_async(self.get_async_collection().find(query))
+
+    def insert(self, entity: ENTITY) -> UniqueId:
+        """Insert a new entity synchronously and return its ID."""
+        self._validate_entity(entity)
+        entity.id = entity.id or ObjectId()
+
         self.get_collection().insert_one(
             entity.model_dump(by_alias=True, exclude_none=True)
         )
         return entity.id
 
-    async def insert_async(self, entity: ENTITY) -> UniqueId | None:
-        """
-        Insert a new entity asynchronously into the collection and return its ID.
-        """
-        if not entity:
-            raise ValueError("Entity can't be null or empty.")
+    async def insert_async(self, entity: ENTITY) -> UniqueId:
+        """Insert a new entity asynchronously and return its ID."""
+        self._validate_entity(entity)
+        entity.id = entity.id or ObjectId()
 
-        entity.id = entity.id or str(ObjectId())
         await self.get_async_collection().insert_one(
             entity.model_dump(by_alias=True, exclude_none=True)
         )
         return entity.id
 
-    def insert_bulk(self, entities: List[ENTITY]) -> List[str]:
-        """
-        Insert a list of entities synchronously into the collection and return their IDs.
+    def insert_bulk(
+        self, entities: List[ENTITY], batch_size: int = 1000
+    ) -> List[UniqueId]:
+        """Insert entities in batches synchronously with optimized performance."""
+        self._validate_entities(entities)
 
-        Args:
-          entities (List[ENTITY]): A list of entities to insert.
+        collection = self.get_collection()
+        entity_ids = []
 
-        Returns:
-          List[ID]: A list of IDs of the inserted entities.
-        """
-        if entities is None or len(entities) == 0:
-            raise ValueError("Entities can't be empty or null")
+        # Process in batches with optimized memory usage
+        for i in range(0, len(entities), batch_size):
+            batch = entities[i : i + batch_size]
+            model_dumps = []
+            batch_ids = []
 
-        model_dumps = []
-        entity_ids: List[str] = []
+            for entity in batch:
+                if not entity.id:
+                    entity.id = ObjectId()
+                batch_ids.append(entity.id)
+                model_dumps.append(entity.model_dump(by_alias=True, exclude_none=True))
 
-        for entity in entities:
-            entity.id = entity.id or str(ObjectId())
-            model_dumps.append(entity.model_dump(by_alias=True, exclude_none=True))
-            entity_ids.append(str(entity.id))
+            collection.insert_many(model_dumps, ordered=False)
+            entity_ids.extend(batch_ids)
 
-        self.get_collection().insert_many(model_dumps)
         return entity_ids
 
-    async def insert_bulk_async(self, entities: List[ENTITY]) -> List[str]:
-        """
-        Insert a list of entities asynchronously into the collection and return their IDs.
+    async def insert_bulk_async(
+        self, entities: List[ENTITY], batch_size: int = 1000
+    ) -> List[UniqueId]:
+        """Insert entities in batches asynchronously with optimized performance."""
+        self._validate_entities(entities)
 
-        Args:
-          entities (List[ENTITY]): A list of entities to insert.
+        collection = self.get_async_collection()
+        entity_ids = []
 
-        Returns:
-          List[ID]: A list of IDs of the inserted entities.
-        """
-        if entities is None or len(entities) == 0:
-            raise ValueError("Entities can't be empty or null")
+        # Process in batches with optimized memory usage
+        for i in range(0, len(entities), batch_size):
+            batch = entities[i : i + batch_size]
+            model_dumps = []
+            batch_ids = []
 
-        model_dumps = []
-        entity_ids: List[str] = []
+            for entity in batch:
+                if not entity.id:
+                    entity.id = ObjectId()
+                batch_ids.append(entity.id)
+                model_dumps.append(entity.model_dump(by_alias=True, exclude_none=True))
 
-        for entity in entities:
-            entity.id = entity.id or str(ObjectId())
-            model_dumps.append(entity.model_dump(by_alias=True, exclude_none=True))
-            entity_ids.append(entity.id)
+            await collection.insert_many(model_dumps, ordered=False)
+            entity_ids.extend(batch_ids)
 
-        await self.get_async_collection().insert_many(model_dumps)
         return entity_ids
 
     def update(self, entity: ENTITY) -> None:
-        """
-        Update an existing entity in the collection.
-        """
-        if not entity:
-            raise ValueError("Entity can't be null or empty.")
+        """Update an existing entity in the collection."""
+        self._validate_entity(entity)
 
         result = self.get_collection().replace_one(
-            {f"{BaseEntity.Fields.ID}": entity.id},
+            {BaseEntity.F.ID: entity.id},
             entity.model_dump(by_alias=True, exclude_none=True),
         )
 
         if result.matched_count == 0:
-            raise ValueError(f"Entity not found with id: {entity.id}.")
+            raise ValueError(f"Entity not found with id: {entity.id}")
 
     async def update_async(self, entity: ENTITY) -> None:
-        """
-        Asynchronously update an existing entity in the collection.
-        """
-        if not entity:
-            raise ValueError("Entity can't be null or empty.")
+        """Asynchronously update an existing entity in the collection."""
+        self._validate_entity(entity)
 
         result = await self.get_async_collection().replace_one(
-            {f"{BaseEntity.Fields.ID}": entity.id},
+            {BaseEntity.F.ID: entity.id},
             entity.model_dump(by_alias=True, exclude_none=True),
         )
 
         if result.matched_count == 0:
-            raise ValueError(f"Entity not found with id: {entity.id}.")
+            raise ValueError(f"Entity not found with id: {entity.id}")
 
-    def update_bulk(self, entities: List[ENTITY]) -> None:
-        """Update multiple entities in bulk."""
-        if entities is None or len(entities) == 0:
-            raise ValueError("Entities can't be empty or null")
+    def update_bulk(self, entities: List[ENTITY], batch_size: int = 1000) -> None:
+        """Update multiple entities in batches for better performance."""
+        self._validate_entities(entities)
 
-        operations = [
-            ReplaceOne(
-                {f"{BaseEntity.Fields.ID}": entity.id},
-                entity.model_dump(by_alias=True, exclude_none=True),
-            )
-            for entity in entities
-        ]
-        self.get_collection().bulk_write(operations)
+        collection = self.get_collection()
 
-    async def update_bulk_async(self, entities: List[ENTITY]) -> None:
-        """Asynchronously update multiple entities in bulk."""
-        if entities is None or len(entities) == 0:
-            raise ValueError("Entities can't be empty or null")
+        # Process in batches
+        for i in range(0, len(entities), batch_size):
+            batch = entities[i : i + batch_size]
+            operations = [
+                ReplaceOne(
+                    {BaseEntity.F.ID: entity.id},
+                    entity.model_dump(by_alias=True, exclude_none=True),
+                )
+                for entity in batch
+            ]
+            collection.bulk_write(operations, ordered=False)
 
-        operations = [
-            ReplaceOne(
-                {f"{BaseEntity.Fields.ID}": entity.id},
-                entity.model_dump(by_alias=True, exclude_none=True),
-            )
-            for entity in entities
-        ]
-        await self.get_async_collection().bulk_write(operations)
+    async def update_bulk_async(
+        self, entities: List[ENTITY], batch_size: int = 1000
+    ) -> None:
+        """Asynchronously update multiple entities in batches for better performance."""
+        self._validate_entities(entities)
+
+        collection = self.get_async_collection()
+
+        # Process in batches
+        for i in range(0, len(entities), batch_size):
+            batch = entities[i : i + batch_size]
+            operations = [
+                ReplaceOne(
+                    {BaseEntity.F.ID: entity.id},
+                    entity.model_dump(by_alias=True, exclude_none=True),
+                )
+                for entity in batch
+            ]
+            await collection.bulk_write(operations, ordered=False)
 
     def delete(self, entity: ENTITY) -> None:
         """Delete a single entity synchronously from the collection."""
-        if not entity:
-            raise ValueError("Entity can't be null or empty.")
+        self._validate_entity(entity)
 
-        collection = self.get_collection()
-        query = {f"{BaseEntity.Fields.ID}": entity.id}
+        query = {BaseEntity.F.ID: entity.id}
 
-        if issubclass(self.entity_type, SoftDeletedEntity):
-            collection.update_one(
-                query, {"$set": {f"{SoftDeletedEntity.Fields.DELETED}": True}}
+        if self.is_soft_delete:
+            self.get_collection().update_one(
+                query, {"$set": {SoftDeletedEntity.F.DELETED: True}}
             )
             return
 
-        collection.delete_one(query)
+        self.get_collection().delete_one(query)
 
     async def delete_async(self, entity: ENTITY) -> None:
         """Delete a single entity asynchronously from the collection."""
-        if not entity:
-            raise ValueError("Entity can't be null or empty.")
+        self._validate_entity(entity)
 
-        collection = self.get_async_collection()
-        assert isinstance(collection, AsyncIOMotorCollection)
-        query = {f"{BaseEntity.Fields.ID}": entity.id}
+        query = {BaseEntity.F.ID: entity.id}
 
-        if issubclass(self.entity_type, SoftDeletedEntity):
-            await collection.update_one(
-                query, {"$set": {f"{SoftDeletedEntity.Fields.DELETED}": True}}
+        if self.is_soft_delete:
+            await self.get_async_collection().update_one(
+                query, {"$set": {SoftDeletedEntity.F.DELETED: True}}
             )
             return
 
-        await collection.delete_one(query)
+        await self.get_async_collection().delete_one(query)
 
-    def delete_bulk(self, entities: List[ENTITY]) -> None:
-        """Delete multiple entities synchronously from the collection."""
-        if entities is None or len(entities) == 0:
-            raise ValueError("Entities can't be empty or null")
+    def delete_bulk(self, entities: List[ENTITY], batch_size: int = 1000) -> None:
+        """Delete multiple entities in batches for better performance."""
+        self._validate_entities(entities)
 
-        is_soft_delete = issubclass(self.entity_type, SoftDeletedEntity)
+        collection = self.get_collection()
 
-        operations = [
-            (
-                UpdateOne(
-                    {f"{BaseEntity.Fields.ID}": entity.id},
-                    {"$set": {f"{SoftDeletedEntity.Fields.DELETED}": True}},
+        # Process in batches
+        for i in range(0, len(entities), batch_size):
+            batch = entities[i : i + batch_size]
+            operations = [
+                (
+                    UpdateOne(
+                        {BaseEntity.F.ID: entity.id},
+                        {"$set": {SoftDeletedEntity.F.DELETED: True}},
+                    )
+                    if self.is_soft_delete
+                    else DeleteOne({BaseEntity.F.ID: entity.id})
                 )
-                if is_soft_delete
-                else DeleteOne({f"{BaseEntity.Fields.ID}": entity.id})
-            )
-            for entity in entities
-        ]
+                for entity in batch
+            ]
+            collection.bulk_write(operations, ordered=False)
 
-        if operations:
-            self.get_collection().bulk_write(operations)
+    async def delete_bulk_async(
+        self, entities: List[ENTITY], batch_size: int = 1000
+    ) -> None:
+        """Delete multiple entities asynchronously in batches for better performance."""
+        self._validate_entities(entities)
 
-    async def delete_bulk_async(self, entities: List[ENTITY]) -> None:
-        """Delete multiple entities asynchronously from the collection."""
-        if entities is None or len(entities) == 0:
-            raise ValueError("Entities can't be empty or null")
+        collection = self.get_async_collection()
 
-        is_soft_delete = issubclass(self.entity_type, SoftDeletedEntity)
-
-        operations = [
-            (
-                UpdateOne(
-                    {f"{BaseEntity.Fields.ID}": entity.id},
-                    {"$set": {f"{SoftDeletedEntity.Fields.DELETED}": True}},
+        # Process in batches
+        for i in range(0, len(entities), batch_size):
+            batch = entities[i : i + batch_size]
+            operations = [
+                (
+                    UpdateOne(
+                        {BaseEntity.F.ID: entity.id},
+                        {"$set": {SoftDeletedEntity.F.DELETED: True}},
+                    )
+                    if self.is_soft_delete
+                    else DeleteOne({BaseEntity.F.ID: entity.id})
                 )
-                if is_soft_delete
-                else DeleteOne({f"{BaseEntity.Fields.ID}": entity.id})
-            )
-            for entity in entities
-        ]
-
-        if operations:
-            await self.get_async_collection().bulk_write(operations)
+                for entity in batch
+            ]
+            await collection.bulk_write(operations, ordered=False)
 
     def delete_all(
         self, criteria: Dict[str, Any], ignore_soft_delete: bool = False
     ) -> int:
         """Delete multiple entities based on criteria, with an option to ignore soft deletes."""
         collection = self.get_collection()
-        if not ignore_soft_delete and issubclass(self.entity_type, SoftDeletedEntity):
-            # If criteria is empty, directly perform a soft delete on all entities
-            if not criteria:
-                result = collection.update_many(
-                    {}, {"$set": {f"{SoftDeletedEntity.Fields.DELETED}": True}}
-                )
-                return result.modified_count
 
-            # Otherwise, get matching entities
-            entities = self.get_all(
-                func=lambda x: {**x, **criteria}, include_deleted=False
+        # For hard delete or non-soft-delete entities
+        if ignore_soft_delete or not self.is_soft_delete:
+            result = collection.delete_many(criteria)
+            return result.deleted_count
+
+        # Handle soft delete - if criteria is empty, soft delete all entities
+        if not criteria:
+            result = collection.update_many(
+                {}, {"$set": {SoftDeletedEntity.F.DELETED: True}}
             )
-            entity_ids = [entity.id for entity in entities]
+            return result.modified_count
 
-            if entity_ids:
-                criteria = {f"{BaseEntity.Fields.ID}": {"$in": entity_ids}}
-                result = collection.update_many(
-                    criteria, {"$set": {f"{SoftDeletedEntity.Fields.DELETED}": True}}
-                )
-                return result.modified_count
-            else:
-                return 0
+        # Get matching entities for soft delete
+        entities = self.get_all(filters=criteria, include_deleted=False)
+        entity_ids = [entity.id for entity in entities]
 
-        # For hard delete
-        result = collection.delete_many(criteria)
-        return result.deleted_count
+        if not entity_ids:
+            return 0
+
+        criteria = {BaseEntity.F.ID: {"$in": entity_ids}}
+        result = collection.update_many(
+            criteria, {"$set": {SoftDeletedEntity.F.DELETED: True}}
+        )
+        return result.modified_count
 
     async def delete_all_async(
         self, criteria: Dict[str, Any], ignore_soft_delete: bool = False
     ) -> int:
         """Asynchronously delete multiple entities based on criteria, with an option to ignore soft deletes."""
         collection = self.get_async_collection()
-        if not ignore_soft_delete and issubclass(self.entity_type, SoftDeletedEntity):
-            # If criteria is empty, directly perform a soft delete on all entities
-            if not criteria:
-                result = await collection.update_many(
-                    {}, {"$set": {f"{SoftDeletedEntity.Fields.DELETED}": True}}
-                )
-                return result.modified_count
 
-            # Otherwise, get matching entities
-            entities = await self.get_all_async(
-                func=lambda x: {**x, **criteria}, include_deleted=False
+        # For hard delete or non-soft-delete entities
+        if ignore_soft_delete or not self.is_soft_delete:
+            result = await collection.delete_many(criteria)
+            return result.deleted_count
+
+        # Handle soft delete - if criteria is empty, soft delete all entities
+        if not criteria:
+            result = await collection.update_many(
+                {}, {"$set": {SoftDeletedEntity.F.DELETED: True}}
             )
-            entity_ids = [entity.id for entity in entities]
+            return result.modified_count
 
-            if entity_ids:
-                criteria = {f"{BaseEntity.Fields.ID}": {"$in": entity_ids}}
-                result = await collection.update_many(
-                    criteria, {"$set": {f"{SoftDeletedEntity.Fields.DELETED}": True}}
-                )
-                return result.modified_count
-            else:
-                return 0
+        # Get matching entities for soft delete
+        entities = await self.get_all_async(filters=criteria, include_deleted=False)
+        entity_ids = [entity.id for entity in entities]
 
-        # For hard delete
-        result = await collection.delete_many(criteria)
-        return result.deleted_count
+        if not entity_ids:
+            return 0
 
-    def delete_by_id(self, id: str, ignore_soft_delete: bool = False) -> None:
+        criteria = {BaseEntity.F.ID: {"$in": entity_ids}}
+        result = await collection.update_many(
+            criteria, {"$set": {SoftDeletedEntity.F.DELETED: True}}
+        )
+        return result.modified_count
+
+    def delete_by_id(self, id: UniqueId, ignore_soft_delete: bool = False) -> None:
         if not id:
             return
+
+        validated_id = self._validate_id(id)
         self.delete_all(
-            {f"{BaseEntity.Fields.ID}": id}, ignore_soft_delete=ignore_soft_delete
+            {BaseEntity.F.ID: validated_id}, ignore_soft_delete=ignore_soft_delete
         )
 
     async def delete_by_id_async(
-        self, id: str, ignore_soft_delete: bool = False
+        self, id: UniqueId, ignore_soft_delete: bool = False
     ) -> None:
         if not id:
             return
+
+        validated_id = self._validate_id(id)
         await self.delete_all_async(
-            {f"{BaseEntity.Fields.ID}": id}, ignore_soft_delete=ignore_soft_delete
+            {BaseEntity.F.ID: validated_id}, ignore_soft_delete=ignore_soft_delete
         )
 
-    def delete_by_ids(self, ids: List[str], ignore_soft_delete: bool = False) -> None:
+    def delete_by_ids(
+        self, ids: List[UniqueId], ignore_soft_delete: bool = False
+    ) -> None:
         if not ids:
             return
+
+        validated_ids = [self._validate_id(id_) for id_ in ids if id_]
         self.delete_all(
-            {f"{BaseEntity.Fields.ID}": {"$in": ids}},
+            {BaseEntity.F.ID: {"$in": validated_ids}},
             ignore_soft_delete=ignore_soft_delete,
         )
 
     async def delete_by_ids_async(
-        self, ids: List[str], ignore_soft_delete: bool = False
+        self, ids: List[UniqueId], ignore_soft_delete: bool = False
     ) -> None:
         if not ids:
             return
+
+        validated_ids = [self._validate_id(id_) for id_ in ids if id_]
         await self.delete_all_async(
-            {f"{BaseEntity.Fields.ID}": {"$in": ids}},
+            {BaseEntity.F.ID: {"$in": validated_ids}},
             ignore_soft_delete=ignore_soft_delete,
         )
+
+    def count(
+        self, filters: Optional[Dict[str, Any]] = None, include_deleted: bool = True
+    ) -> int:
+        """Count entities matching the given filters."""
+        query = self._add_deleted_filter({}, include_deleted)
+        query.update(filters or {})
+        return self.get_collection().count_documents(query)
+
+    async def count_async(
+        self, filters: Optional[Dict[str, Any]] = None, include_deleted: bool = True
+    ) -> int:
+        """Count entities matching the given filters asynchronously."""
+        query = self._add_deleted_filter({}, include_deleted)
+        query.update(filters or {})
+        return await self.get_async_collection().count_documents(query)
 
     # endregion

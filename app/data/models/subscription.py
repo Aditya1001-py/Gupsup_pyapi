@@ -2,17 +2,32 @@ from enum import Enum
 from typing import Any, Dict, List, Optional
 from pydantic import Field
 from datetime import datetime, timezone
-from .base import SoftDeletedEntity, BaseExtendedAttribute
-from ...schemas.enums import FeeAppliedType, FeeType, PaymentMethod, TaxType
-from ...schemas.enums import Visibility
-from ...core.utils import parse_bool
+from .base import (
+    SoftDeletedEntity,
+    AuditableEntity,
+    BaseExtendedAttribute,
+)
 from .product import ProductType
 from .tax import TaxItem
+from ...schemas.enums import Visibility, FeeAppliedType, FeeType, PaymentMethod, TaxType
+from ...core.utils import parse_bool
 from ...core.base import UniqueId
 
 
 class SubscriptionStatus(Enum):
-    """Defines the status of a subscription."""
+    """Defines the status of a subscription.
+
+    Attributes:
+        CREATED: Subscription has been created but not yet authenticated
+        AUTHENTICATED: Subscription has been authenticated and is ready for activation
+        ACTIVE: Subscription is currently active and billing
+        PENDING: Subscription is pending activation or payment
+        HALTED: Subscription has been temporarily halted
+        CANCELLED: Subscription has been cancelled by user or system
+        COMPLETED: Subscription has completed all billing cycles
+        EXPIRED: Subscription has expired and is no longer valid
+        PAUSED: Subscription is temporarily paused
+    """
 
     CREATED = 100
     AUTHENTICATED = 101
@@ -57,7 +72,12 @@ class SubscriptionStatus(Enum):
 
 
 class SubscriptionScheduleChangeType(Enum):
-    """Specifies when subscription schedule changes take effect."""
+    """Specifies when subscription schedule changes take effect.
+
+    Attributes:
+        NOW: Changes take effect immediately
+        CYCLE_END: Changes take effect at the end of current billing cycle
+    """
 
     NOW = 100
     CYCLE_END = 101
@@ -77,13 +97,18 @@ class SubscriptionScheduleChangeType(Enum):
 
 
 class SubscriptionManageType(Enum):
-    """Defines whether subscription management is handled internally or via a payment gateway."""
+    """Defines whether subscription management is handled internally or via a payment gateway.
+
+    Attributes:
+        GATEWAY: Subscription is managed by external payment gateway
+        INTERNAL: Subscription is managed internally by the system
+    """
 
     GATEWAY = 100
     INTERNAL = 200
 
 
-class Subscription(SoftDeletedEntity):
+class Subscription(SoftDeletedEntity, AuditableEntity):
     """Model representing a subscription."""
 
     __collection__ = "subscriptions"
@@ -95,7 +120,9 @@ class Subscription(SoftDeletedEntity):
     product_type_id: int = Field(
         ..., description="Type of product for the subscription."
     )
-    product_id: UniqueId = Field(..., description="Product identifier for the subscription.")
+    product_id: UniqueId = Field(
+        ..., description="Product identifier for the subscription."
+    )
     plan_id: UniqueId = Field(..., description="Plan identifier for the subscription.")
     pricing_id: Optional[UniqueId] = Field(
         default=None, description="Pricing details associated with the plan."
@@ -103,8 +130,8 @@ class Subscription(SoftDeletedEntity):
     gateway_id: Optional[UniqueId] = Field(
         default=None, description="Payment gateway identifier."
     )
-    external_id: Optional[UniqueId] = Field(
-        default=None, description="External system identifier for the product price."
+    gateway_subscription_id: Optional[str] = Field(
+        default=None, description="External subscription ID from the payment gateway."
     )
     manage_type_id: int = Field(
         default=SubscriptionManageType.GATEWAY.value,
@@ -131,7 +158,15 @@ class Subscription(SoftDeletedEntity):
     charged_at: Optional[datetime] = Field(
         default=None, description="Timestamp when the subscription was last charged."
     )
-    auth_attempts: int = Field(default=0, description="Number of authentication attempts.")
+    auth_attempts: int = Field(
+        default=0, description="Number of authentication attempts."
+    )
+    has_auth_payment: bool = Field(
+        default=False, description="Whether subscription has authorized payment."
+    )
+    auth_order_id: Optional[UniqueId] = Field(
+        default=None, description="Order ID used for authentication attempts."
+    )
     validity: int = Field(
         ..., description="Validity period of the subscription in days."
     )
@@ -142,14 +177,17 @@ class Subscription(SoftDeletedEntity):
         default=False,
         description="Indicates whether the subscription includes a trial period.",
     )
-    trial_plan_id: Optional[str] = Field(
+    trial_plan_id: Optional[UniqueId] = Field(
         default=None, description="ID of the associated trial plan."
     )
-    trial_pricing_id: Optional[str] = Field(
+    trial_pricing_id: Optional[UniqueId] = Field(
         default=None, description="ID of the trial plan pricing."
     )
     trial_validity: Optional[int] = Field(
         default=None, description="Validity of the trial period in days."
+    )
+    convertion_order_id: Optional[UniqueId] = Field(
+        default=None, description="Order ID for converting trial to paid subscription."
     )
     status_id: int = Field(
         default=SubscriptionStatus.CREATED.value,
@@ -198,26 +236,10 @@ class Subscription(SoftDeletedEntity):
     fee_percentage: Optional[float] = Field(
         default=None, description="Percentage-based service fee, if applicable."
     )
-    has_auth_payment: bool = Field(
-        default=False, description="Whether subscription has authorized payment."
-    )
+
     error_detail: Optional[str] = Field(
         default=None,
         description="Details of any errors associated with the subscription.",
-    )
-    created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp when the subscription record was created.",
-    )
-    created_by: UniqueId = Field(
-        ..., description="Identifier of the user who created the subscription record."
-    )
-    modified_at: Optional[datetime] = Field(
-        default=None, description="Timestamp of the last modification."
-    )
-    modified_by: Optional[UniqueId] = Field(
-        default=None,
-        description="Identifier of the user who last modified the subscription record.",
     )
 
     @property
@@ -312,7 +334,9 @@ class Subscription(SoftDeletedEntity):
         )
 
         self.current_started_at = (
-            datetime.fromtimestamp(timestamp=rzp.get("current_start", 0), tz=timezone.utc)
+            datetime.fromtimestamp(
+                timestamp=rzp.get("current_start", 0), tz=timezone.utc
+            )
             if rzp.get("current_start")
             else None
         )
@@ -344,7 +368,7 @@ class Subscription(SoftDeletedEntity):
         self.remaining_count = int(rzp.get("remaining_count", self.remaining_count))
         self.payment_method = PaymentMethod.from_rzp(rzp.get("payment_method"))
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
         """Field constants for database operations or references."""
 
         USER_ID = "UserId"
@@ -354,7 +378,7 @@ class Subscription(SoftDeletedEntity):
         PLAN_ID = "PlanId"
         PRICING_ID = "PricingId"
         GATEWAY_ID = "GatewayId"
-        EXTERNAL_ID = "ExternalId"
+        GATEWAY_SUBSCRIPTION_ID = "GatewaySubscriptionId"
         MANAGE_TYPE_ID = "ManageTypeId"
         BILLING_CYCLE_COUNT = "BillingCycleCount"
         STARTED_AT = "StartedAt"
@@ -364,12 +388,15 @@ class Subscription(SoftDeletedEntity):
         ENDED_AT = "EndedAt"
         CHARGED_AT = "ChargedAt"
         AUTH_ATTEMPTS = "AuthAttempts"
+        HAS_AUTH_PAYMENT = "HasAuthPayment"
+        AUTH_ORDER_ID = "AuthOrderId"
         VALIDITY = "Validity"
         BUFFER_VALIDITY = "BufferValidity"
         HAS_TRIAL = "HasTrial"
         TRIAL_PLAN_ID = "TrialPlanId"
         TRIAL_PRICING_ID = "TrialPricingId"
         TRIAL_VALIDITY = "TrialValidity"
+        CONVERTION_ORDER_ID = "ConvertionOrderId"
         STATUS_ID = "StatusId"
         PAID_COUNT = "PaidCount"
         HAS_SCHEDULED_CHANGES = "HasScheduledChanges"
@@ -379,99 +406,144 @@ class Subscription(SoftDeletedEntity):
         PAYMENT_METHOD_DETAIL = "PaymentMethodDetail"
         MAX_AMOUNT_LIMIT = "MaxAmountLimit"
         TAX_TYPE_ID = "TaxTypeId"
+        APPLIED_TAXES = "AppliedTaxes"
         FEE_TYPE_ID = "FeeTypeId"
         FEE_APPLIED_TYPE_ID = "FeeAppliedTypeId"
         FEE_PRICE = "FeePrice"
         FEE_PERCENTAGE = "FeePercentage"
         ERROR_DETAIL = "ErrorDetail"
-        CREATED_AT = "CreatedAt"
-        CREATED_BY = "CreatedBy"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
 
 
 class SubscriptionExtendedAttribute(BaseExtendedAttribute):
-    """Model representing extended attributes for a product."""
+    """Model representing extended attributes for a subscription."""
 
     __collection__ = "subscriptionextendedattributes"
 
     class Keys:
-        RAZORPAY_SUBSCRIPTION_ID = "RazorpaySubscriptionId"  # gateway subsription id
-        RAZORPAY_SUBSCRIPTION_PLAN_ATTRIBUTE_ID = "RazorpaySubscriptionPlanAttributeId"
         RAZORPAY_ADDON_ITEM_ATTRIBUTE_ID = "RazorpayAddonItemAttributeId"
+        RAZORPAY_SUBSCRIPTION_PLAN_ATTRIBUTE_ID = "RazorpaySubscriptionPlanAttributeId"
         RAZORPAY_SUBSCRIPTION_AUTH_PAYMENT_ID = "RazorpaySubscriptionAuthPaymentId"
 
 
-class SubscriptionNote(SoftDeletedEntity):
-    """Model representing notes for a subscription."""
+class SubscriptionEventType(Enum):
+    """
+    Enum representing different types of subscription-related events.
 
-    __collection__ = "subscriptionnotes"
+    Attributes:
+        SUBSCRIPTION_CREATED (int): Subscription created in the system (value=100).
+        SUBSCRIPTION_ACTIVATED (int): Subscription activated and billing started (value=101).
+        SUBSCRIPTION_AUTHENTICATED (int): Subscription authenticated with payment method (value=102).
+        SUBSCRIPTION_CHARGED (int): Successful billing charge processed (value=103).
+        SUBSCRIPTION_CHARGE_FAILED (int): Billing charge attempt failed (value=104).
+        SUBSCRIPTION_PAUSED (int): Subscription temporarily paused (value=105).
+        SUBSCRIPTION_RESUMED (int): Subscription resumed from paused state (value=106).
+        SUBSCRIPTION_CANCELLED (int): Subscription cancelled by user or system (value=107).
+        SUBSCRIPTION_EXPIRED (int): Subscription expired and billing stopped (value=108).
+        SUBSCRIPTION_COMPLETED (int): Subscription completed all billing cycles (value=109).
+        SUBSCRIPTION_HALTED (int): Subscription halted due to payment issues (value=110).
+        SUBSCRIPTION_UPDATED (int): Subscription plan or details updated (value=111).
+        TRIAL_STARTED (int): Trial period started for subscription (value=200).
+        TRIAL_ENDED (int): Trial period ended for subscription (value=201).
+        TRIAL_CONVERTED (int): Trial converted to paid subscription (value=202).
+        PAYMENT_METHOD_UPDATED (int): Payment method changed for subscription (value=300).
+        PAYMENT_METHOD_FAILED (int): Payment method validation failed (value=301).
+        PLAN_CHANGED (int): Subscription plan upgraded or downgraded (value=400).
+        PLAN_SCHEDULED (int): Plan change scheduled for future billing cycle (value=401).
+        INVOICE_GENERATED (int): Invoice generated for billing cycle (value=500).
+        INVOICE_PAID (int): Invoice successfully paid (value=501).
+        INVOICE_FAILED (int): Invoice payment failed (value=502).
+    """
 
+    # Subscription Lifecycle Events (100+)
+    SUBSCRIPTION_CREATED = 100
+    SUBSCRIPTION_ACTIVATED = 101
+    SUBSCRIPTION_AUTHENTICATED = 102
+    SUBSCRIPTION_CHARGED = 103
+    SUBSCRIPTION_CHARGE_FAILED = 104
+    SUBSCRIPTION_PAUSED = 105
+    SUBSCRIPTION_RESUMED = 106
+    SUBSCRIPTION_CANCELLED = 107
+    SUBSCRIPTION_EXPIRED = 108
+    SUBSCRIPTION_COMPLETED = 109
+    SUBSCRIPTION_HALTED = 110
+    SUBSCRIPTION_UPDATED = 111
+
+    # Trial Events (200+)
+    TRIAL_STARTED = 200
+    TRIAL_ENDED = 201
+    TRIAL_CONVERTED = 202
+
+    # Payment Method Events (300+)
+    PAYMENT_METHOD_UPDATED = 300
+    PAYMENT_METHOD_FAILED = 301
+
+    # Plan Events (400+)
+    PLAN_CHANGED = 400
+    PLAN_SCHEDULED = 401
+
+    # Billing Events (500+)
+    INVOICE_GENERATED = 500
+    INVOICE_PAID = 501
+    INVOICE_FAILED = 502
+
+
+class SubscriptionEvent(SoftDeletedEntity):
+    """Represents an event associated with a subscription, including its type, description, visibility, and metadata."""
+
+    __collection__ = "subscriptionevents"
+
+    type_id: int = Field(
+        ..., description="Type of the event as defined in SubscriptionEventType."
+    )
     subscription_id: UniqueId = Field(
         ..., description="Unique identifier of the associated subscription."
     )
-    subscription_status_id: int = Field(
-        ..., description="Current status of the subscription when the note was created."
-    )
-    title: str = Field(
-        ..., description="Short title summarizing the content of the note."
-    )
     description: Optional[str] = Field(
-        default=None,
-        description="Detailed information about the note, providing more context.",
+        default=None, description="Short description or message describing the event."
     )
     visibility_id: int = Field(
-        default=Visibility.DRAFT.value,
-        description="Visibility level of the note (e.g., Draft, Public).",
+        default=Visibility.PUBLIC.value,
+        description="Visibility of the event (e.g., Internal, Public).",
     )
-    remarks: Optional[List[str]] = Field(
+    metadata: Optional[Dict[str, Any]] = Field(
         default=None,
-        description="Additional information or internal comments about the note.",
-    )
-    extras: Optional[Dict[str, Any]] = Field(
-        default=None, description="Extras data regarding this note."
+        description="Additional metadata or context for the event.",
     )
     created_at: datetime = Field(
         default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp of when the note was created.",
+        description="Timestamp when the event was created.",
     )
-    created_by: str = Field(
-        ..., description="User ID of the person who created the note."
-    )
-    is_active: bool = Field(
-        default=True,
-        description="Indicates if the note is currently active and visible.",
+    created_by: UniqueId = Field(
+        ..., description="Identifier of the user or system that created the event."
     )
 
     @property
-    def subscription_status(self) -> SubscriptionStatus:
-        """Get the current subscription status as an enum."""
-        return SubscriptionStatus(self.subscription_status_id)
+    def type(self) -> SubscriptionEventType:
+        """Gets the current event type as a SubscriptionEventType enum."""
+        return SubscriptionEventType(self.type_id)
 
-    @subscription_status.setter
-    def subscription_status(self, status: SubscriptionStatus) -> None:
-        """Set the subscription status using the enum."""
-        self.subscription_status_id = status.value
+    @type.setter
+    def type(self, _type: SubscriptionEventType):
+        """Sets the event type using a SubscriptionEventType enum."""
+        self.type_id = _type.value
 
     @property
     def visibility(self) -> Visibility:
-        """Get the current visibility status as an enum."""
+        """Gets the current visibility status as a Visibility enum."""
         return Visibility(self.visibility_id)
 
     @visibility.setter
-    def visibility(self, visibility: Visibility) -> None:
-        """Set the visibility status using the enum."""
-        self.visibility_id = visibility.value
+    def visibility(self, _visibility: Visibility):
+        """Sets the visibility status using a Visibility enum."""
+        self.visibility_id = _visibility.value
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F):
         """Field constants for database operations or references."""
 
         SUBSCRIPTION_ID = "SubscriptionId"
-        SUBSCRIPTION_STATUS_ID = "SubscriptionStatusId"
-        TITLE = "Title"
+        TYPE_ID = "TypeId"
         DESCRIPTION = "Description"
         VISIBILITY_ID = "VisibilityId"
-        REMARKS = "Remarks"
+        METADATA = "Metadata"
         CREATED_AT = "CreatedAt"
         CREATED_BY = "CreatedBy"
-        IS_ACTIVE = "IsActive"

@@ -1,3 +1,4 @@
+from datetime import datetime
 from enum import Enum
 from re import compile as re_compile
 from hashlib import sha1 as hashlib_sha1
@@ -13,23 +14,37 @@ from typing import (
     get_args,
     get_origin,
 )
+from bson import ObjectId
+from typing_extensions import Annotated
 from pydantic.alias_generators import to_camel, to_snake
 from pydantic import (
+    AfterValidator,
     BaseModel,
     ConfigDict,
     AliasGenerator,
     Field,
+    PlainSerializer,
     PrivateAttr,
     model_validator,
 )
+from logging import getLogger
 
-from ..core.utils import parse_enum
-from ..core.logging import get_logger
+from ..core.utils import parse_enum, validate_timestamp
 from ..core.cache import CacheKey, ICacheStore, DEFAULT_CACHE_TIME
-from ..core.base import TokenCodec
-from ..schemas.enums import SortingOrder
+from ..core.base import TokenCodec, UniqueId
+from .enums import SortingOrder
 
-_LOGGER = get_logger(__name__)
+_LOGGER = getLogger(__name__)
+
+UnixTimestamp = Annotated[
+    datetime,
+    AfterValidator(validate_timestamp),
+    PlainSerializer(
+        lambda v: v.isoformat().replace("+00:00", "Z"),
+        return_type=str,
+        when_used="json",
+    ),
+]
 
 
 class BaseRequestModel(BaseModel):
@@ -65,6 +80,7 @@ class BaseRequestModel(BaseModel):
     model_config = ConfigDict(
         populate_by_name=True,
         from_attributes=True,
+        arbitrary_types_allowed=True,
         alias_generator=AliasGenerator(
             validation_alias=to_camel, serialization_alias=to_snake
         ),
@@ -81,7 +97,7 @@ class BaseRequestModel(BaseModel):
         origin = get_origin(typ)
         args = get_args(typ)
 
-        # Direct Enum
+        # Direct Enum - supports integer values, string names, and enum instances
         if enum_cls := cls._get_enum(typ):
             return parse_enum(enum_cls, value)
 
@@ -342,6 +358,9 @@ class PaginatedTokenModel(BaseModel):
         _payload[self._token_page_key] = self.page
         return TokenCodec().encode_token(_payload)
 
+    def model_post_init(self, context: Any) -> None:
+        super().model_post_init(context)
+
 
 class CacheableModel(BaseModel):
     """
@@ -357,7 +376,7 @@ class CacheableModel(BaseModel):
     """
 
     __cache_key__: str = __qualname__
-    _PLACEHOLDER_REGEX = re_compile(r"(?<!{)\{(\d+)}(?!})")
+    _PLACEHOLDER_REGEX = re_compile(r"(?<!{)\{(\d+)\}(?!})")
 
     _cache_key: CacheKey = PrivateAttr(default=CacheKey("Response", ["Response"]))
     _cache_key_fields: Optional[List[str]] = PrivateAttr(default=None)
@@ -638,6 +657,8 @@ class CacheableModel(BaseModel):
         if key := getattr(self, "__cache_key__", None):
             self.set_cache_key(key=key, prefixes=[key])
 
+        _LOGGER.debug("[CacheableModel] __cache_key__: %s", self.__cache_key__)
+
 
 class SortingModel(BaseModel):
     """
@@ -674,10 +695,10 @@ class ByIdModel(BaseModel):
       - Provides an `id` property for safe, validated get/set access.
     """
 
-    _id: Optional[str] = PrivateAttr(None)
+    _id: Optional[Union[str, UniqueId]] = PrivateAttr(None)
 
     @property
-    def id(self) -> str:
+    def id(self) -> Union[str, UniqueId]:
         """
         Get the entity ID.
 
@@ -692,7 +713,7 @@ class ByIdModel(BaseModel):
         return self._id
 
     @id.setter
-    def id(self, id: str) -> None:
+    def id(self, id: Union[str, UniqueId]) -> None:
         """
         Set the entity ID with validation.
 
@@ -702,10 +723,15 @@ class ByIdModel(BaseModel):
         Raises:
           ValueError: If the ID is not a string or not exactly 24 characters.
         """
-        if not isinstance(id, str):
-            raise ValueError("ID must be a string.")
-        if len(id) != 24:
+        if not id:
+            raise ValueError("ID cannot be null or empty.")
+
+        if not isinstance(id, (str, UniqueId, ObjectId)):
+            raise ValueError("ID must be a string or UniqueId.")
+
+        if isinstance(id, str) and len(id) != 24:
             raise ValueError("ID must be exactly 24 characters.")
+
         self._id = id
 
 
@@ -780,6 +806,9 @@ class ByLanguageIdModel(BaseModel):
         """
         return self._language_id is not None
 
+    def model_post_init(self, context: Any) -> None:
+        super().model_post_init(context)
+
 
 class ByLanguageIdCacheableModel(ByLanguageIdModel, CacheableModel):
     """
@@ -800,3 +829,55 @@ class ByLanguageIdCacheableModel(ByLanguageIdModel, CacheableModel):
             resolver=lambda: self.language_id if self.has_valid_language_id() else None,
             resolver_hased=True,
         )
+
+
+class CampaignTrackingModel(BaseModel):
+    """Model representing campaign tracking parameters."""
+
+    source: str = Field(
+        ..., max_length=255, description="Traffic source, e.g., google, newsletter"
+    )
+    medium: Optional[str] = Field(
+        default=None,
+        max_length=255,
+        description="Marketing medium, e.g., cpc, email, social",
+    )
+    campaign: Optional[str] = Field(
+        default=None, max_length=255, description="Name of the campaign"
+    )
+    term: Optional[str] = Field(
+        default=None, max_length=255, description="Paid search keyword (if applicable)"
+    )
+    content: Optional[str] = Field(
+        default=None, max_length=255, description="Ad variation or link identifier"
+    )
+    fbclid: Optional[str] = Field(
+        default=None,
+        max_length=100,
+        description="Facebook Click Identifier (if applicable)",
+    )
+    gclid: Optional[str] = Field(
+        default=None,
+        max_length=100,
+        description="Google Click Identifier (if applicable)",
+    )
+    referral: Optional[str] = Field(
+        default=None, max_length=2083, description="Referrer URL (if applicable)"
+    )
+
+    def generate_tracked_url(self, base_url: str) -> str:
+        """
+        Builds a complete URL string with all tracking parameters appended.
+        """
+        params = {
+            "utm_source": self.source,
+            "utm_medium": self.medium,
+            "utm_campaign": self.campaign,
+            "utm_term": self.term,
+            "utm_content": self.content,
+            "fbclid": self.fbclid,
+            "gclid": self.gclid,
+            "referral": self.referral,
+        }
+        query = "&".join(f"{k}={v}" for k, v in params.items() if v is not None)
+        return f"{base_url}?{query}"

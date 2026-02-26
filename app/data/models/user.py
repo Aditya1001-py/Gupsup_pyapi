@@ -1,23 +1,22 @@
-from dataclasses import dataclass, field
-from dataclasses_json import LetterCase, dataclass_json
+from enum import Enum
 from pydantic import Field
-from typing import List, Optional
-from datetime import datetime, timezone
+from typing import Dict, List, Optional
+from datetime import datetime
+
 from .base import (
+    BaseEntity,
     SoftDeletedEntity,
-    RemoteEnvironment,
+    RequestEnvironment,
     BaseExtendedAttribute,
+    AuditableEntity,
     EntityBaseModel,
 )
-from ...schemas.enums import AuthProvider, PasswordFormat
+from ...schemas.enums import AuthProvider, Gender
 from ...core.base import UniqueId
-
-POSTER_TEMPLATE_DETAIL_SET = {"NAME", "DESIGNATION"}
-POSTER_TEMPLATE_CONTACT_SET = {"PHONE", "EMAIL"}
-POSTER_TEMPLATE_SOCIAL_SET = {"FACEBOOK", "YOUTUBE", "INSTAGRAM", "TWITTER"}
+from ...core.utils import datetime_now
 
 
-class User(SoftDeletedEntity):
+class User(SoftDeletedEntity, AuditableEntity):
     """Model representing a User with account, contact, and security information."""
 
     __collection__ = "users"
@@ -33,8 +32,8 @@ class User(SoftDeletedEntity):
         default=None, description="Phone number of the user."
     )
     email_id: Optional[str] = Field(default=None, description="Email ID of the user.")
-    api_enabled: bool = Field(
-        default=False, description="Indicates if API access is enabled for the user."
+    gender_id: Optional[int] = Field(
+        default=None, description="Numeric value representing the user's gender."
     )
     two_factor_enabled: bool = Field(
         default=False, description="Indicates if two-factor authentication is enabled."
@@ -62,19 +61,6 @@ class User(SoftDeletedEntity):
     security_stamp: str = Field(
         ..., description="Security stamp for tracking security changes."
     )
-    created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp when the user was created.",
-    )
-    created_by: str = Field(
-        ..., description="Identifier of the user who created this user."
-    )
-    modified_at: Optional[datetime] = Field(
-        default=None, description="Timestamp when the user was last modified."
-    )
-    modified_by: Optional[str] = Field(
-        default=None, description="Identifier of the user who last modified this user."
-    )
     is_active: bool = Field(
         default=True, description="Indicates if the user is currently active."
     )
@@ -82,8 +68,20 @@ class User(SoftDeletedEntity):
         default=False, description="Indicates if the user is read-only."
     )
 
-    class Fields(SoftDeletedEntity.Fields):
-        """Static fields representing field names in PascalCase for the User model."""
+    @property
+    def gender(self) -> Optional[Gender]:
+        """Returns the gender as a Gender enum, if set."""
+        if self.gender_id is not None:
+            return Gender(self.gender_id)
+        return None
+
+    @gender.setter
+    def gender(self, _gender: Optional[Gender] = None):
+        """Sets the gender using a Gender enum."""
+        self.gender_id = _gender.value if _gender is not None else None
+
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
+        """Database field names for User model."""
 
         USERNAME = "Username"
         FIRST_NAME = "FirstName"
@@ -92,100 +90,66 @@ class User(SoftDeletedEntity):
         DIALCODE = "Dialcode"
         PHONE_NUMBER = "PhoneNumber"
         EMAIL_ID = "EmailId"
-        API_ENABLED = "ApiEnabled"
+        GENDER_ID = "GenderId"
         TWO_FACTOR_ENABLED = "TwoFactorEnabled"
         LOCKOUT_END_AT = "LockoutEndAt"
         LOCKOUT_ENABLED = "LockoutEnabled"
-        FORGOT_PASSWORD_ATTEMPTES = "ForgotPasswordAttempts"
+        ACCESS_FAILED_COUNT = "AccessFailedCount"
+        FORGOT_PASSWORD_ATTEMPTS = "ForgotPasswordAttempts"
         FORGOT_PASSWORD_LOCK_UNTIL = "ForgotPasswordLockUntil"
         FORGOT_PASSWORD_LOCKED = "ForgotPasswordLocked"
-        ACCESS_FAILED_COUNT = "AccessFailedCount"
         SECURITY_STAMP = "SecurityStamp"
-        CREATED_AT = "CreatedAt"
-        CREATED_BY = "CreatedBy"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
         IS_ACTIVE = "IsActive"
         IS_READ_ONLY = "IsReadOnly"
 
 
-class UserRole(SoftDeletedEntity):
+class UserRole(SoftDeletedEntity, AuditableEntity):
     """Model representing a user-role claim, linking a user to a role in the system."""
 
     __collection__ = "userroles"
 
     user_id: UniqueId = Field(
-        ..., description="Identifier of the user associated with the role."
+        ..., description="ObjectId of the user associated with the role."
     )
     role_id: UniqueId = Field(
-        ..., description="Identifier of the role associated with the user."
+        ..., description="ObjectId of the role associated with the user."
     )
     is_read_only: bool = Field(
         default=False, description="Indicates if the user-role claim is read-only."
     )
-    created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp when the user-role claim was created.",
-    )
-    created_by: str = Field(
-        ..., description="Identifier of the user who created the user-role claim."
-    )
-    modified_at: Optional[datetime] = Field(
-        default=None,
-        description="Timestamp when the user-role claim was last modified, if any.",
-    )
-    modified_by: Optional[str] = Field(
-        default=None,
-        description="Identifier of the user who last modified the user-role claim, if any.",
-    )
 
-    class Fields(SoftDeletedEntity.Fields):
-        """Static fields representing field names in PascalCase for the UserRole model."""
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
+        """Database field names for UserRole model."""
 
         USER_ID = "UserId"
         ROLE_ID = "RoleId"
         IS_READ_ONLY = "IsReadOnly"
-        CREATED_AT = "CreatedAt"
-        CREATED_BY = "CreatedBy"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
 
 
-class UserClaim(SoftDeletedEntity):
+class UserClaim(SoftDeletedEntity, AuditableEntity):
     """Model representing an UserClaim."""
 
     __collection__ = "userclaims"
 
-    user_id: UniqueId = Field(..., description="Entity identifier associated with the claim")
-    claim_id: UniqueId = Field(..., description="Claim identifier")
-    created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp when the claim was created",
+    user_id: UniqueId = Field(
+        ..., description="ObjectId of the user associated with the claim."
     )
-    created_by: str = Field(..., description="Identifier for the creator of the claim")
-    modified_at: Optional[datetime] = Field(
-        default=None, description="Timestamp when the claim was last modified, if any"
-    )
-    modified_by: Optional[str] = Field(
-        default=None, description="Identifier for the last modifier, if any"
-    )
+    claim_id: UniqueId = Field(..., description="ObjectId of the claim.")
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
+        """Database field names for UserClaim model."""
+
         USER_ID = "UserId"
         CLAIM_ID = "ClaimId"
-        CREATED_AT = "CreatedAt"
-        CREATED_BY = "CreatedBy"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
 
 
-class UserLogin(SoftDeletedEntity):
+class UserLogin(SoftDeletedEntity, AuditableEntity):
     """Model representing a user's login information."""
 
     __collection__ = "userlogins"
 
     user_id: UniqueId = Field(
-        ..., description="Entity identifier associated with the user login."
+        ..., description="ObjectId of the user associated with the login."
     )
     provider_id: int = Field(
         default=AuthProvider.DEFAULT.value,
@@ -194,26 +158,15 @@ class UserLogin(SoftDeletedEntity):
     provider_key: str = Field(
         ..., description="Unique key from the authentication provider for the user."
     )
+    external_id: Optional[str] = Field(
+        default=None, description="External identifier from the auth provider."
+    )
     terms_ip: str = Field(
         ..., description="IP address of the user when they accepted the terms."
     )
-    remote_environment: RemoteEnvironment = Field(
-        default_factory=lambda: RemoteEnvironment(ip_address="0.0.0.0"),
+    request_environment: RequestEnvironment = Field(
+        default_factory=lambda: RequestEnvironment(ip_address="0.0.0.0"),
         description="Environment details of the client associated with this login.",
-    )
-    created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp when the login record was created.",
-    )
-    created_by: str = Field(
-        ..., description="Identifier for the creator of the login record."
-    )
-    modified_at: Optional[datetime] = Field(
-        default=None,
-        description="Timestamp when the login record was last modified, if any.",
-    )
-    modified_by: Optional[str] = Field(
-        default=None, description="Identifier for the last modifier, if any."
     )
     is_active: bool = Field(
         default=True, description="Indicates if the login is currently active."
@@ -227,53 +180,53 @@ class UserLogin(SoftDeletedEntity):
     def provider(self, _provider: AuthProvider):
         self.provider_id = _provider.value
 
-    class Fields(SoftDeletedEntity.Fields):
-        """Static fields representing field names in PascalCase for the UserLogin model."""
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
+        """Database field names for UserLogin model."""
 
         USER_ID = "UserId"
         PROVIDER_ID = "ProviderId"
         PROVIDER_KEY = "ProviderKey"
+        EXTERNAL_ID = "ExternalId"
         TERMS_IP = "TermsIp"
-        REMOTE_ENVIRONMENT = "RemoteEnvironment"
-        CREATED_AT = "CreatedAt"
-        CREATED_BY = "CreatedBy"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
+        REQUEST_ENVIRONMENT = "RequestEnvironment"
         IS_ACTIVE = "IsActive"
 
 
-class UserPassword(SoftDeletedEntity):
+class PasswordFormat(Enum):
+    """
+    Enum representing the format in which a password is stored.
+
+    Attributes:
+        CLEAR (int): Plain text password (value 100).
+        HASHED (int): Password stored as a secure hash (value 200).
+        ENCRYPTED (int): Password stored in encrypted form (value 201).
+    """
+
+    CLEAR = 100
+    HASHED = 200
+    ENCRYPTED = 201
+
+
+class UserPassword(SoftDeletedEntity, AuditableEntity):
     """Model representing a user's password information."""
 
     __collection__ = "userpasswords"
 
     user_id: UniqueId = Field(
-        ..., description="Identifier of the user associated with this password entry."
+        ..., description="ObjectId of the user associated with this password entry."
     )
     password: str = Field(
         ..., description="The stored password value (clear, hashed, or encrypted)."
     )
     password_format_id: int = Field(
-        default=PasswordFormat.CLEAR,
+        default=PasswordFormat.CLEAR.value,
         description="Numeric value representing the format used to store the password.",
     )
     password_salt: Optional[str] = Field(
         default=None, description="Optional salt used for hashing the password."
     )
-    created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp indicating when the password was created.",
-    )
-    created_by: str = Field(
-        ..., description="Identifier of the user or system that created this record."
-    )
-    modified_at: Optional[datetime] = Field(
-        default=None,
-        description="Timestamp indicating the last modification time, if applicable.",
-    )
-    modified_by: Optional[str] = Field(
-        default=None,
-        description="Identifier of the user or system that last modified this record.",
+    is_active: bool = Field(
+        default=True, description="Indicates if the password is currently active."
     )
 
     @property
@@ -290,17 +243,29 @@ class UserPassword(SoftDeletedEntity):
         """
         self.password_format_id = _format.value
 
-    class F(SoftDeletedEntity.Fields):
-        """Static fields representing field names in PascalCase for the UserPassword model."""
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
+        """Database field names for UserPassword model."""
 
         USER_ID = "UserId"
         PASSWORD = "Password"
         PASSWORD_FORMAT_ID = "PasswordFormatId"
         PASSWORD_SALT = "PasswordSalt"
-        CREATED_AT = "CreatedAt"
-        CREATED_BY = "CreatedBy"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
+        IS_ACTIVE = "IsActive"
+
+
+class UserSignupStage(Enum):
+    """
+    Enum representing different stages of user signup.
+
+    Attributes:
+        STARTED (int): Signup process started (value=100).
+        GENDER_VERIFICATION (int): Gender verification stage (value=200).
+        COMPLETED (int): Signup process completed (value=500).
+    """
+
+    STARTED = 100
+    GENDER_VERIFICATION = 200
+    COMPLETED = 500
 
 
 class UserExtendedAttribute(BaseExtendedAttribute):
@@ -308,125 +273,162 @@ class UserExtendedAttribute(BaseExtendedAttribute):
     __collection__ = "userextendedattributes"
 
     class Keys:
-        IS_SIGNUP_COMPLETED = "IsSignupCompleted"
+        SIGNUP_STAGE = "SignupStage"
         SIGNUP_REFERRAL_CODE = "SigupReferralCode"
-        IS_PRIMARY_PHONE_HAS_WHATSAPP = "IsPrimaryPhoneHasWhatsApp"
-        IS_PRIMARY_EMAIL_VERIFIED = "IsPrimaryEmailVerified"
-        DESIGNATION = "Designation"
+        PRIMARY_PHONE_HAS_WHATSAPP = "IsPrimaryPhoneHasWhatsApp"
+        PRIMARY_EMAIL_VERIFIED = "IsPrimaryEmailVerified"
         PROFILE_DP = "ProfileDp"
+        LANGUAGE_ID = "LanguageId"
         ACTIVE_PROFILE_DP = "ActiveProfileDp"
-        GREETING_TEMPLATE_CONFIG = "GreetingTemplateConfig"
-        HAS_ACTIVE_PREMIUM_PLAN = "HasActivePremiumPlan"
-        POSTER_CONTENT_EMAIL_ID = "PosterContentEmailId"
-        POSTER_CONTENT_PHONE_NUMBER = "PosterContentPhoneNumber"
-        MIXPANEL_INITIALIZED = "MixpanelInitialized"
-        ACTIVE_LANGUAGE_ID = "ActiveLangaugeId"
+        LAST_SEEN_AT = "LastSeenAt"
+        AVERAGE_RATING = "AverageRating"
+        RATING_COUNT = "RatingCount"
 
-        class SocialMedia:
-            _GROUP = "SocialMedia"
-            FACEBOOK = "Facebook"
-            YOUTUBE = "YouTube"
-            INSTAGRAM = "Instagram"
-            TWITTER = "Twitter"
+        class SignupCampaign:
+            _GROUP = "SignupCampaign"
+            SOURCE = "Source"
+            MEDIUM = "Medium"
+            CAMPAIGN = "Campaign"
+            TERM = "Term"
+            CONTENT = "Content"
+            FBCLID = "FbClId"
+            GCLID = "GClId"
+            REFERRAL = "Referral"
 
 
-class UserPoliticalPartyTemplateConfig(EntityBaseModel):
-    template_id: Optional[UniqueId] = Field(
-        default=None, description="Identifier for the template, if any."
+class ProfileDp(EntityBaseModel):
+    """Model for storing profile display picture information."""
+
+    image_url: str = Field(
+        ..., description="Public URL of the user's profile display picture."
     )
-    active_details: List[str] = Field(
-        default_factory=list,
-        description="List of active details associated with the user's political party.",
-    )
-    active_contacts: List[str] = Field(
-        default_factory=list,
-        description="List of active contact IDs for the user's political party.",
-    )
-    active_social_links: List[str] = Field(
-        default_factory=list,
-        description="List of active social media link IDs for the user's political party.",
-    )
-
-    class Fields(SoftDeletedEntity.Fields):
-        """Static fields representing field names."""
-
-        TEMPLATE_ID = "TemplateId"
-        ACTIVE_DETAILS = "ActiveDetails"
-        ACTIVE_CONTACTS = "ActiveContacts"
-        ACTIVE_SOCIAL_LINKS = "ActiveSocialLinks"
-
-
-class UserPoliticalParty(SoftDeletedEntity):
-
-    __collection__ = "userparties"
-
-    user_id: UniqueId = Field(..., description="Identifier for the user.")
-    state_id: UniqueId = Field(..., description="Identifier for the state.")
-    district_id: Optional[UniqueId] = Field(
-        default=None, description="Identifier for the district, if any."
-    )
-    party_id: Optional[UniqueId] = Field(
-        default=None, description="Identifier for the party, if any."
-    )
-    leader_ids: List[UniqueId] = Field(
-        default_factory=list, description="List of leader IDs associated with the user."
-    )
-    template_configs: UserPoliticalPartyTemplateConfig = Field(
-        default_factory=UserPoliticalPartyTemplateConfig,
-        description="Configuration templates associated with the user's political party.",
-    )
-    is_primary: bool = Field(
+    is_custom: bool = Field(
         default=False,
-        description="Indicates if this is the user's primary political party.",
+        description="Indicates if the profile picture is a custom upload.",
+    )
+    avatar_id: Optional[str] = Field(
+        default=None, description="Identifier for the avatar used, if applicable."
+    )
+
+    class F:
+        """Database field names for ProfileDp model."""
+
+        IMAGE_URL = "ImageUrl"
+        IS_CUSTOM = "IsCustom"
+        AVATAR_ID = "AvatarId"
+
+
+class UserPresence(BaseEntity):
+    """Represents an online user's realtime presence (TTL-based)."""
+
+    __collection__ = "userpresences"
+
+    user_id: UniqueId = Field(
+        ...,
+        description="Unique identifier of the user.",
+    )
+    is_busy: bool = Field(
+        default=False,
+        description="Indicates whether the user is currently busy.",
+    )
+    is_expert: bool = Field(
+        default=False,
+        description="Indicates whether the user is an expert.",
+    )
+    expert_id: Optional[UniqueId] = Field(
+        default=None,
+        description="Expert ID if the user is an expert.",
+    )
+    expert_is_online: Optional[bool] = Field(
+        default=None,
+        description="Indicates whether the expert is currently online.",
+    )
+    expert_average_rating: Optional[float] = Field(
+        default=None,
+        description="Average rating of the expert (read projection).",
+    )
+    expert_rating_count: Optional[int] = Field(
+        default=None,
+        description="Total rating count of the expert.",
+    )
+    expert_expertise_ids: Optional[List[UniqueId]] = Field(
+        default=None,
+        description="List of expertise IDs if the user is an expert.",
+    )
+    expert_language_ids: Optional[List[UniqueId]] = Field(
+        default=None,
+        description="List of language IDs if the user is an expert.",
+    )
+    call_log_id: Optional[UniqueId] = Field(
+        default=None,
+        description="Current call log ID if the user is on a call.",
+    )
+    user_tag_ids: Optional[List[UniqueId]] = Field(
+        default=None,
+        description="List of user tag IDs associated with the user.",
+    )
+    user_average_rating: Optional[float] = Field(
+        default=None,
+        description="Average rating of the user (read projection).",
+    )
+    user_rating_count: Optional[int] = Field(
+        default=None,
+        description="Total rating count of the user.",
+    )
+    user_language_id: Optional[UniqueId] = Field(
+        default=None,
+        description="Language ID of the user (read projection).",
     )
     created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp when the record was created.",
+        default_factory=datetime_now,
+        description="Timestamp when the presence record was created.",
     )
-    created_by: str = Field(
-        ..., description="Identifier of the user who created this record."
+    last_seen_at: datetime = Field(
+        default_factory=datetime_now,
+        description="Heartbeat timestamp; used by TTL index.",
     )
-    modified_at: Optional[datetime] = Field(
-        default=None, description="Timestamp when the record was last modified, if any."
-    )
-    modified_by: Optional[str] = Field(
+    conversation_id: Optional[UniqueId] = Field(
         default=None,
-        description="Identifier of the user who last modified this record, if any.",
+        description="Active conversation ID the user is engaged in.",
     )
-    is_active: bool = Field(
-        default=True, description="Indicates if the record is currently active."
+    device_id: Optional[UniqueId] = Field(
+        default=None,
+        description="Identifier of the device associated with the presence.",
+    )
+    ip_address: Optional[str] = Field(
+        default=None,
+        description="IP address of the user device.",
+    )
+    device_ids: Optional[List[UniqueId]] = Field(
+        default=None,
+        description="List of device IDs associated with the user.",
+    )
+    ip_address_map: Optional[Dict[str, str]] = Field(
+        default=None,
+        description="Mapping of device IDs to their respective IP addresses.",
     )
 
-    class Fields(SoftDeletedEntity.Fields):
-        """Static fields representing field names."""
+    class F(BaseEntity.F):
+        """Database field names for UserPresence."""
 
         USER_ID = "UserId"
-        STATE_ID = "StateId"
-        DISTRICT_ID = "DistrictId"
-        PARTY_ID = "PartyId"
-        LEADER_IDS = "LeaderIds"
-        TEMPLATE_CONFIGS = "TemplateConfigs"
-        IS_PRIMARY = "IsPrimary"
+        IS_BUSY = "IsBusy"
+        IS_EXPERT = "IsExpert"
+        EXPERT_ID = "ExpertId"
+        EXPERT_IS_ONLINE = "ExpertIsOnline"
+        EXPERT_AVERAGE_RATING = "ExpertAverageRating"
+        EXPERT_RATING_COUNT = "ExpertRatingCount"
+        EXPERT_EXPERTISE_IDS = "ExpertExpertiseIds"
+        EXPERT_LANGUAGE_IDS = "ExpertLanguageIds"
+        CALL_LOG_ID = "CallLogId"
+        USER_TAG_IDS = "UserTagIds"
+        USER_AVERAGE_RATING = "UserAverageRating"
+        USER_RATING_COUNT = "UserRatingCount"
+        USER_LANGUAGE_ID = "UserLanguageId"
         CREATED_AT = "CreatedAt"
-        CREATED_BY = "CreatedBy"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
-        IS_ACTIVE = "IsActive"
-
-
-@dataclass_json(letter_case=LetterCase.CAMEL)  # type: ignore
-@dataclass
-class ProfileDpJsonModel:
-    image_url: str
-    is_bg_removed: bool = False
-    bg_color: Optional[str] = None
-
-
-@dataclass_json(letter_case=LetterCase.CAMEL)  # type: ignore
-@dataclass
-class PosterTemplateConfigJsonModel:
-    template_id: Optional[UniqueId]
-    active_details: List[str] = field(default_factory=list)
-    active_contacts: List[str] = field(default_factory=list)
-    active_social_links: List[str] = field(default_factory=list)
-
+        LAST_SEEN_AT = "LastSeenAt"
+        CONVERSATION_ID = "ConversationId"
+        DEVICE_ID = "DeviceId"
+        IP_ADDRESS = "IpAddress"
+        DEVICE_IDS = "DeviceIds"
+        IP_ADDRESS_MAP = "IpAddressMap"

@@ -2,9 +2,13 @@ from enum import Enum
 from typing import Any, Dict, List, Optional
 from pydantic import Field
 from datetime import datetime
-from ...core.utils import datetime_now
 from ...core.constants import OTP_RESEND_LIMIT
-from .base import SoftDeletedEntity, RemoteEnvironment
+from .base import (
+    SoftDeletedEntity,
+    RequestEnvironment,
+    AuditableEntity,
+    CampaignTracking,
+)
 from ...core.base import UniqueId
 
 
@@ -36,7 +40,7 @@ class OtpType(Enum):
     EMAIL = 101  # OTP sent via email
 
 
-class VerificationOtp(SoftDeletedEntity):
+class VerificationOtp(SoftDeletedEntity, AuditableEntity):
     """Model representing an OTP verification record with metadata and usage tracking."""
 
     __collection__ = "verificationotps"
@@ -48,11 +52,11 @@ class VerificationOtp(SoftDeletedEntity):
     )
     user_id: Optional[UniqueId] = Field(
         default=None,
-        description="Unique identifier of the user this OTP is associated with.",
+        description="ObjectId of the user this OTP is associated with.",
     )
     login_id: Optional[UniqueId] = Field(
         default=None,
-        description="Unique identifier referencing the UserLogin record associated with this OTP.",
+        description="ObjectId of the UserLogin record associated with this OTP.",
     )
     purpose_id: int = Field(
         default=OtpPurpose.AUTH.value,
@@ -68,7 +72,7 @@ class VerificationOtp(SoftDeletedEntity):
     email_id: Optional[str] = Field(
         default=None, description="User's email address if OTP is email-based."
     )
-    request_environment: RemoteEnvironment = Field(
+    request_environment: RequestEnvironment = Field(
         ..., description="Client environment data where the OTP was requested."
     )
     resend_limit: int = Field(
@@ -84,8 +88,8 @@ class VerificationOtp(SoftDeletedEntity):
     verified_at: Optional[datetime] = Field(
         default=None, description="Datetime when the OTP was verified."
     )
-    verify_environment: Optional[RemoteEnvironment] = Field(
-        default=None, description="Client environment from which OTP was verified."
+    verify_environment: Optional[RequestEnvironment] = Field(
+        default=None, description="Client environment data where the OTP was verified."
     )
     extras: Optional[Dict[str, Any]] = Field(
         default=None,
@@ -100,15 +104,11 @@ class VerificationOtp(SoftDeletedEntity):
     otp_send_reference_id: Optional[str] = Field(
         default=None, description="Reference ID returned when sending the OTP."
     )
-    created_at: datetime = Field(
-        default_factory=datetime_now, description="Timestamp of OTP creation."
+    referral_code: Optional[str] = Field(
+        default=None, description="Referral code used during OTP request, if any."
     )
-    created_by: str = Field(..., description="User or system who generated the OTP.")
-    modified_at: Optional[datetime] = Field(
-        default=None, description="Datetime of last OTP modification."
-    )
-    modified_by: Optional[str] = Field(
-        default=None, description="User or system who last modified the OTP."
+    campaign: Optional[CampaignTracking] = Field(
+        default=None, description="Campaign tracking information."
     )
 
     @property
@@ -122,12 +122,12 @@ class VerificationOtp(SoftDeletedEntity):
         return self.verified_at is not None and self.verified_at != datetime.min
 
     @property
-    def type(self) -> OtpType:
+    def otp_type(self) -> OtpType:
         """Returns the OTP delivery type as an enum."""
         return OtpType(self.type_id)
 
-    @type.setter
-    def type(self, _type: OtpType):
+    @otp_type.setter
+    def otp_type(self, _type: OtpType):
         """Sets the OTP type using an enum."""
         self.type_id = _type.value
 
@@ -156,8 +156,8 @@ class VerificationOtp(SoftDeletedEntity):
         dialcode = (self.dialcode or "").replace("+", "")
         return f"{dialcode}{self.phone_number or ''}"
 
-    class F(SoftDeletedEntity.Fields):
-        """Field constants for use in queries or indexes, matching attribute order and names."""
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
+        """Database field names for VerificationOtp model."""
 
         OTP = "Otp"
         TYPE_ID = "TypeId"
@@ -178,7 +178,5 @@ class VerificationOtp(SoftDeletedEntity):
         OTP_SEND_SUCCESS = "OtpSendSuccess"
         OTP_SEND_LOGS = "OtpSendLogs"
         OTP_SEND_REFERENCE_ID = "OtpSendReferenceId"
-        CREATED_AT = "CreatedAt"
-        CREATED_BY = "CreatedBy"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
+        REFERRAL_CODE = "ReferralCode"
+        CAMPAIGN = "Campaign"

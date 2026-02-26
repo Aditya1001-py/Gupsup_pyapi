@@ -7,6 +7,21 @@ from ..data.models.locker import Locker
 
 
 LOCK_KEY_PREFIXES = {
+    """
+    Predefined lock key prefixes for different business operations.
+    
+    Used to create consistent, namespaced lock keys for various system operations.
+    Format strings support string formatting with .format() method.
+    
+    Available prefixes:
+        - signup: For user registration operations (expects 2 parameters)
+        - phone: For phone number operations (expects 1 parameter)  
+        - email: For email operations (expects 1 parameter)
+        - subscription: For subscription operations (expects 1 parameter)
+        - enrollment: For enrollment operations (expects 1 parameter)
+        - payment: For payment processing operations (expects 1 parameter)
+        - order: For order processing operations (expects 1 parameter)
+    """
     "signup": "signup:{}:{}",
     "phone": "phone:{}",
     "email": "email:{}",
@@ -18,42 +33,135 @@ LOCK_KEY_PREFIXES = {
 
 
 class ILockerService(ABC):
+    """
+    Abstract interface for distributed locking service operations.
+
+    Provides methods to manage locks with expiration times to prevent indefinite blocking.
+    Supports both single and multiple key locking with automatic cleanup.
+    """
+
     @abstractmethod
     async def get_lock(self, key: str) -> Optional[Locker]:
+        """
+        Retrieves an existing lock by its unique key.
+
+        Args:
+            key (str): The unique identifier for the lock.
+
+        Returns:
+            Optional[Locker]: The lock entity if it exists, None otherwise.
+        """
         pass
 
     @abstractmethod
     async def remove_lock(self, key: str | List[str]) -> None:
+        """
+        Removes one or more locks by their keys.
+
+        Args:
+            key (str | List[str]): Single key string or list of keys to remove.
+        """
         pass
 
     @abstractmethod
     async def set_lock(self, key: str, expired_at: datetime) -> str:
+        """
+        Creates or updates a lock with specified expiration time.
+
+        Args:
+            key (str): The unique identifier for the lock.
+            expired_at (datetime): UTC timestamp when the lock should expire.
+
+        Returns:
+            str: The unique identifier of the created lock.
+        """
         pass
 
     @abstractmethod
     async def wait_till_timeout(self, locker: Locker) -> None:
+        """
+        Waits until the specified lock expires and then removes it.
+
+        Args:
+            locker (Locker): The lock entity containing expiration timestamp.
+        """
         pass
 
     @abstractmethod
     async def acquire(self, key: str, expire_secs: int = 30) -> "LockWrapper":
+        """
+        Acquires a single lock, waiting for existing lock to expire if needed.
+
+        Args:
+            key (str): The unique identifier for the lock.
+            expire_secs (int, optional): Lock expiration time in seconds. Defaults to 30.
+
+        Returns:
+            LockWrapper: Context manager for automatic lock cleanup.
+        """
         pass
 
     @abstractmethod
     async def acquire_multiple(
         self, keys: List[str], expire_secs: int = 30
     ) -> "LockWrapper":
+        """
+        Acquires multiple locks atomically, waiting for all existing locks to expire.
+
+        Args:
+            keys (List[str]): List of unique identifiers for the locks.
+            expire_secs (int, optional): Lock expiration time in seconds. Defaults to 30.
+
+        Returns:
+            LockWrapper: Context manager for automatic cleanup of all locks.
+
+        Raises:
+            Exception: If there is an error during the lock acquisition process.
+        """
         pass
 
 
 class LockWrapper:
+    """
+    Async context manager for automatic lock cleanup.
+
+    Provides automatic removal of locks when exiting the context,
+    ensuring locks are always released even if exceptions occur.
+
+    Attributes:
+        keys (List[str]): List of lock keys managed by this wrapper.
+        service (ILockerService): Service instance used for lock operations.
+    """
+
     def __init__(self, keys: str | List[str], service: ILockerService):
+        """
+        Initialize the lock wrapper with keys and service.
+
+        Args:
+            keys (str | List[str]): Single key or list of keys to manage.
+            service (ILockerService): Service instance for lock operations.
+        """
         self.keys = [keys] if isinstance(keys, str) else keys
         self.service = service
 
     async def __aenter__(self):
+        """
+        Enter the async context manager.
+
+        Returns:
+            LockWrapper: Self instance for use in 'async with' statements.
+        """
         return self
 
     async def __aexit__(self, exc_type, exc_value, traceback):
+        """
+        Exit the async context manager and clean up locks.
+
+        Args:
+            exc_type: Exception type if an exception occurred.
+            exc_value: Exception value if an exception occurred.
+            traceback: Traceback if an exception occurred.
+        """
         await self.service.remove_lock(self.keys)
 
 
@@ -78,56 +186,20 @@ class LockerService(ILockerService):
         self._locker_repo = locker_repo
 
     async def get_lock(self, key: str) -> Optional[Locker]:
-        """
-        Retrieves a lock based on the given key.
-
-        Args:
-          key (str): The unique identifier for the lock.
-
-        Returns:
-          Optional[Locker]: The `Locker` entity if it exists; otherwise, `None`.
-        """
-        _entity = await self._locker_repo.get_async_collection().find_one(
-            {Locker.Fields.KEY: key}
-        )
-        return self._locker_repo.to_entity(_entity)
+        return await self._locker_repo.find_one_async({Locker.F.KEY: key})
 
     async def remove_lock(self, key: str | List[str]) -> None:
-        """
-        Removes an existing lock by key.
-
-        Args:
-          key (str): The unique identifier for the lock to remove.
-        """
         keys = [key] if isinstance(key, str) else key
-        await self._locker_repo.delete_all_async(
-            {Locker.Fields.KEY: {"$in": keys}}, True
-        )
+        await self._locker_repo.delete_all_async({Locker.F.KEY: {"$in": keys}}, True)
 
     async def set_lock(self, key: str, expired_at: datetime) -> str:
-        """
-        Creates or updates a lock with a specified expiration time.
-
-        Args:
-          key (str): The unique identifier for the lock.
-          expired_at (datetime): The UTC timestamp when the lock should expire.
-
-        Returns:
-          str: The unique identifier for the created lock.
-        """
         await self.remove_lock(key)
         lock_id = await self._locker_repo.insert_async(
             Locker(key=key, expired_at=expired_at)
         )
-        return lock_id
+        return str(lock_id)
 
     async def wait_till_timeout(self, locker: Locker) -> None:
-        """
-        Waits until the specified lock's expiration time.
-
-        Args:
-          locker (Locker): The lock entity containing the expiration timestamp.
-        """
         datetime_now = datetime.now(timezone.utc)
         if locker.expired_at > datetime_now:
             wait_time = locker.expired_at - datetime_now
@@ -136,17 +208,6 @@ class LockerService(ILockerService):
         await self.remove_lock(locker.key)
 
     async def acquire(self, key: str, expire_secs: int = 30) -> LockWrapper:
-        """
-        Acquires a lock with a specified expiration time. If the lock already exists,
-        waits until it expires before acquiring it.
-
-        Args:
-          key (str): The unique identifier for the lock.
-          expire_secs (int): The number of seconds until the lock expires. Defaults to 30 seconds.
-
-        Returns:
-          str: The unique identifier of the newly acquired lock.
-        """
         locker = await self.get_lock(key)
         expired_at = datetime.now(timezone.utc) + timedelta(seconds=expire_secs)
         if locker:
@@ -157,23 +218,8 @@ class LockerService(ILockerService):
     async def acquire_multiple(
         self, keys: List[str], expire_secs: int = 30
     ) -> LockWrapper:
-        """
-        Acquires locks for a list of keys. This function will check if any existing locks
-        are present for the provided keys, determine the maximum expiration time,
-        wait until that time, and then set new expiration times for all locks.
-
-        Args:
-          keys (List[str]): A list of keys for which the locks are to be acquired.
-          expire_secs (int, optional): The expiration time for each lock in seconds. Defaults to 30 seconds.
-
-        Returns:
-          str: A concatenated string of the generated lock IDs.
-
-        Raises:
-          Exception: Raises an exception if there is an error during the lock acquisition process.
-        """
         lockers = await self._locker_repo.get_all_async(
-            func=lambda x: {**x, Locker.Fields.KEY: {"$in": keys}},
+            {Locker.F.KEY: {"$in": keys}},
             include_deleted=False,
         )
         if lockers:

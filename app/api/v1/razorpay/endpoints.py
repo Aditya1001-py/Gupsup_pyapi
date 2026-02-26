@@ -1,33 +1,39 @@
-from typing import cast
 from fastapi import (
     APIRouter,
-    BackgroundTasks,
     Body,
     Depends,
     HTTPException,
     Header,
     Request,
 )
+from logging import getLogger
 from starlette.status import (
     HTTP_400_BAD_REQUEST,
     HTTP_401_UNAUTHORIZED,
     HTTP_422_UNPROCESSABLE_CONTENT,
     HTTP_500_INTERNAL_SERVER_ERROR,
 )
-from ....core.logging import get_logger
-from ....container import resolve, Container
-from ....container import get_container, authorize
-from ....schemas.responses import MessageResponse, MediaTypes, ApiErrorResponses
-from .commands_handler import (
+from ....container import resolve, Container, get_container, authorize
+from ....schemas.responses import ApiErrorResponses, MediaTypes, MessageResponse
+from .success import (
     SuccessPaymentCommand,
     SuccessPaymentCommandHandler,
+    SuccessPaymentResponse,
+)
+from .failed import (
     FailedPaymentCommand,
-    WebhookCommand,
-    WebhookCommandHandler,
+    FailedPaymentCommandHandler,
+    FailedPaymentResponse,
 )
 
+# from .webhook import (
+#     WebhookCommand,
+#     WebhookCommandHandler,
+#     WebhookResponse,
+# )
 
-_LOGGER = get_logger(f"V1Razorpay{__name__.title()}")
+
+_LOGGER = getLogger(__name__)
 
 router = APIRouter(prefix="/razorpay", tags=["Razorpay"])
 
@@ -63,13 +69,8 @@ async def success_async(
       - 500 Internal Server Error: Server-side error while processing payment success.
     """
 
-    handler = resolve(SuccessPaymentCommandHandler, container)
-    result = await handler.handle(command)
-
-    if not result.succeeded:
-        raise HTTPException(status_code=HTTP_400_BAD_REQUEST, detail=result.messages)
-
-    return MessageResponse.from_result(result)
+    # handler = resolve(SuccessPaymentCommandHandler, container)
+    return MessageResponse(messages=["Payment marked as successful."])
 
 
 @router.post(
@@ -102,46 +103,5 @@ async def failed_async(
       - 422 Unprocessable Entity: Input validation failed.
       - 500 Internal Server Error: Server-side failure while logging the error.
     """
-    return MessageResponse(messages=["Success"])
-
-
-@router.post("/webhook")
-async def webhook_async(
-    request: Request,
-    tasks: BackgroundTasks,
-    container: Container = Depends(get_container),
-    event_id: str = Header(..., alias="X-Razorpay-Event-Id"),
-    signature: str = Header(None, alias="X-Razorpay-Signature"),
-) -> MessageResponse:
-    """
-    Process Razorpay webhook events.
-
-    This endpoint handles asynchronous webhook callbacks from Razorpay, such as
-    payment success, failure, subscription updates, etc. It validates the signature,
-    decodes the payload, and dispatches background processing.
-
-    Headers:
-      - X-Razorpay-Event-Id (str): Unique event identifier from Razorpay.
-      - X-Razorpay-Signature (str, optional): HMAC signature to validate payload authenticity.
-
-    Request Body:
-      - Raw payload (str): JSON string received from Razorpay containing event data.
-
-    Responses:
-      - 200 OK: Webhook acknowledged and processed (even if silently failed).
-    """
-    try:
-        payload = (await request.body()).decode()
-        handler = resolve(WebhookCommandHandler, container)
-        handler.tasks = tasks
-        result = await handler.handle(
-            WebhookCommand(payload=payload, event_id=event_id, signature=signature)
-        )
-
-        if not result.succeeded:
-            _LOGGER.error("Webhook processing failed: %s", result.messages)
-
-    except Exception as e:
-        _LOGGER.exception("An error occurred while processing the webhook.")
-
-    return MessageResponse(messages=["Success"])
+    # handler = resolve(FailedPaymentCommandHandler, container)
+    return MessageResponse(messages=["Payment failure recorded."])

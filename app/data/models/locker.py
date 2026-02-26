@@ -1,6 +1,7 @@
 from pydantic import Field
-from datetime import datetime, timezone
+from datetime import datetime
 from .base import BaseEntity
+from ...core.utils import datetime_now
 
 
 class Locker(BaseEntity):
@@ -12,12 +13,12 @@ class Locker(BaseEntity):
 
     key: str = Field(..., description="Unique key for the locker.")
     created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
+        default_factory=datetime_now,
         description="Timestamp when the locker was created.",
     )
     expired_at: datetime = Field(..., description="Timestamp when the locker expires.")
 
-    class Fields(BaseEntity.Fields):
+    class F(BaseEntity.F):
         """
         Static fields representing field names in PascalCase for the Locker model.
         """

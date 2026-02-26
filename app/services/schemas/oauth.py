@@ -1,11 +1,13 @@
-from typing import List, Optional
+from typing import List, Optional, Tuple
 from pydantic import BaseModel, Field
 from datetime import datetime, timezone, timedelta
+from ...schemas.enums import Platform
+from ...core.utils import datetime_now
 
 
 class JwtPayload:
     def __init__(self, user_id: str, token_id: str, expiry: timedelta) -> None:
-        iat = datetime.now(timezone.utc)
+        iat = datetime_now()
 
         self.jti = token_id
         self.sub = user_id
@@ -29,13 +31,16 @@ class JwtPayload:
             "exp": int(self.exp.timestamp()),  # Convert datetime to string format
         }
 
-    @classmethod
-    def from_dict(cls, data: dict) -> "JwtPayload":
+    @staticmethod
+    def from_dict(data: dict) -> "JwtPayload":
         """Create a JwtPayload instance from a dictionary."""
-        if not (token_id := data.get("jti")) or not (user_id := data.get("sub")):
-            raise ValueError("Missing required token fields: jti or sub.")
+        if not (token_id := str(data.get("jti"))):
+            raise ValueError("Missing required token fields: [jti]")
 
-        payload = cls(token_id=token_id, user_id=user_id, expiry=timedelta(0))
+        if not (user_id := str(data.get("sub"))):
+            raise ValueError("Missing required token field: [sub]")
+
+        payload = JwtPayload(token_id=token_id, user_id=user_id, expiry=timedelta())
 
         iat_timestamp = data.get("iat")
         exp_timestamp = data.get("exp")
@@ -52,40 +57,22 @@ class JwtPayload:
 class GoogleCredentialResult(BaseModel):
     """Google sign-in client credentials."""
 
-    web_client_id: Optional[str] = Field(
-        default=None, description="Web client ID for Google OAuth"
-    )
-    android_client_id: Optional[str] = Field(
-        default=None, description="Android client ID for Google OAuth"
-    )
-    request_scope: List[str] = Field(
+    client_ids: List[Tuple[Platform, str]] = Field(default_factory=list, description="")
+    scopes: List[str] = Field(
         default_factory=list, description="List of requested Google OAuth scopes"
     )
 
-
-class GetLoginResult(BaseModel):
-    """Result of checking login availability."""
-
-    is_available: bool = Field(default=False, description="Is login ID available")
-    login_id: Optional[str] = Field(default=None, description="Requested login ID")
-    user_id: Optional[str] = Field(
-        default=None, description="Associated user ID if exists"
-    )
+    def get_client_id(self, platform: Platform = Platform.COMMON) -> Optional[str]:
+        """Return the client_id for the specified platform, or None if not found."""
+        return next((cid for plat, cid in self.client_ids if plat == platform), None)
 
 
 class LoginResult(BaseModel):
     """Result returned after successful login."""
 
     token: str = Field(..., description="Access token")
-    token_expired_at: datetime = Field(..., description="Access token expiry time")
+    token_expires_at: datetime = Field(..., description="Access token expiry time")
     refresh_token: str = Field(..., description="Refresh token")
-    refresh_token_expired_at: datetime = Field(
+    refresh_token_expires_at: datetime = Field(
         ..., description="Refresh token expiry time"
     )
-
-
-class SignupResult(BaseModel):
-    """Result returned after successful signup."""
-
-    login_id: str = Field(..., description="Newly created login ID")
-    user_id: str = Field(..., description="User ID associated with the login")

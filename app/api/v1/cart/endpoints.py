@@ -1,24 +1,29 @@
-from fastapi import APIRouter, Body, Depends, HTTPException
+from fastapi import APIRouter, Depends, Body
 from starlette.status import (
     HTTP_400_BAD_REQUEST,
     HTTP_422_UNPROCESSABLE_CONTENT,
     HTTP_500_INTERNAL_SERVER_ERROR,
 )
-from ....container import resolve, Container
-from ....container import get_container, authorize
-from ....schemas.responses import MediaTypes, ApiErrorResponses
-from .commands_handler import (
+
+from ....container import Container, get_container, resolve, authorize
+from ....schemas.responses import ApiErrorResponses, MediaTypes
+from .validate import (
     ValidateCartCommand,
     ValidateCartResponse,
     ValidateCartCommandHandler,
 )
+
 
 router = APIRouter(prefix="/cart", tags=["Cart"])
 
 
 @router.post(
     path="/validate",
-    response_model=None,
+    responses={
+        HTTP_400_BAD_REQUEST: ApiErrorResponses.BAD_REQUEST,
+        HTTP_422_UNPROCESSABLE_CONTENT: ApiErrorResponses.VALIDATION_ERROR,
+        HTTP_500_INTERNAL_SERVER_ERROR: ApiErrorResponses.INTERNAL_SERVER_ERROR,
+    },
     dependencies=[Depends(authorize())],
 )
 async def validate_cart_async(
@@ -43,9 +48,4 @@ async def validate_cart_async(
     """
 
     handler = resolve(ValidateCartCommandHandler, container)
-    result = await handler.handle(command)
-
-    if not result.succeeded or result.data is None:
-        raise HTTPException(status_code=HTTP_400_BAD_REQUEST, detail=result.messages)
-
-    return result.data
+    return await handler.handle(command)

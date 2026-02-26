@@ -2,41 +2,57 @@ from enum import Enum
 from typing import Any, Dict, List, Optional
 from pydantic import Field
 from datetime import datetime, timezone
-from .base import SoftDeletedEntity
+from .base import SoftDeletedEntity, AuditableEntity
+from ...core.base import UniqueId
 from ...schemas.enums import Visibility
 from .product import ProductType
-from ...core.base import UniqueId
 
 
 class EnrollmentStatus(Enum):
-    """Subscription status codes."""
+    """
+    Enum representing different enrollment status codes.
 
-    UNKNOWN = 0  # Undefined or unknown.
-    TRIAL = 100  # Trial period.
-    ACTIVE = 101  # Active subscription.
-    SUSPENDED = 102  # Temporarily suspended.
-    PENDING_PAYMENT = 103  # Awaiting payment.
-    UNDER_REVIEW = 104  # Under manual review.
-    CANCELLED = 105  # Permanently cancelled.
-    EXPIRED = 107  # Subscription expired.
+    Attributes:
+        ACTIVE (int): Active enrollment with access to premium content (value=101).
+        INACTIVE (int): Inactive enrollment due to internal changes like payment pending, trial stuck, webhook stuck (value=102).
+        SUSPENDED (int): Enrollment suspended by Admin/Manager (value=103).
+        CANCELLED (int): Permanently cancelled enrollment, cannot be restarted (value=104).
+        EXPIRED (int): Enrollment expired naturally (value=105).
+    """
+
+    ACTIVE = 101
+    INACTIVE = 102
+    SUSPENDED = 103
+    CANCELLED = 104
+    EXPIRED = 105
 
 
 class EnrollmentMode(Enum):
-    """Subscription modes."""
+    """
+    Enum representing different enrollment modes.
 
-    UNKNOWN = 0  # Undefined or unknown mode.
-    GATEWAY = 101  # Enrolled via a payment gateway.
-    BACKEND = 102  # Enrolled via backend process.
-    RESTAPI = 103  # Enrolled via REST API.
+    Attributes:
+        UNKNOWN (int): Undefined or unknown mode (value=0).
+        GATEWAY (int): Enrolled via a payment gateway (value=101).
+        BACKEND (int): Enrolled via backend process (value=102).
+        RESTAPI (int): Enrolled via REST API (value=103).
+    """
+
+    UNKNOWN = 0
+    GATEWAY = 101
+    BACKEND = 102
+    RESTAPI = 103
 
 
-class Enrollment(SoftDeletedEntity):
-    """Represents a product enrollment, supporting digital products, services, courses, and subscriptions."""
+class Enrollment(SoftDeletedEntity, AuditableEntity):
+    """Model representing a product enrollment with course access, subscription details, and lifecycle management."""
 
     __collection__ = "enrollments"
 
     user_id: UniqueId = Field(..., description="Identifier of the enrolled user.")
-    country_id: UniqueId = Field(..., description="Country associated with the enrollment.")
+    country_id: UniqueId = Field(
+        ..., description="Country associated with the enrollment."
+    )
     product_type_id: int = Field(..., description="Type of the enrolled product.")
     product_id: UniqueId = Field(..., description="Identifier of the enrolled product.")
     order_id: Optional[UniqueId] = Field(
@@ -50,11 +66,19 @@ class Enrollment(SoftDeletedEntity):
         default=None,
         description="Identifier of the parent enrollment, if part of a bundle or series.",
     )
-    title: Optional[str] = Field(default=None, description="")
-    description: Optional[str] = Field(default=None, description="")
+    title: Optional[str] = Field(
+        default=None, description="Title or name of the enrollment."
+    )
+    description: Optional[str] = Field(
+        default=None, description="Detailed description of the enrollment."
+    )
     started_at: datetime = Field(..., description="Start date of the enrollment.")
     expired_at: Optional[datetime] = Field(
         default=None, description="Expiration date of the enrollment, if applicable."
+    )
+    extended_at: Optional[datetime] = Field(
+        default=None,
+        description="Timestamp when the enrollment was extended, if applicable.",
     )
     buffer_expired_at: Optional[datetime] = Field(
         default=None, description="Grace period expiration date, if applicable."
@@ -64,27 +88,18 @@ class Enrollment(SoftDeletedEntity):
         description="Mode of enrollment (e.g., backend, REST API).",
     )
     status_id: int = Field(
-        default=EnrollmentStatus.UNKNOWN.value,
+        default=EnrollmentStatus.INACTIVE.value,
         description="Current status of the enrollment (e.g., active, expired).",
     )
     is_free: bool = Field(
         default=False, description="Indicates if the enrollment is free."
     )
+    is_trial: bool = Field(
+        default=False, description="Indicates if the enrollment is a trial."
+    )
     remarks: Optional[List[str]] = Field(
-        default=None, description="Additional notes or remarks about the enrollment."
-    )
-    created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp when the record was created.",
-    )
-    created_by: str = Field(
-        ..., description="Identifier of the user who created the record."
-    )
-    modified_at: Optional[datetime] = Field(
-        default=None, description="Timestamp of the last modification."
-    )
-    modified_by: Optional[str] = Field(
-        default=None, description="Identifier of the user who last modified the record."
+        default_factory=list,
+        description="Additional notes or remarks about the enrollment.",
     )
     is_active: bool = Field(
         default=True, description="Indicates if the enrollment is currently active."
@@ -92,6 +107,7 @@ class Enrollment(SoftDeletedEntity):
 
     @property
     def product_type(self) -> ProductType:
+        """Returns the product type as an enum."""
         return ProductType(self.product_type_id)
 
     @product_type.setter
@@ -100,6 +116,7 @@ class Enrollment(SoftDeletedEntity):
 
     @property
     def mode(self) -> EnrollmentMode:
+        """Returns the enrollment mode as an enum."""
         return EnrollmentMode(self.mode_id)
 
     @mode.setter
@@ -108,13 +125,14 @@ class Enrollment(SoftDeletedEntity):
 
     @property
     def status(self) -> EnrollmentStatus:
+        """Returns the enrollment status as an enum."""
         return EnrollmentStatus(self.status_id)
 
     @status.setter
     def status(self, _status: EnrollmentStatus):
         self.status_id = _status.value
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
         """Field constants for database operations or references."""
 
         USER_ID = "UserId"
@@ -128,89 +146,99 @@ class Enrollment(SoftDeletedEntity):
         DESCRIPTION = "Description"
         STARTED_AT = "StartedAt"
         EXPIRED_AT = "ExpiredAt"
+        EXTENDED_AT = "ExtendedAt"
         BUFFER_EXPIRED_AT = "BufferExpiredAt"
         MODE_ID = "ModeId"
         STATUS_ID = "StatusId"
         IS_FREE = "IsFree"
+        IS_TRIAL = "IsTrial"
         REMARKS = "Remarks"
-        CREATED_AT = "CreatedAt"
-        CREATED_BY = "CreatedBy"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
         IS_ACTIVE = "IsActive"
 
 
-class EnrollmentNote(SoftDeletedEntity):
-    """Represents a note associated with an enrollment, capturing additional information or comments."""
+class EnrollmentEventType(Enum):
+    """
+    Enum representing different types of enrollment-related events.
 
-    __collection__ = "enrollmentnotes"
+    Attributes:
+        ENROLLMENT_ACTIVATED (int): Enrollment activated with premium content access (value=101).
+        ENROLLMENT_DEACTIVATED (int): Enrollment deactivated due to internal changes (value=102).
+        ENROLLMENT_SUSPENDED (int): Enrollment suspended by Admin/Manager (value=103).
+        ENROLLMENT_RESUMED (int): Enrollment resumed from suspension (value=104).
+        ENROLLMENT_CANCELLED (int): Enrollment permanently cancelled (value=105).
+        ENROLLMENT_EXPIRED (int): Enrollment expired naturally (value=106).
+        ENROLLMENT_EXTENDED (int): Enrollment period extended (value=107).
+        ENROLLMENT_REVERTED (int): Enrollment changes reverted to previous state (value=108).
+    """
 
+    # Enrollment Status Change Events (100+)
+    ENROLLMENT_ACTIVATED = 101
+    ENROLLMENT_DEACTIVATED = 102
+    ENROLLMENT_SUSPENDED = 103
+    ENROLLMENT_RESUMED = 104
+    ENROLLMENT_CANCELLED = 105
+    ENROLLMENT_EXPIRED = 106
+    ENROLLMENT_EXTENDED = 107
+    ENROLLMENT_REVERTED = 108
+
+
+class EnrollmentEvent(SoftDeletedEntity):
+    """Represents an event associated with an enrollment, including its type, description, visibility, and metadata."""
+
+    __collection__ = "enrollmentevents"
+
+    type_id: int = Field(
+        ..., description="Type of the event as defined in EnrollmentEventType."
+    )
     enrollment_id: UniqueId = Field(
         ..., description="Unique identifier of the associated enrollment."
     )
-    enrollment_status_id: int = Field(
-        ..., description="Current status of the enrollment when the note was created."
-    )
-    title: str = Field(
-        ..., description="Short title summarizing the content of the note."
-    )
     description: Optional[str] = Field(
-        default=None,
-        description="Detailed information about the note, providing more context.",
+        default=None, description="Short description or message describing the event."
     )
     visibility_id: int = Field(
-        default=Visibility.DRAFT.value,
-        description="Visibility level of the note (e.g., Draft, Public).",
+        default=Visibility.PUBLIC.value,
+        description="Visibility of the event (e.g., Internal, Public).",
     )
-    remarks: Optional[List[str]] = Field(
-        default=None,
-        description="Additional information or internal comments about the note.",
-    )
-    extras: Optional[Dict[str, Any]] = Field(
-        default=None, description="Additional data related to the note."
+    metadata: Optional[Dict[str, Any]] = Field(
+        default_factory=dict,
+        description="Additional metadata or context for the event.",
     )
     created_at: datetime = Field(
         default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp of when the note was created.",
+        description="Timestamp when the event was created.",
     )
     created_by: UniqueId = Field(
-        ..., description="Identifier of the user who created the note."
-    )
-    is_active: bool = Field(
-        default=True,
-        description="Indicates if the note is currently active and visible.",
+        ..., description="Identifier of the user or system that created the event."
     )
 
     @property
-    def enrollment_status(self) -> EnrollmentStatus:
-        """Get the enrollment status as an enum."""
-        return EnrollmentStatus(self.enrollment_status_id)
+    def type(self) -> EnrollmentEventType:
+        """Gets the current event type as an EnrollmentEventType enum."""
+        return EnrollmentEventType(self.type_id)
 
-    @enrollment_status.setter
-    def enrollment_status(self, status: EnrollmentStatus) -> None:
-        """Set the enrollment status using the enum."""
-        self.enrollment_status_id = status.value
+    @type.setter
+    def type(self, _type: EnrollmentEventType):
+        """Sets the event type using an EnrollmentEventType enum."""
+        self.type_id = _type.value
 
     @property
     def visibility(self) -> Visibility:
-        """Get the visibility status as an enum."""
+        """Gets the current visibility status as a Visibility enum."""
         return Visibility(self.visibility_id)
 
     @visibility.setter
-    def visibility(self, visibility: Visibility) -> None:
-        """Set the visibility status using the enum."""
-        self.visibility_id = visibility.value
+    def visibility(self, _visibility: Visibility):
+        """Sets the visibility status using a Visibility enum."""
+        self.visibility_id = _visibility.value
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F):
         """Field constants for database operations or references."""
 
         ENROLLMENT_ID = "EnrollmentId"
-        ENROLLMENT_STATUS_ID = "EnrollmentStatusId"
-        TITLE = "Title"
+        TYPE_ID = "TypeId"
         DESCRIPTION = "Description"
         VISIBILITY_ID = "VisibilityId"
-        REMARKS = "Remarks"
-        EXTRAS = "Extras"
+        METADATA = "Metadata"
         CREATED_AT = "CreatedAt"
         CREATED_BY = "CreatedBy"
-        IS_ACTIVE = "IsActive"

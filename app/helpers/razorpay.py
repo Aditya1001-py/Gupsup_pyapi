@@ -1,17 +1,16 @@
+from logging import getLogger
 from abc import ABC, abstractmethod
-from datetime import datetime, timezone
 from typing import Any, List, Optional, Tuple, Union
+from bson import ObjectId
 from razorpay import Client as RazorpayClient
 from requests.sessions import Session
-
 from ..core.base import UniqueId
-from ..core.utils import GenericResult
 from ..data.repository import Repository
 from ..data.models.gateway import PaymentGatewayType, PaymentGateway, RazorpayWebhook
-from ..core.logging import get_logger
-from .schemas.razorpay import RazorpayCreateSubscription
+from ..core.utils import datetime_now
+from .models.razorpay import RazorpayCreateSubscription
 
-_LOGGER = get_logger(__name__)
+_LOGGER = getLogger(__name__)
 
 
 class IRazorpay(ABC):
@@ -19,15 +18,15 @@ class IRazorpay(ABC):
     @abstractmethod
     async def get_gateways(
         self,
-        gateway_id: Optional[str] = None,
+        gateway_id: Optional[UniqueId] = None,
         scan_parent: bool = False,
         include_inactives: bool = False,
-    ) -> GenericResult[List[PaymentGateway]]:
+    ) -> List[PaymentGateway]:
         """
         Retrieve a list of payment gateways based on the provided filters.
 
         Parameters:
-          gateway_id (Optional[str]): The unique ID of the gateway to retrieve.
+          gateway_id (Optional[UniqueId]): The unique ID of the gateway to retrieve.
             If not provided, all gateways are returned.
           scan_parent (bool): If True, the search will include gateways whose
             PARENT_ID matches the provided gateway ID. Default is False.
@@ -48,7 +47,7 @@ class IRazorpay(ABC):
     async def get_active_gateway(
         self,
         gateways: Optional[List[PaymentGateway]] = None,
-        gateway_id: Optional[str] = None,
+        gateway_id: Optional[UniqueId] = None,
         scan_parent: bool = False,
         include_inactives: bool = False,
     ) -> PaymentGateway:
@@ -59,7 +58,7 @@ class IRazorpay(ABC):
           gateways (Optional[List[PaymentGateway]]): An optional list of PaymentGateway
             objects to search from. If not provided, gateways will be fetched using
             the `get_gateways` method based on the provided filters.
-          gateway_id (Optional[str]): The unique ID of the desired gateway. If not provided,
+          gateway_id (Optional[UniqueId]): The unique ID of the desired gateway. If not provided,
             the method will attempt to find the first suitable active gateway.
           scan_parent (bool): If True, the search will also consider gateways whose
             PARENT_ID matches the provided gateway ID. Default is False.
@@ -87,7 +86,7 @@ class IRazorpay(ABC):
     @abstractmethod
     async def get_client(
         self,
-        gateway: Optional[Union[PaymentGateway, str]] = None,
+        gateway: Optional[Union[PaymentGateway, UniqueId]] = None,
         scan_parent_gateways: bool = False,
         include_inactive_gateways: bool = False,
     ) -> Tuple[RazorpayClient, PaymentGateway]:
@@ -95,7 +94,7 @@ class IRazorpay(ABC):
         Retrieve a Razorpay client and the associated payment gateway.
 
         Parameters:
-          gateway (Optional[Union[PaymentGateway, str]]): An existing PaymentGateway
+          gateway (Optional[Union[PaymentGateway, UniqueId]]): An existing PaymentGateway
             instance or the unique gateway ID to use. If not provided, the method will
             attempt to find an active gateway using the `get_active_gateway` method.s.
           scan_parent_gateways (bool): If True, the search for an active gateway will
@@ -127,7 +126,7 @@ class IRazorpay(ABC):
         self,
         payload: str,
         signature: str,
-        gateway: Optional[Union[PaymentGateway, str]] = None,
+        gateway: Optional[Union[PaymentGateway, UniqueId]] = None,
     ) -> Tuple[bool, Optional[PaymentGateway]]:
         """
         Verifies the Razorpay webhook signature against the provided payload and signature.
@@ -135,7 +134,7 @@ class IRazorpay(ABC):
         Parameters:
           payload (str): The raw JSON payload received from the Razorpay webhook.
           signature (str): The signature provided in the Razorpay webhook request headers.
-          gateway (Optional[Union[PaymentGateway, str]]): An existing PaymentGateway
+          gateway (Optional[Union[PaymentGateway, UniqueId]]): An existing PaymentGateway
             instance or the unique gateway ID to use. If not provided, the method will
             attempt to find an active gateway using the `get_client` method.
 
@@ -162,7 +161,7 @@ class IRazorpay(ABC):
         payment_id: str,
         subscription_id: str,
         signature: str,
-        gateway: Optional[Union[PaymentGateway, str]] = None,
+        gateway: Optional[Union[PaymentGateway, UniqueId]] = None,
     ) -> Tuple[bool, Optional[PaymentGateway]]:
         raise NotImplementedError()
 
@@ -170,8 +169,8 @@ class IRazorpay(ABC):
     async def create_subscription(
         self,
         model: RazorpayCreateSubscription,
-        gateway: Optional[Union[PaymentGateway, str]] = None,
-    ) -> GenericResult[Tuple[PaymentGateway, Any]]:
+        gateway: Optional[Union[PaymentGateway, UniqueId]] = None,
+    ) -> Tuple[PaymentGateway, Any]:
         """
         Creates a new subscription on the Razorpay platform using the provided model
         and gateway information.
@@ -180,7 +179,7 @@ class IRazorpay(ABC):
           model (RazorpayCreateSubscription): The subscription model containing the
             plan ID, quantity, total count, and additional metadata required to create
             the subscription.
-          gateway (Optional[Union[PaymentGateway,str]]): An existing PaymentGateway
+          gateway (Optional[Union[PaymentGateway, UniqueId]]): An existing PaymentGateway
             object or the unique gateway ID to use. If not provided, the method will
             attempt to find an active gateway using the `get_client` method.
 
@@ -209,15 +208,15 @@ class IRazorpay(ABC):
     async def get_subscription_invoices(
         self,
         rzp_subscription_id: str,
-        gateway: Optional[Union[PaymentGateway, str]] = None,
-    ) -> GenericResult[Tuple[List[Any], PaymentGateway]]:
+        gateway: Optional[Union[PaymentGateway, UniqueId]] = None,
+    ) -> Tuple[List[Any], PaymentGateway]:
         """
         Retrieves all invoices associated with the specified Razorpay subscription ID.
 
         Parameters:
           rzp_subscription_id (str): The unique identifier of the Razorpay subscription
             for which to fetch invoices.
-          gateway (Optional[Union[PaymentGateway, str]]): An existing PaymentGateway
+          gateway (Optional[Union[PaymentGateway, UniqueId]]): An existing PaymentGateway
             instance or the unique gateway ID to use. If not provided, the method will
             attempt to find an active gateway using the `get_client` method.
 
@@ -243,9 +242,15 @@ class IRazorpay(ABC):
     async def get_subscription(
         self,
         rzp_subscription_id: str,
-        gateway: Optional[Union[PaymentGateway, str]] = None,
-    ) -> GenericResult[Tuple[Any, PaymentGateway]]:
+        gateway: Optional[Union[PaymentGateway, UniqueId]] = None,
+    ) -> Tuple[Any, PaymentGateway]:
         raise NotImplementedError()
+
+
+class RazorpayError(Exception):
+    """Custom exception for Razorpay-related errors."""
+
+    pass
 
 
 class Razorpay(IRazorpay):
@@ -261,26 +266,22 @@ class Razorpay(IRazorpay):
 
     async def get_gateways(
         self,
-        gateway_id: Optional[str] = None,
+        gateway_id: Optional[UniqueId] = None,
         scan_parent: bool = False,
         include_inactives: bool = False,
-    ) -> GenericResult[List[PaymentGateway]]:
+    ) -> List[PaymentGateway]:
 
         query = {
-            PaymentGateway.Fields.DELETED: False,
-            PaymentGateway.Fields.TYPE_ID: PaymentGatewayType.RAZORPAY.value,
+            PaymentGateway.F.TYPE_ID: PaymentGatewayType.RAZORPAY.value,
         }
-
-        # Filter active gateways if not including inactives
         and_filters = []
-        if not include_inactives:
-            dtnow = datetime.now(timezone.utc)
-            query[PaymentGateway.Fields.IS_ACTIVE] = True
+        if not include_inactives:  # Only include active gateways
+            query[PaymentGateway.F.IS_ACTIVE] = True
             and_filters.append(
                 {
                     "$or": [
                         {PaymentGateway.F.EXPIRED_AT: {"$exists": False}},
-                        {PaymentGateway.F.EXPIRED_AT: {"$gte": dtnow}},
+                        {PaymentGateway.F.EXPIRED_AT: {"$gte": datetime_now()}},
                     ]
                 }
             )
@@ -297,34 +298,33 @@ class Razorpay(IRazorpay):
                     }
                 )
             else:
-                query[PaymentGateway.Fields.ID] = int(gateway_id)
+                query[PaymentGateway.F.ID] = gateway_id
 
-        # Fetch and sort the results
-        cursor = self._gateway_repo.get_async_collection().find(query)
-        entities = await self._gateway_repo.to_entities_async(cursor)
-        entities.sort(key=lambda x: (x.id != gateway_id, not x.is_active))
+        if len(and_filters) > 0:
+            query["$and"] = and_filters
 
-        return GenericResult()
+        gateways = await self._gateway_repo.find_async(query, False)
+        if not gateways:
+            raise RazorpayError("No gateways found matching the provided criteria.")
+
+        gateways.sort(key=lambda x: (x.id != gateway_id, not x.is_active))
+        return gateways
 
     async def get_active_gateway(
         self,
         gateways: Optional[List[PaymentGateway]] = None,
-        gateway_id: Optional[str] = None,
+        gateway_id: Optional[UniqueId] = None,
         scan_parent: bool = False,
         include_inactives: bool = False,
     ) -> PaymentGateway:
 
         # Fetch gateways if not provided
         if gateways is None or len(gateways) == 0:
-            results = await self.get_gateways(
+            gateways = await self.get_gateways(
                 gateway_id=gateway_id,
                 include_inactives=include_inactives,
                 scan_parent=scan_parent,
             )
-            if not results.succeeded or results.data is None:
-                raise ValueError("No gateway found matching the provided criteria.")
-
-            gateways = results.data
 
         # Attempt to find an active gateway with the specified ID
         gateway = next(
@@ -347,21 +347,25 @@ class Razorpay(IRazorpay):
             gateway = next((x for x in gateways if x.id != gateway_id), None)
 
         if not gateway:
-            raise ValueError("No suitable gateway found.")
+            raise RazorpayError(
+                "No active gateway found matching the provided criteria."
+            )
 
         return gateway
 
     async def get_client(
         self,
-        gateway: Optional[Union[PaymentGateway, str]] = None,
+        gateway: Optional[Union[PaymentGateway, UniqueId]] = None,
         scan_parent_gateways: bool = False,
         include_inactive_gateways: bool = False,
     ) -> Tuple[RazorpayClient, PaymentGateway]:
 
         # Fetch gateway if only an ID is provided
-        if isinstance(gateway, str) or gateway is None:
+        if isinstance(gateway, (UniqueId, ObjectId)) or gateway is None:
             gateway = await self.get_active_gateway(
-                gateway_id=gateway if isinstance(gateway, str) else None,
+                gateway_id=(
+                    gateway if isinstance(gateway, (UniqueId, ObjectId)) else None
+                ),
                 scan_parent=scan_parent_gateways,
                 include_inactives=include_inactive_gateways,
             )
@@ -375,7 +379,7 @@ class Razorpay(IRazorpay):
         self,
         payload: str,
         signature: str,
-        gateway: Optional[Union[PaymentGateway, str]] = None,
+        gateway: Optional[Union[PaymentGateway, UniqueId]] = None,
     ) -> Tuple[bool, Optional[PaymentGateway]]:
 
         try:
@@ -389,11 +393,14 @@ class Razorpay(IRazorpay):
             verified = rzp.utility.verify_webhook_signature(payload, signature, gateway.webhook_secret)  # type: ignore
             return (verified, gateway)
 
-        except Exception as e:
+        except RazorpayError:
+            raise
+
+        except Exception:
             _LOGGER.exception(
-                "An unexpected error occurred during webhook verification.",
-                extra={
-                    "gateway_id": (
+                "An unexpected error occurred during webhook verification. Options: %s",
+                {
+                    "gatewayId": (
                         gateway.id
                         if gateway and isinstance(gateway, PaymentGateway)
                         else "N/A"
@@ -409,7 +416,7 @@ class Razorpay(IRazorpay):
         payment_id: str,
         subscription_id: str,
         signature: str,
-        gateway: Optional[Union[PaymentGateway, str]] = None,
+        gateway: Optional[Union[PaymentGateway, UniqueId]] = None,
     ) -> Tuple[bool, Optional[PaymentGateway]]:
 
         try:
@@ -420,7 +427,7 @@ class Razorpay(IRazorpay):
                 include_inactive_gateways=True,
             )
 
-            verified = rzp.utility.verify_subscription_payment_signature( #type: ignore
+            verified = rzp.utility.verify_subscription_payment_signature(  # type: ignore
                 {  # type: ignore
                     "razorpay_subscription_id": subscription_id,
                     "razorpay_payment_id": payment_id,
@@ -430,11 +437,14 @@ class Razorpay(IRazorpay):
             )
             return (verified, gateway)
 
-        except Exception as e:
+        except RazorpayError:
+            raise
+
+        except Exception:
             _LOGGER.exception(
-                "An unexpected error occurred during webhook verification.",
-                extra={
-                    "gateway_id": (
+                "An unexpected error occurred during webhook verification. Options: %s",
+                {
+                    "gatewayId": (
                         gateway.id
                         if gateway and isinstance(gateway, PaymentGateway)
                         else "N/A"
@@ -449,8 +459,8 @@ class Razorpay(IRazorpay):
     async def create_subscription(
         self,
         model: RazorpayCreateSubscription,
-        gateway: Optional[Union[PaymentGateway, str]] = None,
-    ) -> GenericResult[Tuple[PaymentGateway, Any]]:
+        gateway: Optional[Union[PaymentGateway, UniqueId]] = None,
+    ) -> Tuple[PaymentGateway, Any]:
 
         try:
             # Retrieve Razorpay client and associated gateway
@@ -467,7 +477,7 @@ class Razorpay(IRazorpay):
             }
 
             if model.notes:
-                model.notes.gateway_id = UniqueId(gateway.id)
+                model.notes.gateway_id = str(gateway.id)
                 options["notes"] = model.notes.to_rzp_notes()
 
             if model.start_at:
@@ -483,56 +493,63 @@ class Razorpay(IRazorpay):
                     options["addons"] = [{"item": x} for x in model.addons]
 
             subscription = rzp.subscription.create(options)  # type: ignore
-            return GenericResult()
-        except Exception as e:
-            message = "An error occered while creating subscription in razorpay."
+            return (gateway, subscription)
+
+        except RazorpayError:
+            raise
+
+        except Exception:
             _LOGGER.exception(
-                message,
-                extra={
+                "An error occered while creating subscription in razorpay. Options: %s",
+                {
                     "options": locals().get("options", {}),
-                    "gateway_id": (
+                    "gatewayId": (
                         gateway.id
                         if gateway and isinstance(gateway, PaymentGateway)
                         else "N/A"
                     ),
                 },
             )
-            return GenericResult.fail([message, str(e)])
+            raise RazorpayError(
+                "An error occered while creating subscription in razorpay."
+            )
 
     async def get_subscription(
         self,
         rzp_subscription_id: str,
-        gateway: Optional[Union[PaymentGateway, str]] = None,
-    ) -> GenericResult[Tuple[Any, PaymentGateway]]:
+        gateway: Optional[Union[PaymentGateway, UniqueId]] = None,
+    ) -> Tuple[Any, PaymentGateway]:
 
         try:
-            # Retrieve the Razorpay client and associated gateway
+
             rzp, gateway = await self.get_client(
                 gateway=gateway, scan_parent_gateways=True
             )
 
             # Fetch the invoices for the subscription
             response = rzp.subscription.fetch(subscription_id=rzp_subscription_id)  # type: ignore
-            return GenericResult()
+            return (response, gateway)
 
-        except Exception as e:
-            message = "An error occurred while fetching subscription."
+        except RazorpayError:
+            raise
+
+        except Exception:
             _LOGGER.exception(
-                message,
-                extra={
-                    "rzp_subscription_id": rzp_subscription_id,
-                    "gateway_id": (
+                "An error occurred while fetching subscription. Options: %s",
+                {
+                    "rzpSubscriptionId": rzp_subscription_id,
+                    "gatewayId": (
                         gateway.id if isinstance(gateway, PaymentGateway) else gateway
                     ),
                 },
             )
-            return GenericResult.fail([message, str(e)])
+            raise RazorpayError("An error occurred while fetching subscription.")
 
     async def get_subscription_invoices(
         self,
         rzp_subscription_id: str,
-        gateway: Optional[Union[PaymentGateway, str]] = None,
-    ) -> GenericResult[Tuple[List[Any], PaymentGateway]]:
+        gateway: Optional[Union[PaymentGateway, UniqueId]] = None,
+    ) -> Tuple[List[Any], PaymentGateway]:
 
         try:
             # Retrieve the Razorpay client and associated gateway
@@ -544,17 +561,21 @@ class Razorpay(IRazorpay):
             response = rzp.invoice.all({"subscription_id": rzp_subscription_id})  # type: ignore
             invoices = response.get("items", [])
 
-            return GenericResult()
+            return (invoices, gateway)
 
-        except Exception as e:
-            message = "An error occurred while fetching invoices for the subscription."
+        except RazorpayError:
+            raise
+
+        except Exception:
             _LOGGER.exception(
-                message,
-                extra={
+                "An error occurred while fetching subscription invoices. Options: %s",
+                {
                     "rzp_subscription_id": rzp_subscription_id,
                     "gateway_id": (
                         gateway.id if isinstance(gateway, PaymentGateway) else gateway
                     ),
                 },
             )
-            return GenericResult.fail([message, str(e)])
+            raise RazorpayError(
+                "An error occurred while fetching subscription invoices."
+            )

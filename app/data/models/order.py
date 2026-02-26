@@ -2,24 +2,40 @@ from enum import Enum
 from pydantic import Field
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
-from .base import EntityBaseModel, SoftDeletedEntity
-from ...schemas.enums import Visibility
-from ...schemas.enums import ModeOfPayment, TaxType, FeeAppliedType, FeeType
+
+from .base import (
+    SoftDeletedEntity,
+    AuditableEntity,
+    EntityBaseModel,
+    BaseExtendedAttribute,
+)
 from .product import ProductType
 from .tax import TaxItem
 from ...core.base import UniqueId
+from ...schemas.enums import Visibility, ModeOfPayment, TaxType, FeeAppliedType, FeeType
 
 
 class OrderStatus(Enum):
-    """Represents different statuses of an order."""
+    """
+    Enum representing different statuses of an order.
 
-    CREATED = 100  # Order is created but no payment action has been initiated
-    PENDING = 101  # Payment is initiated but not completed
-    FAILED = 102  # Payment or order processing failed
-    REFUNDED = 103  # Order was refunded after failure or cancellation
-    PROCESSING = 104  # Order is being processed (e.g., payment confirmed, in workflow)
-    REPLACED = 105  # Order was replaced with a new one (e.g., due to product issue)
-    SUCCESS = 250  # Order was successfully completed
+    Attributes:
+        CREATED (int): Order is created but no payment action has been initiated (value=100).
+        PENDING (int): Payment is initiated but not completed (value=101).
+        FAILED (int): Payment or order processing failed (value=102).
+        REFUNDED (int): Order was refunded after failure or cancellation (value=103).
+        PROCESSING (int): Order is being processed (e.g., payment confirmed, in workflow) (value=104).
+        REPLACED (int): Order was replaced with a new one (e.g., due to product issue) (value=105).
+        SUCCESS (int): Order was successfully completed (value=250).
+    """
+
+    CREATED = 100
+    PENDING = 101
+    FAILED = 102
+    REFUNDED = 103
+    PROCESSING = 104
+    REPLACED = 105
+    SUCCESS = 250
 
 
 class OrderReferral(EntityBaseModel):
@@ -27,7 +43,7 @@ class OrderReferral(EntityBaseModel):
 
     id: UniqueId = Field(..., description="Unique identifier for the referral order.")
     code: str = Field(..., description="Referral code associated with the order.")
-    user_id: str = Field(..., description="User who referred the order.")
+    user_id: UniqueId = Field(..., description="User who referred the order.")
     total_percentage: float = Field(
         ..., ge=0, le=100, description="Total percentage for referral benefits."
     )
@@ -35,7 +51,7 @@ class OrderReferral(EntityBaseModel):
         ..., ge=0, le=100, description="Discount percentage from the referral."
     )
 
-    class Fields:
+    class F:
         """Field constants for reference and database mapping."""
 
         ID = "Id"
@@ -45,12 +61,14 @@ class OrderReferral(EntityBaseModel):
         DISCOUNT_PERCENTAGE = "DiscountPercentage"
 
 
-class Order(SoftDeletedEntity):
+class Order(SoftDeletedEntity, AuditableEntity):
     """Represents an order with its details and associated metadata."""
 
     __collection__ = "orders"
 
-    user_id: UniqueId = Field(..., description="Identifier of the user placing the order.")
+    user_id: UniqueId = Field(
+        ..., description="Identifier of the user placing the order."
+    )
     parent_id: Optional[UniqueId] = Field(
         default=None, description="Parent order identifier, if any."
     )
@@ -132,25 +150,22 @@ class Order(SoftDeletedEntity):
     paid_at: Optional[datetime] = Field(
         default=None, description="Timestamp when the order is paid."
     )
+    is_trial: bool = Field(
+        default=False,
+        description="Indicates whether this order is created against trial amount.",
+    )
     is_recurring: Optional[bool] = Field(
         default=None, description="Indicates whether this order is a recurring payment."
     )
-    remarks: Optional[str] = Field(
-        default=None, description="Additional remarks about the order."
+    recurring_cycle_number: Optional[int] = Field(
+        default=None,
+        description="The cycle number for recurring payments (1st, 2nd, 3rd payment).",
+    )
+    remarks: Optional[List[str]] = Field(
+        default_factory=list, description="List of additional remarks about the order."
     )
     closed_at: Optional[datetime] = Field(
         default=None, description="Timestamp when the order was closed."
-    )
-    created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp when the order was created.",
-    )
-    created_by: str = Field(..., description="User who created the order.")
-    modified_at: Optional[datetime] = Field(
-        default=None, description="Timestamp when the order was last modified."
-    )
-    modified_by: Optional[str] = Field(
-        default=None, description="User who last modified the order."
     )
 
     @property
@@ -171,7 +186,7 @@ class Order(SoftDeletedEntity):
     def status(self, _status: OrderStatus):
         self.status_id = _status.value
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
         """Field constants for reference and database mapping."""
 
         USER_ID = "UserId"
@@ -199,16 +214,14 @@ class Order(SoftDeletedEntity):
         GATEWAY_TAX_AMOUNT = "GatewayTaxAmount"
         IS_PAID = "IsPaid"
         PAID_AT = "PaidAt"
+        IS_TRIAL = "IsTrial"
         IS_RECURRING = "IsRecurring"
+        RECURRING_CYCLE_NUMBER = "RecurringCycleNumber"
         REMARKS = "Remarks"
         CLOSED_AT = "ClosedAt"
-        CREATED_AT = "CreatedAt"
-        CREATED_BY = "CreatedBy"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
 
 
-class OrderCoupon(SoftDeletedEntity):
+class OrderCoupon(SoftDeletedEntity, AuditableEntity):
     """Represents a coupon applied to an order with details of discounts and usage limits."""
 
     __collection__ = "ordercoupons"
@@ -235,15 +248,11 @@ class OrderCoupon(SoftDeletedEntity):
     uses_limit: int = Field(
         default=0, description="Maximum allowed uses for the coupon."
     )
-    created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp when the coupon was created.",
-    )
     is_active: bool = Field(
         default=True, description="Indicates whether the coupon is active."
     )
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
         """Field constants for database operations or references."""
 
         COUPON_ID = "CouponId"
@@ -254,28 +263,40 @@ class OrderCoupon(SoftDeletedEntity):
         MIN_ORDER_VALUE = "MinOrderValue"
         USES_COUNT = "UsesCount"
         USES_LIMIT = "UsesLimit"
-        CREATED_AT = "CreatedAt"
         IS_ACTIVE = "IsActive"
 
 
 class OrderItemStatus(Enum):
-    """Represents the various statuses of an order product."""
+    """
+    Enum representing the various statuses of an order item.
 
-    CREATED = 100  # Order created, no payment initiated
-    PENDING = 101  # Payment initiated, not yet completed
-    FAILED = 102  # Payment or order processing failed
-    REFUNDED = 103  # Order refunded after failure or cancellation
-    PROCESSING = 104  # Order is being processed (e.g., payment confirmed)
-    REPLACED = 105  # Order replaced due to product issue
-    SUCCESS = 250  # Order completed successfully
+    Attributes:
+        CREATED (int): Order created, no payment initiated (value=100).
+        PENDING (int): Payment initiated, not yet completed (value=101).
+        FAILED (int): Payment or order processing failed (value=102).
+        REFUNDED (int): Order refunded after failure or cancellation (value=103).
+        PROCESSING (int): Order is being processed (e.g., payment confirmed) (value=104).
+        REPLACED (int): Order replaced due to product issue (value=105).
+        SUCCESS (int): Order completed successfully (value=250).
+    """
+
+    CREATED = 100
+    PENDING = 101
+    FAILED = 102
+    REFUNDED = 103
+    PROCESSING = 104
+    REPLACED = 105
+    SUCCESS = 250
 
 
-class OrderItem(SoftDeletedEntity):
+class OrderItem(SoftDeletedEntity, AuditableEntity):
     """Represents a product associated with an order, including pricing, tax, and promotional details."""
 
     __collection__ = "orderitems"
 
-    order_id: UniqueId = Field(..., description="Unique identifier of the associated order.")
+    order_id: UniqueId = Field(
+        ..., description="Unique identifier of the associated order."
+    )
     product_id: UniqueId = Field(..., description="Unique identifier of the product.")
     product_type_id: int = Field(
         default=ProductType.UNKNOWN.value,
@@ -302,8 +323,8 @@ class OrderItem(SoftDeletedEntity):
     description: Optional[str] = Field(
         default=None, description="Brief product description."
     )
-    product_url: Optional[str] = Field(
-        default=None, description="URL for the product landing page."
+    quantity: int = Field(
+        default=1, description="Quantity of the product in the order."
     )
     actual_amount: int = Field(
         default=0, description="Base price of the product (in smallest currency unit)."
@@ -355,12 +376,6 @@ class OrderItem(SoftDeletedEntity):
     status_id: int = Field(
         default=OrderItemStatus.CREATED.value,
         description="Current status of the order product.",
-    )
-    modified_at: Optional[datetime] = Field(
-        default=None, description="Timestamp when the order was last modified."
-    )
-    modified_by: Optional[str] = Field(
-        default=None, description="User who last modified the order."
     )
 
     @property
@@ -414,7 +429,7 @@ class OrderItem(SoftDeletedEntity):
     def status(self, _status: OrderItemStatus):
         self.status_id = _status.value
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
         """Field constants for database operations or references."""
 
         ORDER_ID = "OrderId"
@@ -427,7 +442,7 @@ class OrderItem(SoftDeletedEntity):
         SKU = "Sku"
         TITLE = "Title"
         DESCRIPTION = "Description"
-        PRODUCT_URL = "ProductUrl"
+        QUANTITY = "Quantity"
         ACTUAL_AMOUNT = "ActualAmount"
         PAID_AMOUNT = "PaidAmount"
         DISCOUNT_AMOUNT = "DiscountAmount"
@@ -435,7 +450,7 @@ class OrderItem(SoftDeletedEntity):
         PROMO_DISCOUNT_AMOUNT = "PromoDiscountAmount"
         TAX_TYPE_ID = "TaxTypeId"
         TAX_AMOUNT = "TaxAmount"
-        TAX_PERCENTAGE = "TaxPercentage"
+        APPLIED_TAX_IDS = "AppliedTaxIds"
         TAX_HSN_CODE = "TaxHsnCode"
         FEE_TYPE_ID = "FeeTypeId"
         FEE_APPLIED_TYPE_ID = "FeeAppliedTypeId"
@@ -443,57 +458,99 @@ class OrderItem(SoftDeletedEntity):
         FEE_PERCENTAGE = "FeePercentage"
         REFUND_AMOUNT = "RefundAmount"
         STATUS_ID = "StatusId"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
-        CLOSED_AT = "ClosedAt"
 
 
-class OrderNote(SoftDeletedEntity):
-    """Represents a note associated with an order, including its status, visibility, and metadata."""
+class OrderEventType(Enum):
+    """
+    Enum representing different types of order-related events.
 
-    __collection__ = "ordernotes"
+    Attributes:
+        ORDER_CREATED (int): Order created in the system (value=100).
+        ORDER_UPDATED (int): Order metadata updated (e.g., billing/shipping info) (value=101).
+        ORDER_PENDING (int): Payment initiated and pending (value=102).
+        ORDER_PAID (int): Payment successfully received (value=103).
+        ORDER_PROCESSING (int): Order fulfillment/processing started (value=104).
+        ORDER_COMPLETED (int): Order successfully fulfilled/completed (value=105).
+        ORDER_FAILED (int): Payment or processing failed (value=106).
+        ORDER_REFUNDED (int): Order fully or partially refunded (value=107).
+        ORDER_REPLACED (int): Order replaced with a new one (value=108).
+        ORDER_CANCELLED (int): Order cancelled before completion (value=109).
+        PRODUCT_PROCESSING (int): Individual product processing started (value=200).
+        PRODUCT_COMPLETED (int): Product successfully fulfilled (value=201).
+        PRODUCT_FAILED (int): Product processing failed (value=202).
+        PRODUCT_REFUNDED (int): Product refunded (value=203).
+        PRODUCT_REPLACED (int): Product replaced with another (value=204).
+        INVOICE_GENERATED (int): Invoice generated for the order (value=300).
+        INVOICE_SENT (int): Invoice sent to customer (value=301).
+    """
 
-    order_id: UniqueId = Field(..., description="Unique identifier of the associated order.")
+    # Order-Level Events (100+)
+    ORDER_CREATED = 100
+    ORDER_UPDATED = 101
+    ORDER_PENDING = 102
+    ORDER_PAID = 103
+    ORDER_PROCESSING = 104
+    ORDER_COMPLETED = 105
+    ORDER_FAILED = 106
+    ORDER_REFUNDED = 107
+    ORDER_REPLACED = 108
+    ORDER_CANCELLED = 109
+
+    # Product-Level Events (200+)
+    PRODUCT_PROCESSING = 200
+    PRODUCT_COMPLETED = 201
+    PRODUCT_FAILED = 202
+    PRODUCT_REFUNDED = 203
+    PRODUCT_REPLACED = 204
+
+    # Invoice-Level Events (300+)
+    INVOICE_GENERATED = 300
+    INVOICE_SENT = 301
+
+
+class OrderEvent(SoftDeletedEntity):
+    """Represents an event associated with an order, including its type, description, visibility, and metadata."""
+
+    __collection__ = "orderevents"
+
+    type_id: int = Field(
+        ..., description="Type of the event as defined in OrderEventType."
+    )
+    order_id: UniqueId = Field(
+        ..., description="Unique identifier of the associated order."
+    )
     order_item_id: Optional[UniqueId] = Field(
         default=None,
         description="Unique identifier of the associated order item, if any.",
     )
-    order_status_id: int = Field(
-        ..., description="Status ID of the order when the note was created."
-    )
-    title: str = Field(..., description="Title of the order note.")
     description: Optional[str] = Field(
-        default=None, description="Detailed description of the order note."
+        default=None, description="Short description or message describing the event."
     )
     visibility_id: int = Field(
-        default=Visibility.DRAFT.value,
-        description="Visibility ID of the note (e.g., Draft, Public).",
+        default=Visibility.PUBLIC.value,
+        description="Visibility of the event (e.g., Internal, Public).",
     )
-    comments: Optional[List[str]] = Field(
-        default_factory=list, description="Remarks about the order note."
-    )
-    extras: Optional[Dict[str, Any]] = Field(
+    metadata: Optional[Dict[str, Any]] = Field(
         default_factory=dict,
-        description="Additional metadata or context for the order note.",
+        description="Additional metadata or context for the event.",
     )
     created_at: datetime = Field(
         default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp when the order note was created.",
+        description="Timestamp when the event was created.",
     )
     created_by: UniqueId = Field(
-        ..., description="Identifier of the user who created the note."
+        ..., description="Identifier of the user or system that created the event."
     )
-    is_active: bool = Field(default=True, description="Whether the note is active.")
 
     @property
-    def order_status(self) -> OrderStatus:
-        """Gets the current order status as an OrderStatus enum."""
-        return OrderStatus(self.order_status_id)
+    def type(self) -> OrderEventType:
+        """Gets the current event type as an OrderEventType enum."""
+        return OrderEventType(self.type_id)
 
-    @order_status.setter
-    def order_status(self, _status: OrderStatus):
-        """Sets the order status using an OrderStatus enum."""
-        self.order_status_id = _status.value
+    @type.setter
+    def type(self, _type: OrderEventType):
+        """Sets the event type using an OrderEventType enum."""
+        self.type_id = _type.value
 
     @property
     def visibility(self) -> Visibility:
@@ -505,17 +562,25 @@ class OrderNote(SoftDeletedEntity):
         """Sets the visibility status using a Visibility enum."""
         self.visibility_id = _visibility.value
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F):
         """Field constants for database operations or references."""
 
         ORDER_ID = "OrderId"
         ORDER_ITEM_ID = "OrderItemId"
-        ORDER_STATUS_ID = "OrderStatusId"
-        TITLE = "Title"
+        TYPE_ID = "TypeId"
         DESCRIPTION = "Description"
         VISIBILITY_ID = "VisibilityId"
-        COMMENTS = "Comments"
-        EXTRAS = "Extras"
+        METADATA = "Metadata"
         CREATED_AT = "CreatedAt"
         CREATED_BY = "CreatedBy"
-        IS_ACTIVE = "IsActive"
+
+
+class OrderExtendedAttribute(BaseExtendedAttribute):
+    """Model representing extended attributes for an order."""
+
+    __collection__ = "orderextendedattributes"
+
+    class Keys:
+        """Predefined keys for order extended attributes."""
+
+        pass

@@ -1,16 +1,28 @@
 from pathlib import Path
 from celery import Celery
 from kombu import Exchange, Queue
+from logging import getLogger
 from importlib import import_module
 from ..core.config import get_celery_config
-from ..core.logging import get_logger
-from .tasks.base import REGISTERED_TASKS
+from .base import REGISTERED_TASKS
 
-_LOGGER = get_logger(__name__)
-_settings = get_celery_config()
+_LOGGER = getLogger(__name__)
+
+# Initialize configuration safely
+try:
+    _CONFIG = get_celery_config()
+    # Only RabbitMQ broker has prefix, Redis does not
+    _PREFIX = (
+        getattr(_CONFIG.broker, "prefix", "celery.")
+        if _CONFIG and _CONFIG.broker
+        else "celery."
+    )
+except Exception as e:
+    _LOGGER.warning(f"Failed to load Celery config: {e}")
+    _CONFIG = None
+    _PREFIX = "celery."
 
 # Exchange Configuration
-_PREFIX = _settings.rabbitmq_prefix.lower()
 _EXCHANGE_NAME = f"{_PREFIX}exchange"
 _EXCHANGE = Exchange(_EXCHANGE_NAME, type="direct")
 
@@ -24,7 +36,24 @@ def _import_tasks(directory: str = "tasks") -> None:
     """Eagerly import all task modules to trigger subclass registration."""
     task_dir = (Path(__file__).parent / directory).resolve()
 
-    for py_file in task_dir.rglob("*.py"):
+    # Check if directory exists
+    if not task_dir.exists():
+        _LOGGER.warning(f"Task directory '{directory}' does not exist at {task_dir}")
+        return
+
+    if not task_dir.is_dir():
+        _LOGGER.warning(
+            f"Task path '{directory}' exists but is not a directory at {task_dir}"
+        )
+        return
+
+    # Check for Python files in the directory
+    py_files = list(task_dir.rglob("*.py"))
+    if not py_files:
+        _LOGGER.info(f"No Python files found in task directory '{directory}'")
+        return
+
+    for py_file in py_files:
         # Skip __init__.py and private files
         if py_file.name.startswith("_") or py_file.name == "__init__.py":
             continue
@@ -36,19 +65,27 @@ def _import_tasks(directory: str = "tasks") -> None:
         try:
             # Dynamically import the module
             import_module(module_name)
-            _LOGGER.info(f"✔️ Successfully loaded module: {module_name}")
+            _LOGGER.info(f"Successfully loaded module: {module_name}")
         except Exception as e:
-            _LOGGER.exception(f"❌ Failed to load module '{module_name}': {e}")
+            _LOGGER.exception(f"Failed to load module '{module_name}': {e}")
 
 
 def initialize() -> Celery:
+    if not _CONFIG:
+        raise RuntimeError("Celery configuration not available")
+
     # Import tasks
     _import_tasks("tasks")
     _import_tasks("periodictasks")
-    _import_tasks("razorpaywebhooks")
 
-    _mongodb_url = f"{_settings.mongo_url}/{_settings.mongo_db}"
-    _app = Celery("celerytasks", broker=_settings.rabbitmq_url, backend=_mongodb_url)
+    _broker_url = (
+        _CONFIG.broker.amqp_url
+        if _CONFIG.is_rabbitmq_broker
+        else _CONFIG.broker.connection_string
+    )
+    _app = Celery(
+        "celerytasks", broker=_broker_url, backend=_CONFIG.backend.connection_string
+    )
 
     _app.conf.update(
         # Message Serialization
@@ -77,23 +114,44 @@ def initialize() -> Celery:
         broker_connection_retry_on_startup=True,
     )
 
-    # Register all tasks
+    # Register all tasks and collect periodic task configurations
+    beat_schedule = {}
     for task in REGISTERED_TASKS:
         _app.register_task(task())
 
-        # Register periodic tasks
+        # Collect periodic tasks configuration
         if hasattr(task, "__periodic__"):
             periodic_config = task.__periodic__
             task_name = task.name if hasattr(task, "name") else task.__name__
-            _app.conf.beat_schedule[task_name] = {
+            beat_schedule[task_name] = {
                 "task": task_name,
                 "schedule": periodic_config.get("schedule", 60),
                 "args": periodic_config.get("args", ()),
                 "kwargs": periodic_config.get("kwargs", {}),
             }
 
+    # Update beat_schedule if we have periodic tasks
+    if beat_schedule:
+        _app.conf.update(beat_schedule=beat_schedule)
+
     return _app
 
 
-app = initialize()
-_LOGGER.info("✅ Celery app initialized successfully")
+# Module-level app initialization
+app = None
+if _CONFIG and _CONFIG.enabled:
+    try:
+        app = initialize()
+        _LOGGER.info("Celery app initialized successfully")
+    except Exception as e:
+        _LOGGER.error(f"Failed to initialize Celery app: {e}")
+        app = None
+else:
+    _LOGGER.info("Celery is disabled in the configuration")
+
+
+def get_celery_app():
+    """Get the initialized Celery app instance."""
+    if app is None:
+        raise RuntimeError("Celery app is not initialized")
+    return app

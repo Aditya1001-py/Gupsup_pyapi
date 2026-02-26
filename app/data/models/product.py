@@ -1,28 +1,41 @@
-from dataclasses import dataclass, field
 from enum import Enum
 from typing import List, Optional
-from dataclasses_json import LetterCase, dataclass_json
 from pydantic import Field
-from datetime import datetime, timezone
-from .base import SoftDeletedEntity, BaseExtendedAttribute
-from ...schemas.enums import Visibility
+from datetime import datetime
+from .base import (
+    SoftDeletedEntity,
+    BaseExtendedAttribute,
+    AuditableEntity,
+    EntityBaseModel,
+)
 from ...schemas.enums import (
+    Visibility,
     FeeType,
     FeeAppliedType,
-    UnitPriceType,
     TaxType,
-    BillingPeriod,
     PaymentMethod,
+    UnitPriceType,
+    BillingPeriod,
 )
 from ...core.base import UniqueId
 
 
 class ProductType(Enum):
+    """
+    Enum representing different types of products.
+
+    Attributes:
+        UNKNOWN (int): Unknown or unspecified product type (value=0).
+        SUBSCRIPTION (int): Subscription-based product type (value=100).
+        DIGITAL_COINS (int): Digital coins product type (value=200).
+    """
+
     UNKNOWN = 0
     SUBSCRIPTION = 100
+    DIGITAL_COINS = 200
 
 
-class Product(SoftDeletedEntity):
+class Product(SoftDeletedEntity, AuditableEntity):
     """Model representing a product with various properties, including pricing, dimensions, and tax details."""
 
     __collection__ = "products"
@@ -38,20 +51,17 @@ class Product(SoftDeletedEntity):
     sku: str = Field(
         ..., description="Unique stock keeping unit (SKU) for inventory tracking."
     )
-    slug: Optional[str] = Field(
-        default=None, description="SEO-friendly slug for product URL."
-    )
     description: Optional[str] = Field(
         default=None, description="Detailed description of the product."
     )
-    external_id: Optional[UniqueId] = Field(
+    external_id: Optional[str] = Field(
         default=None, description="External identifier for integrations or tracking."
     )
     content: Optional[str] = Field(
         default=None, description="Additional content or notes about the product."
     )
     marked_price: int = Field(
-        default=0, description="Original listed price (in the smallest currency unit)."
+        ..., description="Original listed price (in the smallest currency unit)."
     )
     sale_price: Optional[int] = Field(
         default=None,
@@ -81,14 +91,32 @@ class Product(SoftDeletedEntity):
         default=None, description="Product height in centimeters."
     )
     weight: Optional[int] = Field(default=None, description="Product weight in grams.")
-    has_delivery: bool = Field(
-        default=False, description="Indicates whether the product supports delivery."
-    )
     visibility_id: int = Field(
         default=Visibility.DRAFT.value,
         description="Visibility status identifier (e.g., draft, live).",
     )
     is_new: bool = Field(default=False, description="Marks the product as newly added.")
+    is_digital: bool = Field(
+        default=False, description="Indicates if the product is a digital product."
+    )
+    is_downloadable: Optional[bool] = Field(
+        default=None, description="Indicates if the digital product is downloadable."
+    )
+    is_deliverable: bool = Field(
+        default=False,
+        description="Indicates if the product can be physically delivered.",
+    )
+    digital_coins: Optional[int] = Field(
+        default=None, description="Digital coins associated with this product."
+    )
+    download_id: Optional[UniqueId] = Field(
+        default=None,
+        description="Reference to downloadable asset for digital products.",
+    )
+    download_preview_id: Optional[UniqueId] = Field(
+        default=None,
+        description="Reference to preview asset for downloadable products.",
+    )
     allow_offers: bool = Field(
         default=True,
         description="Indicates whether offers or discounts can be applied.",
@@ -96,11 +124,6 @@ class Product(SoftDeletedEntity):
     allow_referrals: bool = Field(
         default=True, description="Indicates whether referral benefits can be applied."
     )
-    created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="UTC timestamp when the product was created.",
-    )
-    created_by: str = Field(..., description="User ID of the product creator.")
     is_published: bool = Field(
         default=False,
         description="Indicates if the product is published and available for users.",
@@ -108,24 +131,11 @@ class Product(SoftDeletedEntity):
     published_at: Optional[datetime] = Field(
         default=None, description="UTC timestamp when the product was published."
     )
-    published_by: Optional[str] = Field(
+    published_by: Optional[UniqueId] = Field(
         default=None, description="User ID who published the product."
-    )
-    modified_at: Optional[datetime] = Field(
-        default=None, description="UTC timestamp of the last product modification."
-    )
-    modified_by: Optional[str] = Field(
-        default=None, description="User ID who last modified the product."
     )
     sorting_order: int = Field(
         default=0, description="Manual sorting order for display in listings."
-    )
-    sales_count: int = Field(
-        default=0, description="Total quantity of product units sold."
-    )
-    sales_amount: int = Field(
-        default=0,
-        description="Total revenue from product sales (in the smallest currency unit).",
     )
     tax_type_id: int = Field(
         default=TaxType.INCLUDED.value,
@@ -145,6 +155,9 @@ class Product(SoftDeletedEntity):
     )
     unit_price_value: Optional[float] = Field(
         default=None, description="Value used in unit price calculations."
+    )
+    validity_days: Optional[int] = Field(
+        default=None, description="Validity duration in days from purchase/activation."
     )
 
     @property
@@ -205,14 +218,13 @@ class Product(SoftDeletedEntity):
     def unit_price_type(self, price_type: Optional[UnitPriceType] = None):
         self.unit_price_type_id = price_type.value if price_type is not None else None
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
         """Field constants for database operations or references."""
 
         TYPE_ID = "TypeId"
         COUNTRY_IDS = "CountryIds"
         TITLE = "Title"
         SKU = "Sku"
-        SLUG = "Slug"
         DESCRIPTION = "Description"
         EXTERNAL_ID = "ExternalId"
         CONTENT = "Content"
@@ -226,27 +238,27 @@ class Product(SoftDeletedEntity):
         BREADTH = "Breadth"
         HEIGHT = "Height"
         WEIGHT = "Weight"
-        HAS_DELIVERY = "HasDelivery"
         VISIBILITY_ID = "VisibilityId"
         IS_NEW = "IsNew"
+        IS_DIGITAL = "IsDigital"
+        IS_DOWNLOADABLE = "IsDownloadable"
+        IS_DELIVERABLE = "IsDeliverable"
+        DIGITAL_COINS = "DigitalCoins"
+        DOWNLOAD_ID = "DownloadId"
+        DOWNLOAD_PREVIEW_ID = "DownloadPreviewId"
         ALLOW_OFFERS = "AllowOffers"
         ALLOW_REFERRALS = "AllowReferrals"
-        CREATED_AT = "CreatedAt"
-        CREATED_BY = "CreatedBy"
         IS_PUBLISHED = "IsPublished"
         PUBLISHED_AT = "PublishedAt"
         PUBLISHED_BY = "PublishedBy"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
         SORTING_ORDER = "SortingOrder"
-        SALES_COUNT = "SalesCount"
-        SALES_AMOUNT = "SalesAmount"
         TAX_TYPE_ID = "TaxTypeId"
         PAYMENT_STARTED_AT = "PaymentStartedAt"
         PAYMENT_CLOSED_AT = "PaymentClosedAt"
         HSN_CODE = "HsnCode"
         UNIT_PRICE_TYPE_ID = "UnitPriceTypeId"
         UNIT_PRICE_VALUE = "UnitPriceValue"
+        VALIDITY_DAYS = "ValidityDays"
 
 
 class ProductExtendedAttribute(BaseExtendedAttribute):
@@ -255,19 +267,20 @@ class ProductExtendedAttribute(BaseExtendedAttribute):
     __collection__ = "productextendedattributes"
 
     class Keys:
-        ALLOW_PAYMENT_METHODS = "AllowPaymentMethods"
-        PHOTO_POSTER_TITLE_TEXT = "PhotoPosterTitleText"
-        PHOTO_POSTER_FREE_TITLE_TEXT = "PhotoPosterFreeTitleText"
-        VIDEO_POSTER_TITLE_TEXT = "VideoPosterTitleText"
-        VIDEO_POSTER_FREE_TITLE_TEXT = "VideoPosterFreeTitleText"
-        SUBSCRIPTION_SCREEN_BG_URL = "SubscriptionScreenBgUrl"
-        RAZORPAY_SUBSCRIPTION_PLAN = "RazorpaySubscriptionPlan"
+        ALLOW_PAYMENT_METHOD = "AllowPaymentMethod"
         RAZORPAY_ADDON_ITEM = "RazorpayAddonItem"
-        SUBSCRIPTION_MANAGE_TYPE_ID = "SubscriptionManageTypeId"
+        RAZORPAY_SUBSCRIPTION_PLAN = "RazorpaySubscriptionPlan"
         SUBSCRIPTION_CANCEL_REASON = "SubscriptionCancelReason"
+        SUBSCRIPTION_SCREEN_BG_URL = "SubscriptionScreenBgUrl"
+        SUBSCRIPTION_SCREEN_VIDEO_URL = "SubscriptionScreenVideoUrl"
+        SUBSCRIPTION_TRIAL_CONFIRM_DIALOG_ENABLED = (
+            "SubscriptionTrialConfirmDialogEnabled"
+        )
+        SUBSCRIPTION_MANAGE_TYPE_ID = "SubscriptionManageTypeId"
+        PLAN_TRIAL_HEROIMAGE_URL = "PlanTrialHeroImageUrl"
 
 
-class ProductTax(SoftDeletedEntity):
+class ProductTax(SoftDeletedEntity, AuditableEntity):
     """Model representing the relationship between a product and its associated tax information."""
 
     __collection__ = "producttaxes"
@@ -282,39 +295,22 @@ class ProductTax(SoftDeletedEntity):
     tax_group_id: Optional[UniqueId] = Field(
         default=None, description="ID of the tax group, if applicable."
     )
-    created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="UTC timestamp when this tax entry was created.",
-    )
-    created_by: UniqueId = Field(
-        ..., description="User ID who created this product-tax association."
-    )
-    modified_at: Optional[datetime] = Field(
-        default=None, description="UTC timestamp when the record was last modified."
-    )
-    modified_by: Optional[UniqueId] = Field(
-        default=None, description="User ID who last modified this record."
-    )
     is_active: bool = Field(
         default=True,
         description="Indicates whether this product-tax relationship is currently active.",
     )
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
         """Field constants for database operations or references."""
 
         COUNTRY_ID = "CountryId"
         PRODUCT_ID = "ProductId"
         TAX_ID = "TaxId"
         TAX_GROUP_ID = "TaxGroupId"
-        CREATED_AT = "CreatedAt"
-        CREATED_BY = "CreatedBy"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
         IS_ACTIVE = "IsActive"
 
 
-class ProductPrice(SoftDeletedEntity):
+class ProductPrice(SoftDeletedEntity, AuditableEntity):
     """Model representing the price details and payment status of a product."""
 
     __collection__ = "productprices"
@@ -351,27 +347,23 @@ class ProductPrice(SoftDeletedEntity):
     external_id: Optional[str] = Field(
         default=None, description="External system reference ID for this price."
     )
-    sales_count: int = Field(
-        default=0, description="Total number of successful sales under this pricing."
+    is_active: bool = Field(
+        default=True, description="True if the price is currently active."
     )
-    sales_amount: int = Field(
-        default=0,
-        description="Total revenue generated from this pricing (in smallest currency unit).",
+    visibility_id: int = Field(
+        default=Visibility.PUBLIC.value,
+        description="Visibility status identifier (e.g., draft, live).",
     )
-    created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="UTC timestamp when the price entry was created.",
-    )
-    created_by: UniqueId = Field(..., description="User ID who created this price entry.")
-    modified_at: Optional[datetime] = Field(
-        default=None, description="UTC timestamp of the last modification."
-    )
-    modified_by: Optional[UniqueId] = Field(
-        default=None, description="User ID who last modified this price entry."
-    )
-    is_active: bool = Field(default=True, description="True if the price is currently active.")
 
-    class Fields(SoftDeletedEntity.Fields):
+    @property
+    def visibility(self) -> Visibility:
+        return Visibility(self.visibility_id)
+
+    @visibility.setter
+    def visibility(self, _visibility: Visibility):
+        self.visibility_id = _visibility.value
+
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
         """Field constants for database operations or references."""
 
         PRODUCT_ID = "ProductId"
@@ -384,16 +376,11 @@ class ProductPrice(SoftDeletedEntity):
         ALLOW_REFERRALS = "AllowReferrals"
         UNIT_PRICE_VALUE = "UnitPriceValue"
         EXTERNAL_ID = "ExternalId"
-        SALES_COUNT = "SalesCount"
-        SALES_AMOUNT = "SalesAmount"
-        CREATED_AT = "CreatedAt"
-        CREATED_BY = "CreatedBy"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
         IS_ACTIVE = "IsActive"
+        VISIBILITY_ID = "VisibilityId"
 
 
-class ProductPlan(SoftDeletedEntity):
+class ProductPlan(SoftDeletedEntity, AuditableEntity):
     """Model representing the details and pricing for a product plan."""
 
     __collection__ = "productplans"
@@ -478,20 +465,6 @@ class ProductPlan(SoftDeletedEntity):
         default=None,
         description="User identifier of the person who published this plan.",
     )
-    created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
-        description="Timestamp of record creation.",
-    )
-    created_by: str = Field(
-        ..., description="User identifier of the person who created this plan."
-    )
-    modified_at: Optional[datetime] = Field(
-        default=None, description="Timestamp when the record was last modified."
-    )
-    modified_by: Optional[UniqueId] = Field(
-        default=None,
-        description="User identifier of the last person who modified the plan.",
-    )
     payment_started_at: Optional[datetime] = Field(
         default=None, description="Timestamp when payment started for this plan."
     )
@@ -519,7 +492,7 @@ class ProductPlan(SoftDeletedEntity):
     def billing_period(self, period: Optional[BillingPeriod] = None):
         self.billing_period_id = period.value if period is not None else None
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
         """Field constants for database references and operations."""
 
         PRODUCT_ID = "ProductId"
@@ -547,54 +520,104 @@ class ProductPlan(SoftDeletedEntity):
         IS_PUBLISHED = "IsPublished"
         PUBLISHED_AT = "PublishedAt"
         PUBLISHED_BY = "PublishedBy"
-        CREATED_AT = "CreatedAt"
-        CREATED_BY = "CreatedBy"
-        MODIFIED_AT = "ModifiedAt"
-        MODIFIED_BY = "ModifiedBy"
         PAYMENT_STARTED_AT = "PaymentStartedAt"
         PAYMENT_CLOSED_AT = "PaymentClosedAt"
 
 
-@dataclass_json(letter_case=LetterCase.CAMEL)  # type: ignore
-@dataclass
-class RazorpayPlanAddonItemModel:
+class ProductAttachProduct(SoftDeletedEntity, AuditableEntity):
+    """Model representing the association between products."""
+
+    __collection__ = "productattachproducts"
+
+    product_id: UniqueId = Field(..., description="ID of the primary product.")
+    country_ids: List[UniqueId] = Field(
+        default_factory=list,
+        description="List of country IDs where the attachment is applicable.",
+    )
+    attached_product_id: UniqueId = Field(
+        ..., description="ID of the product being attached."
+    )
+    attached_product_type_id: int = Field(
+        default=ProductType.UNKNOWN.value,
+        description="Type identifier of the attached product.",
+    )
+    is_free: bool = Field(
+        default=False,
+        description="Indicates whether the attached product is free of charge.",
+    )
+    plan_id: Optional[UniqueId] = Field(
+        default=None,
+        description="ID of the plan for the attached product, if applicable.",
+    )
+    sale_price: Optional[int] = Field(
+        default=None,
+        description="Sale price for the attached product (in the smallest currency unit).",
+    )
+    is_active: bool = Field(
+        default=True,
+        description="Indicates whether the attachment is currently active.",
+    )
+
+    class F(SoftDeletedEntity.F, AuditableEntity.F):
+        """Field constants for database operations or references."""
+
+        PRODUCT_ID = "ProductId"
+        ATTACHED_PRODUCT_ID = "AttachedProductId"
+        IS_ACTIVE = "IsActive"
+
+
+class RazorpayPlanAddonItem(EntityBaseModel):
     """
     Represents an individual add-on item for a Razorpay subscription plan.
+
     Attributes:
         item_id (str): The unique identifier for the add-on item.
         quantity (int): The number of units for the add-on item.
+        amount (int): The amount for the add-on item.
+        gateway_ids (List[UniqueId]): List of gateway identifiers (ObjectId) associated with the item.
     """
 
-    item_id: str
-    quantity: int
-    amount: int
-    gateway_ids: List[str] = field(default_factory=list)
+    item_id: str = Field(..., description="The unique identifier for the add-on item.")
+    quantity: int = Field(..., description="The number of units for the add-on item.")
+    amount: int = Field(..., description="The amount for the add-on item.")
+    gateway_ids: List[UniqueId] = Field(
+        ...,
+        description="List of gateway identifiers (ObjectId) associated with the item.",
+    )
 
 
-@dataclass_json(letter_case=LetterCase.CAMEL)  # type: ignore
-@dataclass
-class RazorpayPlanModel:
+class RazorpayPlan(EntityBaseModel):
     """
     Represents a Razorpay subscription plan along with its associated add-on items.
 
     Attributes:
-        gateway_id (str): The identifier for the payment gateway processing this plan.
         plan_id (str): The unique identifier for the Razorpay subscription plan.
-        addon_items (List[RazorpayPlanAddonItemModel]): A list of add-on items associated with the plan.
-            Defaults to an empty list if no add-ons are included.
+        amount (int): The amount for the subscription plan.
+        gateway_ids (List[UniqueId]): List of gateway identifiers (ObjectId) processing this plan.
+        addon_items (List[RazorpayPlanAddonItem]): A list of add-on items associated with the plan.
     """
 
-    plan_id: str
-    amount: int
-    gateway_ids: List[str] = field(default_factory=list)
-    addon_items: List[RazorpayPlanAddonItemModel] = field(default_factory=list)
+    plan_id: str = Field(
+        ..., description="The unique identifier for the Razorpay subscription plan."
+    )
+    amount: int = Field(..., description="The amount for the subscription plan.")
+    gateway_ids: List[UniqueId] = Field(
+        ...,
+        description="List of gateway identifiers (ObjectId) processing this plan.",
+    )
+    addon_items: Optional[List[RazorpayPlanAddonItem]] = Field(
+        default=None,
+        description="A list of add-on items associated with the plan.",
+    )
 
 
-@dataclass_json(letter_case=LetterCase.CAMEL)  # type: ignore
-@dataclass
-class AllowPaymentMethodModel:
-    method_id: int
-    order: int = 0
+class AllowPaymentMethod(EntityBaseModel):
+    """Model representing allowed payment methods with ordering."""
+
+    method_id: int = Field(..., description="Identifier for the payment method.")
+    sort_order: int = Field(
+        default=0, description="Display order for the payment method."
+    )
 
     @property
     def method(self) -> PaymentMethod:
@@ -605,8 +628,10 @@ class AllowPaymentMethodModel:
         self.method_id = method.value
 
 
-@dataclass_json(letter_case=LetterCase.CAMEL)  # type: ignore
-@dataclass
-class CancelReasonModel:
-    reason: str
-    order: int = 0
+class CancelReason(EntityBaseModel):
+    """Model representing cancellation reason with ordering."""
+
+    reason: str = Field(..., description="The cancellation reason text.")
+    sort_order: int = Field(
+        default=0, description="Display order for the cancellation reason."
+    )

@@ -1,15 +1,15 @@
 from fastapi import Request
 from hashlib import sha256
+from logging import getLogger
 from typing import Awaitable, Callable
 from fastapi.concurrency import iterate_in_threadpool
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import Response
 from ..core.utils import parse_bool
 from ..core.constants import REQUEST_STATE_SKIP_ETAG
-from ..core.logging import get_logger
 
 
-_LOGGER = get_logger(__name__)
+_LOGGER = getLogger(__name__)
 TEXT_CONTENT_TYPES = ("application/json", "text/html", "application/xml", "text/plain")
 
 

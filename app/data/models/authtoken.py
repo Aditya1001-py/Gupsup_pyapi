@@ -1,51 +1,62 @@
 from typing import Optional
 from pydantic import Field
 from datetime import datetime, timezone
-from .base import SoftDeletedEntity, RemoteEnvironment
+from .base import SoftDeletedEntity, RequestEnvironment
 from ...core.base import UniqueId
+from ...core.utils import datetime_now
 
 
 class AuthToken(SoftDeletedEntity):
-    """Model representing an Auth token."""
+    """Model representing an authentication token used for user authentication and session management."""
 
     __collection__ = "authtokens"
 
-    user_id: UniqueId = Field(..., description="User Id for this token")
-    login_id: UniqueId = Field(..., description="Login Id for this token")
-    parent_id: Optional[UniqueId] = Field(
-        default=None, description="Parent identifier associated with the token"
+    user_id: UniqueId = Field(
+        ..., description="Unique ObjectId of the user associated with this token"
     )
-    token_expired_at: datetime = Field(
+    login_id: UniqueId = Field(
+        ...,
+        description="Unique ObjectId of the login session associated with this token",
+    )
+    parent_id: Optional[UniqueId] = Field(
+        default=None, description="ObjectId of the parent token, if applicable"
+    )
+    token_expires_at: datetime = Field(
         ..., description="Timestamp when the token expires"
     )
     refresh_token: str = Field(
         ..., description="Refresh token used to renew the auth token"
     )
-    refresh_token_expired_at: datetime = Field(
+    refresh_token_expires_at: datetime = Field(
         ..., description="Timestamp when the refresh token expires"
     )
     created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
+        default_factory=datetime_now,
         description="Timestamp when the token was created",
     )
-    modified_at: Optional[datetime] = Field(
-        default=None, description="The last modification timestamp, if any"
+    updated_at: Optional[datetime] = Field(
+        default=None, description="Timestamp when the token was last updated"
+    )
+    updated_by: Optional[UniqueId] = Field(
+        default=None, description="ObjectId of the user who last updated this token"
     )
     is_active: bool = Field(
         default=True, description="Indicates if the token is active"
     )
-    remote_environment: RemoteEnvironment = Field(
-        default_factory=lambda: RemoteEnvironment(ip_address="0.0.0.0"),
+    request_environment: RequestEnvironment = Field(
+        default_factory=lambda: RequestEnvironment(ip_address="0.0.0.0"),
         description="Environment details of the client associated with this token.",
     )
 
-    class Fields(SoftDeletedEntity.Fields):
+    class F(SoftDeletedEntity.F):
         USER_ID = "UserId"
+        LOGIN_ID = "LoginId"
         PARENT_ID = "ParentId"
-        TOKEN_EXPIRED_AT = "TokenExpiredAt"
+        TOKEN_EXPIRES_AT = "TokenExpiresAt"
         REFRESH_TOKEN = "RefreshToken"
-        REFRESH_TOKEN_EXPIRED_AT = "RefreshTokenExpiredAt"
+        REFRESH_TOKEN_EXPIRES_AT = "RefreshTokenExpiresAt"
         CREATED_AT = "CreatedAt"
-        MODIFIED_AT = "ModifiedAt"
+        UPDATED_AT = "UpdatedAt"
+        UPDATED_BY = "UpdatedBy"
         IS_ACTIVE = "IsActive"
-        REMOTE_ENVIRONMENT = "RemoteEnvironment"
+        REQUEST_ENVIRONMENT = "RequestEnvironment"

@@ -1,22 +1,22 @@
 from abc import ABC, abstractmethod
-from logging import getLogger
 from typing import Dict, List, Optional, Any, Union
-
+from logging import getLogger
 from pymongo import UpdateOne
-
 from ..core.base import UniqueId
-from ..core.cache import ICacheStore, CacheKey
 from ..core.utils import datetime_now
+from ..core.cache import ICacheStore, CacheKey
 from ..data.models.rating import (
     Rating,
     RatingEntityType,
     RatingContextType,
     RatingTag,
+    RatingAggregate,
+    RatingTagAggregate,
     RatingTagScore,
 )
-from ..data.models.rating import RatingAggregate, RatingTagAggregate
 from ..data.repository import Repository
 from ..schemas.context import UserContext
+from ..data.models.rating import RatingAggregate, RatingTagAggregate
 
 _LOGGER = getLogger(__name__)
 
@@ -370,6 +370,7 @@ class RatingService(IRatingService):
                 review_text=review_text,
                 tag_scores=tag_scores if tag_scores else None,
                 is_anonymous=is_anonymous,
+                created_by=creator_id,
             )
             await self._rating_repo.insert_async(rating)
             _LOGGER.debug(f"Created new rating: {rating.id}")
@@ -626,6 +627,7 @@ class RatingService(IRatingService):
                     target_tags.setdefault(target_id, [])
                     target_tags[target_id].append(
                         RatingTagAggregate(
+                            tag=tag,
                             aggregate=tag_aggregate,
                         )
                     )
